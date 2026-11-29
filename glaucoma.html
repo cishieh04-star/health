@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>window.SPEAK_CONFIG = { helpButton: false };</script>
+<script src="https://cishieh04-star.github.io/math-elementary6-1/speak.js"></script>
 <title>起床猛灌水竟傷眼？揭開青光眼 4 大地雷</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -108,6 +110,28 @@ p.rd{margin:8px 0}
 .speed input{width:110px;accent-color:var(--gold)}
 .player select{font-size:16px;padding:6px 8px;border-radius:10px;border:none;max-width:200px;font-family:inherit}
 .status{text-align:center;font-size:14px;opacity:.8;margin:4px auto 0;max-width:860px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 聲音問題解決 */
+.sos{display:flex;align-items:center;gap:14px;background:linear-gradient(90deg,#fff1d6,#ffe3d8);border:2.5px solid var(--coral);
+  border-radius:20px;padding:16px 18px;margin:22px 0 0;cursor:pointer;font-family:inherit;font-size:1em;width:100%;text-align:left;color:var(--ink)}
+.sos .ic{font-size:2em;line-height:1}
+.sos b{color:#b4432c;font-size:1.1em;display:block}
+.sos small{color:#6a4a3a}
+.sbar{display:none;position:sticky;top:0;z-index:60;background:#b4432c;color:#fff;padding:12px 14px;text-align:center;font-size:.95em;line-height:1.6}
+.sbar a,.sbar button{display:inline-block;margin:6px 4px 0;background:#fff;color:#b4432c;border:none;border-radius:30px;padding:8px 18px;
+  font-weight:700;text-decoration:none;font-size:1em;font-family:inherit;cursor:pointer}
+.pbtn.help{background:var(--coral)}
+.modal{display:none;position:fixed;inset:0;background:rgba(20,40,46,.6);z-index:100;overflow-y:auto;padding:20px 12px 40px}
+.modal.show{display:block}
+.mbox{background:#fff;border-radius:24px;max-width:640px;margin:0 auto;padding:22px 20px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.mbox h2{margin:0 0 6px;color:#b4432c;font-size:1.4em}
+.mbox h3{margin:18px 0 6px;font-size:1.1em;color:var(--teal)}
+.mbox ol{margin:6px 0;padding-left:1.4em}
+.mbox li{margin:6px 0}
+.mbox .hl{background:var(--gold-l);border-radius:14px;padding:10px 14px;margin:8px 0}
+.mbox .close{display:block;width:100%;margin-top:18px;background:var(--teal);color:#fff;border:none;border-radius:16px;padding:14px;
+  font-size:1.05em;font-weight:700;font-family:inherit;cursor:pointer}
+.mbox .tag{display:inline-block;background:var(--coral);color:#fff;border-radius:8px;padding:0 8px;font-size:.75em;margin-left:6px;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -180,6 +204,11 @@ p.rd{margin:8px 0}
       <li>按了沒聲音？請確認手機<b>不是靜音</b>、音量已打開；用 LINE 打開沒聲音時，請點右上角改用<b>手機瀏覽器</b>開啟。</li>
     </ol>
   </div>
+
+  <button class="sos" onclick="showHelp()">
+    <span class="ic">🔇</span>
+    <span><b>按了朗讀沒有聲音？點這裡</b><small>三星、Android、iPhone、LINE 的解決方法</small></span>
+  </button>
 
   <nav class="toc">
     <a href="#c1"><b>第一章</b>成因與家族遺傳</a>
@@ -539,11 +568,13 @@ p.rd{margin:8px 0}
   <p style="text-align:center;margin:30px 0"><a href="#top" style="color:var(--teal)">⬆ 回到首頁</a></p>
 </div>
 
+
 <!-- ===================== 播放控制列 ===================== -->
 <div class="player">
   <div class="row">
     <button class="pbtn main" id="btnPlay" onclick="togglePause()">▶ 朗讀</button>
     <button class="pbtn" id="btnStop" onclick="stopAll()" disabled>⏹ 停止</button>
+    <button class="pbtn help" onclick="showHelp()">🔇 沒聲音？</button>
     <div class="speed">🐢<input type="range" id="rate" min="0.6" max="1.4" step="0.1" value="0.9">🐇 <span id="rateTxt">0.9</span></div>
     <button class="pbtn" onclick="fontSize(-1)">字－</button><button class="pbtn" onclick="fontSize(1)">字＋</button>
   </div>
@@ -555,205 +586,78 @@ p.rd{margin:8px 0}
 </div>
 
 <script>
-(function(){
-  var ua = navigator.userAgent || '';
-  if (/\bLine\//i.test(ua) && !/openExternalBrowser=1/.test(location.search)) {
-    var u = location.href.replace(/#.*$/, '');
-    location.replace(u + (u.indexOf('?') < 0 ? '?' : '&') + 'openExternalBrowser=1' + location.hash);
+/* 備用：萬一共用的 speak.js 沒有載入（例如直接傳檔案給別人），用最簡單的方式朗讀 */
+if (!window.Speak) (function(){
+  const sy = window.speechSynthesis; let list = [], i = 0, on = false, pz = false, o = {}, rate = 0.9, vol = 0.9, gen = 0;
+  const st = [], ch = [];
+  const fire = (a, x) => a.forEach(f => { try { f(x); } catch(e){} });
+  function next(){
+    if (!on) return;
+    if (i >= list.length){ on = false; fire(ch); fire(st, ''); o.onDone && o.onDone(); return; }
+    const it = list[i], my = ++gen;
+    o.onItem && o.onItem(it, i);
+    const u = new SpeechSynthesisUtterance(String(it.text || it).replace(/[「」（）()]/g, '，'));
+    u.lang = 'zh-TW'; u.rate = rate; u.volume = vol;
+    u.onend = u.onerror = () => { if (my === gen && on){ i++; setTimeout(next, 200); } };
+    window._u = u; sy.speak(u);
   }
+  window.Speak = {
+    play(l, s, opts){ if (!sy) { alert('這個瀏覽器不能朗讀，請用 Chrome 或 Safari 開啟。'); return; } list = l; i = s || 0; o = opts || {}; on = true; pz = false; gen++; sy.cancel(); fire(ch); next(); },
+    stop(){ on = false; pz = false; gen++; sy && sy.cancel(); fire(ch); fire(st, ''); },
+    pause(){ if (!on) return; on = false; pz = true; gen++; sy.cancel(); fire(ch); },
+    resume(){ if (!pz) return; on = true; pz = false; fire(ch); next(); },
+    isPlaying: () => on, isPaused: () => pz,
+    setRate(r){ rate = r; }, setVolume(v){ vol = v; },
+    onStatus(f){ st.push(f); }, onChange(f){ ch.push(f); }, onVoices(){},
+    setVoice(){}, showHelp(){ alert('沒有聲音時：請用 Chrome（Android）或 Safari（iPhone）開啟，並把媒體音量調大。'); }
+  };
 })();
-/* ===== 朗讀引擎：短句分段、只用中文語音、過濾符號，避免各裝置出現怪聲 ===== */
-const synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
+</script>
+<script>
+/* ===== 本頁的朗讀控制（聲音引擎在共用的 speak.js） ===== */
 const blocks = Array.from(document.querySelectorAll('.rd'));
 // 首頁朗讀順序：先唸標題，再唸祝福經文
 (function(){ const t = document.getElementById('coverTitle'); blocks.splice(blocks.indexOf(t), 1); blocks.unshift(t); })();
-let vol = 0.9, voice = null, rate = 0.9, chunks = [], ci = 0, playing = false, paused = false, token = 0;
 
-function normLang(l){ return (l || '').replace(/_/g, '-'); }
-let zhVoices = [], chosenName = '';
-try { chosenName = localStorage.getItem('voiceName') || ''; } catch(e) {}
-let keep = [], errCount = 0, watchdog = null, retry = 0, cands = [], candIdx = 0, userChose = !!chosenName;
-const isAndroid = /Android/i.test(navigator.userAgent || '');
-function voiceScore(v){
-  const l = normLang(v.lang), n = v.name || '';
-  let sc = 0;
-  if (/TW/i.test(l)) sc += 50; else if (/CN|Hans|cmn/i.test(l)) sc += 20;
-  if (/HK|yue/i.test(l)) sc -= 100;                                    // 粵語
-  if (/Natural|Neural|Online/i.test(n)) sc += 45;                      // Edge 自然語音
-  if (/Google/i.test(n)) sc += 30;                                     // Chrome／Android Google 語音
-  if (/Mei-?Jia|美佳|Premium|Enhanced|Siri|進階|高品質/i.test(n)) sc += 40;  // iPhone 較自然的語音
-  if (/Hanhan|Yating|Zhiwei|Desktop|eSpeak|espeak/i.test(n)) sc -= 30; // 機器味較重
-  return sc;
-}
-function friendly(v){
-  return (v.name || '').replace(/Microsoft\s*/i,'').replace(/\s*\(Natural\)|\s*Online/ig,'')
-    .replace(/\s*-\s*Chinese.*$/i,'').trim() + (/臺灣|台灣|Taiwan|大陸|中國|China/i.test(v.name) ? '' : /TW/i.test(normLang(v.lang)) ? '（台灣）' : /CN/i.test(normLang(v.lang)) ? '（大陸）' : '');
-}
-function pickVoice(){
-  if (!synth) return;
-  const vs = synth.getVoices() || [];
-  zhVoices = vs.filter(v => /^(zh|cmn)/i.test(normLang(v.lang)) && !/HK|yue/i.test(normLang(v.lang)))
-               .sort((a, b) => voiceScore(b) - voiceScore(a));
-  voice = zhVoices.find(v => v.name === chosenName) || zhVoices[0] || null;
-  cands = [];
-  const sel = document.getElementById('voiceSel');
-  if (sel){
-    sel.innerHTML = zhVoices.length ? '' : '<option>手機預設</option>';
-    zhVoices.forEach((v, i) => { const o = document.createElement('option'); o.value = i; o.textContent = friendly(v); if (v === voice) o.selected = true; sel.appendChild(o); });
-  }
-}
-if (synth){ synth.cancel(); pickVoice(); if ('onvoiceschanged' in synth) synth.onvoiceschanged = pickVoice; }
-
-function clean(t){
-  return t
-    .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu, '')  // 表情符號
-    .replace(/c\.c\./gi, '西西')
-    .replace(/(\d+(?:\.\d+)?)\s*%/g, '百分之$1')
-    .replace(/[～~]/g, '到')
-    .replace(/[「」『』《》【】"“”'‘’]/g, '')
-    .replace(/[（(]/g, '，').replace(/[）)]/g, '，')
-    .replace(/[＋+]/g, '加').replace(/[✓✗×＊*#_=<>|\/\\^`•・]/g, ' ')
-    .replace(/[A-Za-z]{4,}/g, '')                                     // 長英文字不唸，避免怪腔
-    .replace(/\s+/g, ' ')
-    .replace(/[，、\s]*([，。！？；：])[，、\s]*/g, '$1')
-    .replace(/^[，。、；：\s]+/, '').trim();
-}
-function split(t){
-  const out = [];
-  t.replace(/([。！？；])/g, '$1\n').split('\n').forEach(s => {
-    s = s.trim(); if (!s) return;
-    while (s.length > 48){                      // 太長的句子在逗號處切開，避免 Chrome 唸到一半中斷
-      let cut = s.lastIndexOf('，', 46); if (cut < 10) cut = 46;
-      out.push(s.slice(0, cut + 1)); s = s.slice(cut + 1).trim();
-    }
-    if (s.replace(/[，。！？；：\s]/g,'').length) out.push(s);
-  });
-  return out;
-}
-function buildChunks(els){
-  const list = [];
-  els.forEach(el => split(clean(el.dataset.say || el.innerText)).forEach(t => list.push({el, t})));
-  return list;
-}
-
-function setStatus(t){ document.getElementById('status').textContent = t; }
+function setStatus(t){ document.getElementById('status').textContent = t || '點任何一段文字，就會從那裡開始唸'; }
 function updateButtons(){
-  document.getElementById('btnPlay').textContent = playing ? '⏸ 暫停' : (paused ? '▶ 繼續' : '▶ 朗讀');
-  document.getElementById('btnStop').disabled = !playing && !paused;
+  document.getElementById('btnPlay').textContent = Speak.isPlaying() ? '⏸ 暫停' : (Speak.isPaused() ? '▶ 繼續' : '▶ 朗讀');
+  document.getElementById('btnStop').disabled = !Speak.isPlaying() && !Speak.isPaused();
 }
-function inView(el){ const r = el.getBoundingClientRect(); return r.top > 60 && r.bottom < innerHeight - 150; }
-
-// 候選聲音順序：一個沒聲音就自動換下一個；最後用手機預設聲音
-function buildCands(){
-  const others = zhVoices.filter(v => v !== voice);
-  if (isAndroid && !userChose) cands = [null].concat(voice ? [voice] : [], others);   // Android 先用手機預設，最穩定
-  else cands = (voice ? [voice] : []).concat(others, [null]);
-  candIdx = 0;
+function inView(el){ const r = el.getBoundingClientRect(); return r.top > 60 && r.bottom < innerHeight - 220; }
+function items(els){ return els.map(el => ({ text: el.dataset.say || el.innerText, el })); }
+function startList(els, i){
+  Speak.play(items(els), i || 0, {
+    onItem: it => { if (it.el && !inView(it.el)) it.el.scrollIntoView({ behavior: 'smooth', block: 'center' }); },
+    onDone: () => setStatus('朗讀完畢，謝謝收聽')
+  });
 }
-function curVoice(){ return cands.length ? cands[Math.min(candIdx, cands.length - 1)] : null; }
-function tryNextVoice(){
-  if (candIdx < cands.length - 1){ candIdx++; return true; }
-  return false;
-}
-function speakNext(){
-  if (!playing) return;
-  if (ci >= chunks.length){ stopAll(); setStatus('朗讀完畢，謝謝收聽'); return; }
-  const {el, t} = chunks[ci], my = ++token;
-  if (!inView(el)) el.scrollIntoView({behavior:'smooth', block:'center'});
-  setStatus('正在朗讀：' + t);
-  const v = curVoice();
-  const u = new SpeechSynthesisUtterance(t);
-  u.lang = v ? normLang(v.lang) : 'zh-TW';
-  if (v) u.voice = v;
-  u.rate = rate; u.pitch = 1; u.volume = vol;
-  keep.push(u); if (keep.length > 5) keep.shift();          // Android：避免語句被回收
-  let started = false, t0 = 0;
-  u.onstart = () => { started = true; errCount = 0; retry = 0; clearTimeout(watchdog); };
-  const next = () => { clearTimeout(watchdog); if (my !== token || !playing) return; ci++; setTimeout(speakNext, 180); };
-  const retrySame = () => { if (my !== token || !playing) return; token++; synth.cancel(); setTimeout(speakNext, 250); };
-  u.onend = () => {
-    if (my !== token || !playing) return;
-    // 「唸完」得太快 = 其實沒發出聲音（這個聲音在手機上不能用）→ 換下一個聲音重唸同一句
-    const dur = Date.now() - t0, chars = t.replace(/[，。！？；：、\s]/g, '').length;
-    if (chars >= 4 && dur < Math.min(700, chars * 60)){
-      errCount++;
-      if (tryNextVoice()){ setStatus('正在換一個聲音試試看…'); retrySame(); return; }
-      if (errCount >= 2){ failed(noVoiceMsg()); return; }
-    } else { errCount = 0; }
-    next();
-  };
-  u.onerror = e => {
-    clearTimeout(watchdog);
-    const err = e && e.error;
-    if (err === 'interrupted' || err === 'canceled' || my !== token) return;
-    if (err === 'not-allowed'){ failed('請再按一次「朗讀」按鈕。'); return; }
-    errCount++;
-    if (tryNextVoice()){ retrySame(); return; }
-    failed(noVoiceMsg());
-  };
-  if (synth.paused) synth.resume();
-  t0 = Date.now();
-  synth.speak(u);
-  // 5 秒內完全沒開始：先重試，再換聲音，仍不行就顯示說明
-  watchdog = setTimeout(() => {
-    if (started || synth.speaking || my !== token || !playing) return;
-    retry++;
-    if (retry === 1) retrySame();
-    else if (tryNextVoice()) retrySame();
-    else failed(noVoiceMsg());
-  }, 5000);
-}
-function noVoiceMsg(){
-  return '手機沒有發出聲音。請用 Chrome 開啟本頁；若還是沒聲音，請到手機「設定 → 文字轉語音」安裝「中文（台灣）」語音。';
-}
-function failed(msg){
-  token++; playing = false; paused = false; if (synth) synth.cancel();
-  updateButtons(); setStatus(msg); alert(msg);
-}
-function start(list, i){
-  if (!synth){ alert('這個瀏覽器不支援朗讀，請改用 Chrome 或 Safari 開啟。'); return; }
-  if (!voice) pickVoice();
-  token++; clearTimeout(watchdog); errCount = 0; retry = 0; if (!cands.length) buildCands();
-  chunks = list; ci = i || 0; playing = true; paused = false; updateButtons();
-  synth.cancel();                               // 先停掉前一句
-  speakNext();                                  // 直接在按鈕當下開始唸（Android 需要）
-}
-function playAll(){ start(buildChunks(blocks), 0); }
-function playSection(id){ start(buildChunks(Array.from(document.getElementById(id).querySelectorAll('.rd'))), 0); }
-function playFrom(el){
-  const all = buildChunks(blocks);
-  start(all, Math.max(0, all.findIndex(c => c.el === el)));
-}
+function playAll(){ startList(blocks, 0); }
+function playSection(id){ startList(Array.from(document.getElementById(id).querySelectorAll('.rd')), 0); }
+function playFrom(el){ startList(blocks, blocks.indexOf(el)); }
 function togglePause(){
-  if (playing){ playing = false; paused = true; token++; synth.cancel(); updateButtons(); setStatus('已暫停，按「繼續」接著唸'); }
-  else if (paused){ start(chunks, ci); }
+  if (Speak.isPlaying()) Speak.pause();
+  else if (Speak.isPaused()) Speak.resume();
   else playAll();
 }
-function stopAll(){
-  token++; clearTimeout(watchdog); playing = false; paused = false;
-  if (synth) synth.cancel();
-  updateButtons(); setStatus('點任何一段文字，就會從那裡開始唸');
-}
+function stopAll(){ Speak.stop(); }
+function showHelp(){ Speak.showHelp(); }
+
+Speak.onStatus(setStatus);
+Speak.onChange(updateButtons);
 blocks.forEach(el => el.addEventListener('click', e => { if (!e.target.closest('button,a')) playFrom(el); }));
 
-// 切到別的 App 或關閉頁面時停止，避免背景殘留怪聲
-document.addEventListener('visibilitychange', () => { if (document.hidden && playing) togglePause(); });
-window.addEventListener('pagehide', () => { if (synth) synth.cancel(); });
-
 const rateEl = document.getElementById('rate');
-rateEl.addEventListener('input', () => { rate = parseFloat(rateEl.value); document.getElementById('rateTxt').textContent = rate.toFixed(1); });
-rateEl.addEventListener('change', () => { if (playing) start(chunks, ci); });
-
-const volEl = document.getElementById('vol');
-volEl.addEventListener('change', () => { vol = parseFloat(volEl.value); if (playing) start(chunks, ci); });
-document.getElementById('voiceSel').addEventListener('change', e => {
-  const v = zhVoices[parseInt(e.target.value, 10)];
-  if (!v) return;
-  voice = v; chosenName = v.name; userChose = true; buildCands();
-  try { localStorage.setItem('voiceName', v.name); } catch(err) {}
-  if (playing) start(chunks, ci);
-  else { start([{el: blocks[0], t: '你好，這是我的聲音。'}], 0); }   // 試聽
+rateEl.addEventListener('input', () => { document.getElementById('rateTxt').textContent = parseFloat(rateEl.value).toFixed(1); });
+rateEl.addEventListener('change', () => Speak.setRate(parseFloat(rateEl.value)));
+document.getElementById('vol').addEventListener('change', e => Speak.setVolume(parseFloat(e.target.value)));
+const sel = document.getElementById('voiceSel');
+Speak.onVoices(list => {
+  sel.innerHTML = list.length ? '' : '<option>手機預設</option>';
+  list.forEach(v => { const o = document.createElement('option'); o.value = v.index; o.textContent = v.label; o.selected = v.selected; sel.appendChild(o); });
 });
+sel.addEventListener('change', e => Speak.setVoice(parseInt(e.target.value, 10)));
+
 let fs = 21;
 function fontSize(d){ fs = Math.min(30, Math.max(17, fs + d*2)); document.documentElement.style.setProperty('--fs', fs + 'px'); }
 </script>
