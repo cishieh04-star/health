@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>window.SPEAK_CONFIG = { helpButton: false, english: true };</script>
+<script src="https://cishieh04-star.github.io/math-elementary6-1/speak.js"></script>
+<title>第一集｜銀行的「救命零用錢」：一次看懂 LCR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4fafa; --paper:#ffffff; --ink:#22313a; --muted:#5e6f78;
+  --teal:#1f6f78; --teal-l:#e2f3f4; --sky:#d5ecf6; --coral:#e2674f; --coral-l:#fde9e3;
+  --gold:#f2b84b; --gold-l:#fff4dc; --green:#3c8c5a; --green-l:#e4f4e8; --line:#dcebec;
+  --fs:21px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  font-size:var(--fs);line-height:1.9;padding-bottom:240px}
+h1,h2,h3{font-family:"Noto Serif TC","Noto Serif CJK TC","PMingLiU",serif;line-height:1.4}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+b{color:#0f4f57}
+
+/* 封面 */
+.cover{background:linear-gradient(170deg,#fff6e3 0%,#e6f2f7 55%,#d3e6f0 100%);padding:40px 0 80px;text-align:center;overflow:hidden}
+.badge{display:inline-block;background:#fff;border:2px solid var(--teal);color:var(--teal);border-radius:40px;
+  padding:4px 20px;font-size:.82em;font-weight:700;letter-spacing:.12em}
+.cover h1{font-size:2.05em;font-weight:900;color:#17525a;margin:18px 0 6px;letter-spacing:.03em}
+.cover h1 em{font-style:normal;color:var(--coral)}
+.cover .sub{font-size:1.05em;color:#3f5660;margin:6px auto 10px;max-width:640px}
+.cover svg{width:100%;max-width:620px;height:auto;display:block;margin:6px auto 4px}
+.bless{margin:18px auto 4px;max-width:560px}
+.bless-short{display:inline-block;background:linear-gradient(90deg,#f2b84b,#f7cf7a);color:#4a3307;font-weight:700;
+  border-radius:40px;padding:6px 26px;font-size:1.05em;letter-spacing:.12em;box-shadow:0 4px 12px rgba(242,184,75,.35)}
+.bless-verse{margin:14px auto 0;background:rgba(255,255,255,.75);border:1.5px solid #ecd39b;border-radius:20px;
+  padding:14px 18px;font-family:"Noto Serif TC","Noto Serif CJK TC",serif;font-size:1.08em;line-height:1.8;color:#3a2f22}
+.bless-verse .ref{display:block;font-family:"Noto Sans TC",sans-serif;font-size:.78em;color:#a8740f;letter-spacing:.15em;margin-top:4px}
+@media(max-width:520px){.cover h1{font-size:1.5em}.cover .sub{font-size:.95em}.bless-short{font-size:.95em;padding:6px 18px}}
+.bigbtn{display:inline-flex;align-items:center;gap:8px;background:var(--coral);color:#fff;border:none;border-radius:44px;
+  padding:16px 34px;font-size:1.1em;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 8px 20px rgba(226,103,79,.35)}
+.bigbtn:active{transform:scale(.97)}
+
+/* 使用說明 */
+.guide{background:var(--paper);border-radius:24px;margin:-48px auto 0;position:relative;z-index:2;
+  padding:26px 24px;box-shadow:0 12px 32px rgba(20,70,80,.12);border-top:7px solid var(--gold)}
+.guide h2{margin:0 0 10px;font-size:1.35em;color:#9a6a0c}
+.guide ol{margin:0;padding:0;list-style:none;counter-reset:g}
+.guide li{counter-increment:g;position:relative;padding:10px 0 10px 54px;border-bottom:1px dashed var(--line)}
+.guide li:last-child{border-bottom:none}
+.guide li::before{content:counter(g);position:absolute;left:0;top:12px;width:38px;height:38px;border-radius:50%;
+  background:var(--gold);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.key{display:inline-block;background:var(--gold-l);border:1px solid #ecd39b;border-radius:8px;padding:0 8px;font-weight:700;white-space:nowrap}
+
+/* 目錄 */
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:28px 0 6px}
+.toc a{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border-radius:16px;
+  padding:14px 16px;border:1px solid var(--line);font-weight:500;line-height:1.5}
+.toc a b{display:block;color:var(--coral);font-size:.78em;letter-spacing:.12em}
+
+/* 章節 */
+section.chap{background:var(--paper);border-radius:26px;padding:30px 24px;margin:32px 0;box-shadow:0 4px 20px rgba(20,70,80,.06)}
+.chap-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;
+  border-bottom:2px solid var(--line);padding-bottom:14px;margin-bottom:18px}
+.chap-no{color:var(--coral);font-weight:700;letter-spacing:.2em;font-size:.8em}
+.chap h2{margin:2px 0 0;font-size:1.55em;color:var(--teal)}
+.listen{background:var(--teal-l);color:var(--teal);border:2px solid var(--teal);border-radius:30px;padding:8px 18px;
+  font-size:.85em;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
+.listen:active{transform:scale(.96)}
+h3{font-size:1.22em;margin:26px 0 8px;display:flex;align-items:center;gap:10px;color:#1c3b44}
+h3 .dot{width:12px;height:12px;border-radius:50%;background:var(--coral);flex:none}
+.rd{cursor:pointer}
+p.rd{margin:8px 0}
+.fig{background:linear-gradient(180deg,#f7fcfd,#eef7f8);border-radius:20px;padding:12px;margin:14px 0;border:1px solid var(--line)}
+.fig svg{width:100%;height:auto;display:block}
+.cap{text-align:center;font-size:.8em;color:var(--muted);margin-top:4px}
+.card{border-radius:18px;padding:16px 18px;margin:14px 0;border:1px solid var(--line);background:#fbfefe}
+.card.good{background:var(--green-l);border-color:#bfe2c9}
+.card.warn{background:var(--coral-l);border-color:#f4c7ba}
+.card.tip{background:var(--gold-l);border-color:#f0dcaa}
+.card h4{margin:0 0 4px;font-size:1.05em;display:flex;gap:8px;align-items:center}
+.stat{display:flex;align-items:center;gap:18px;border-radius:18px;padding:16px 20px;margin:12px 0;
+  background:linear-gradient(90deg,var(--teal-l),#fff)}
+.stat .n{font-family:"Noto Serif TC","Noto Serif CJK TC",serif;font-size:2.3em;font-weight:900;color:var(--teal);line-height:1;white-space:nowrap}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:640px){.three{grid-template-columns:1fr}}
+.three .card{margin:0}
+.three.two{grid-template-columns:1fr 1fr}
+@media(max-width:640px){.three.two{grid-template-columns:1fr}}
+.three .card.best{border:2.5px solid var(--green);background:var(--green-l)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+.steps li{counter-increment:s;position:relative;padding:10px 12px 10px 56px;margin:8px 0;background:var(--teal-l);border-radius:14px}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:10px;width:34px;height:34px;border-radius:50%;
+  background:var(--teal);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.mine{border:2px solid #f1d3c9;border-radius:22px;padding:18px;margin:22px 0;background:#fffaf8}
+.mine-tag{display:inline-block;background:var(--coral);color:#fff;font-weight:700;border-radius:10px;padding:2px 12px;font-size:.8em;letter-spacing:.1em}
+.mine h3{margin-top:8px}
+.note{font-size:.85em;color:var(--muted)}
+.end{background:#eef6f7;text-align:center;border-radius:18px;padding:18px;margin-top:26px;font-size:.92em}
+
+/* 播放列 */
+.player{position:fixed;left:0;right:0;bottom:0;background:rgba(23,50,58,.97);color:#fff;z-index:50;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 22px rgba(0,0,0,.22)}
+.player .row{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.pbtn{background:#36565f;color:#fff;border:none;border-radius:12px;padding:11px 14px;font-size:17px;font-weight:700;
+  cursor:pointer;font-family:inherit;min-width:76px}
+.pbtn.main{background:var(--gold);color:#2a2a2a}
+.pbtn:disabled{opacity:.4}
+.speed{display:flex;align-items:center;gap:6px;font-size:16px}
+.speed input{width:110px;accent-color:var(--gold)}
+.player select{font-size:16px;padding:6px 8px;border-radius:10px;border:none;max-width:200px;font-family:inherit}
+.status{text-align:center;font-size:14px;opacity:.8;margin:4px auto 0;max-width:860px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 聲音問題解決 */
+.sos{display:flex;align-items:center;gap:14px;background:linear-gradient(90deg,#fff1d6,#ffe3d8);border:2.5px solid var(--coral);
+  border-radius:20px;padding:16px 18px;margin:22px 0 0;cursor:pointer;font-family:inherit;font-size:1em;width:100%;text-align:left;color:var(--ink)}
+.sos .ic{font-size:2em;line-height:1}
+.sos b{color:#b4432c;font-size:1.1em;display:block}
+.sos small{color:#6a4a3a}
+.sbar{display:none;position:sticky;top:0;z-index:60;background:#b4432c;color:#fff;padding:12px 14px;text-align:center;font-size:.95em;line-height:1.6}
+.sbar a,.sbar button{display:inline-block;margin:6px 4px 0;background:#fff;color:#b4432c;border:none;border-radius:30px;padding:8px 18px;
+  font-weight:700;text-decoration:none;font-size:1em;font-family:inherit;cursor:pointer}
+.pbtn.help{background:var(--coral)}
+.modal{display:none;position:fixed;inset:0;background:rgba(20,40,46,.6);z-index:100;overflow-y:auto;padding:20px 12px 40px}
+.modal.show{display:block}
+.mbox{background:#fff;border-radius:24px;max-width:640px;margin:0 auto;padding:22px 20px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.mbox h2{margin:0 0 6px;color:#b4432c;font-size:1.4em}
+.mbox h3{margin:18px 0 6px;font-size:1.1em;color:var(--teal)}
+.mbox ol{margin:6px 0;padding-left:1.4em}
+.mbox li{margin:6px 0}
+.mbox .hl{background:var(--gold-l);border-radius:14px;padding:10px 14px;margin:8px 0}
+.mbox .close{display:block;width:100%;margin-top:18px;background:var(--teal);color:#fff;border:none;border-radius:16px;padding:14px;
+  font-size:1.05em;font-weight:700;font-family:inherit;cursor:pointer}
+.mbox .tag{display:inline-block;background:var(--coral);color:#fff;border-radius:8px;padding:0 8px;font-size:.75em;margin-left:6px;vertical-align:middle}
+
+.cover h1{margin-top:22px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+@media(max-width:640px){.cmp{grid-template-columns:1fr}}
+.cmp .col{border-radius:20px;padding:16px 18px;border:2px solid}
+.cmp .lcr{background:var(--green-l);border-color:#9fd1af}
+.cmp .nsfr{background:#e6f0fa;border-color:#a9c8e6}
+.cmp .hd{font-size:.85em;font-weight:700;color:var(--muted);letter-spacing:.1em}
+.cmp .nm{font-family:"Noto Serif TC","Noto Serif CJK TC",serif;font-size:1.25em;font-weight:900;margin:2px 0 8px}
+.cmp .lcr .nm{color:#2c6b44}.cmp .nsfr .nm{color:#2b6fa8}
+.cmp .row2{display:flex;gap:10px;padding:6px 0;border-top:1px dashed rgba(0,0,0,.12);line-height:1.6}
+.cmp .row2 span{flex:none;width:4.6em;color:var(--muted);font-size:.88em;padding-top:2px}
+.cmp .row2 b{color:var(--ink);font-weight:700}
+.formula{background:#17323a;color:#fff;border-radius:20px;padding:20px 18px;margin:14px 0;text-align:center}
+.formula .f{font-size:1.12em;font-weight:700;line-height:2}
+.formula .num{display:inline-block;background:#3c8c5a;border-radius:10px;padding:0 10px;margin:2px 0}
+.formula .den{display:inline-block;background:#e2674f;border-radius:10px;padding:0 10px;margin:2px 0}
+.formula.blue .num{background:#2b6fa8}
+.formula .pass{margin-top:8px;color:var(--gold);font-weight:700}
+.summary{background:linear-gradient(135deg,#fff4dc,#e3f4f6);border:2.5px solid var(--gold);border-radius:24px;padding:20px 22px;margin:26px 0 0;font-size:1.08em}
+.summary .tt{font-family:"Noto Serif TC","Noto Serif CJK TC",serif;font-size:1.25em;font-weight:900;color:#9a6a0c}
+.summary p{margin:8px 0}
+
+.series{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 0}
+.series a{font-size:.9em;padding:6px 14px;border-radius:999px;border:2px solid var(--teal);color:var(--teal);text-decoration:none;font-weight:700;background:#fff}
+.series a.on{background:var(--teal);color:#fff}
+.nextep{display:flex;align-items:center;gap:14px;margin:22px 0 0;padding:18px 20px;border-radius:20px;background:linear-gradient(135deg,#e6f0fa,#e3f4f6);border:2.5px solid #5b9bd0;text-decoration:none;color:var(--ink)}
+.nextep .ic{font-size:2em}
+.nextep b{display:block;font-size:1.1em;color:#2b6fa8}
+.nextep small{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="cover" id="top">
+  <div class="wrap">
+    <span class="badge">看懂銀行・巴塞爾協定三系列</span>
+    <div class="series"><a class="on" href="bank-lcr.html">第一集 LCR</a><a href="bank-nsfr.html">第二集 NSFR</a></div>
+    <h1 class="rd" id="coverTitle" data-say="第一集，銀行的救命零用錢：一次看懂 LCR。">第一集<br>銀行的<wbr><em style="white-space:nowrap">「救命零用錢」</em><br>一次看懂 LCR</h1>
+    <p class="sub">不懂財經也能看懂：<br>銀行為什麼要隨時準備好現金？</p>
+    <svg viewBox="0 0 640 360" aria-hidden="true">
+      <!-- 銀行 -->
+      <path d="M190 120 L320 50 L450 120Z" fill="#1f6f78"/>
+      <rect x="200" y="120" width="240" height="16" fill="#17525a"/>
+      <g fill="#fff" stroke="#9bbcc1" stroke-width="3">
+        <rect x="216" y="140" width="26" height="110" rx="4"/><rect x="270" y="140" width="26" height="110" rx="4"/>
+        <rect x="344" y="140" width="26" height="110" rx="4"/><rect x="398" y="140" width="26" height="110" rx="4"/>
+      </g>
+      <rect x="196" y="250" width="248" height="18" rx="4" fill="#17525a"/>
+      <circle cx="320" cy="96" r="16" fill="#f2b84b"/>
+      <text x="320" y="103" font-size="20" font-weight="900" fill="#5a3d05" text-anchor="middle">$</text>
+      <!-- 盾牌 -->
+      <g transform="translate(98,150)">
+        <path d="M0 -60 L54 -40 L54 10 C54 50 24 70 0 80 C-24 70 -54 50 -54 10 L-54 -40Z" fill="#3c8c5a"/>
+        <text x="0" y="6" font-size="26" font-weight="900" fill="#fff" text-anchor="middle">LCR</text>
+        <text x="0" y="36" font-size="16" font-weight="700" fill="#e4f4e8" text-anchor="middle">30 天</text>
+      </g>
+      <g transform="translate(542,150)" opacity=".22">
+        <path d="M0 -60 L54 -40 L54 10 C54 50 24 70 0 80 C-24 70 -54 50 -54 10 L-54 -40Z" fill="#2b6fa8"/>
+        <text x="0" y="6" font-size="24" font-weight="900" fill="#fff" text-anchor="middle">NSFR</text>
+        <text x="0" y="36" font-size="16" font-weight="700" fill="#dceaf7" text-anchor="middle">12 個月</text>
+      </g>
+      <!-- 鈔票 -->
+      <g transform="translate(250,286)">
+        <rect x="0" y="0" width="140" height="56" rx="8" fill="#7cc79a" stroke="#3c8c5a" stroke-width="3"/>
+        <circle cx="70" cy="28" r="16" fill="#e4f4e8"/>
+        <text x="70" y="35" font-size="20" font-weight="900" fill="#3c8c5a" text-anchor="middle">$</text>
+      </g>
+      <text x="98" y="268" font-size="18" font-weight="700" fill="#3c8c5a" text-anchor="middle">短期救急</text>
+      <text opacity=".22" x="542" y="268" font-size="18" font-weight="700" fill="#2b6fa8" text-anchor="middle">長期固本</text>
+    </svg>
+    <button class="bigbtn" onclick="playAll()">🔊 從頭開始朗讀</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- 使用說明（不朗讀） -->
+  <div class="guide">
+    <h2>📖 使用說明</h2>
+    <ol>
+      <li>按上方紅色的 <span class="key">🔊 從頭開始朗讀</span>，就會從第一章一路唸到最後。</li>
+      <li>每一章右上角都有 <span class="key">🔊 聽這一章</span>，只想聽某一章，按它就好。</li>
+      <li>用手指<b>點任何一段文字</b>，就會從那一段開始唸，畫面會跟著捲動。</li>
+      <li>畫面最下方是控制列：<span class="key">⏸ 暫停</span> <span class="key">▶ 繼續</span> <span class="key">⏹ 停止</span>，拉動 <span class="key">🐢 速度 🐇</span> 可調慢或調快。</li>
+      <li>字太小？按控制列的 <span class="key">字＋</span> <span class="key">字－</span> 調整大小。</li>
+      <li>覺得聲音不好聽或太吵？用控制列的 <span class="key">🗣️ 聲音</span> 換一個你喜歡的聲音，或用 <span class="key">🔈 音量 🔊</span> 調小聲。</li>
+      <li>按了沒聲音？請確認手機<b>不是靜音</b>、音量已打開；用 LINE 打開沒聲音時，請點右上角改用<b>手機瀏覽器</b>開啟。</li>
+    </ol>
+  </div>
+
+  <button class="sos" onclick="showHelp()">
+    <span class="ic">🔇</span>
+    <span><b>按了朗讀沒有聲音？點這裡</b><small>三星、Android、iPhone、LINE 的解決方法</small></span>
+  </button>
+
+  <nav class="toc">
+    <a href="#c1"><b>第一章</b>有錢卻沒現金</a>
+    <a href="#c2"><b>第二章</b>LCR 是什麼</a>
+    <a href="#c3"><b>第三章</b>LCR 怎麼算</a>
+    <a href="#c4"><b>第四章</b>LCR 也有代價</a>
+  </nav>
+
+  <section class="chap" id="c1">
+    <div class="chap-head">
+      <div><div class="chap-no">CHAPTER 1・第一章</div>
+        <h2 class="rd" data-say="第一章，銀行也會有錢，卻沒現金。">銀行也會「有錢卻沒現金」</h2></div>
+      <button class="listen" onclick="playSection('c1')">🔊 聽這一章</button>
+    </div>
+    <div class="fig">
+      <svg viewBox="0 0 640 270" aria-hidden="true">
+        <!-- 房子 -->
+        <g transform="translate(40,40)">
+          <path d="M0 80 L70 20 L140 80Z" fill="#e2674f"/><rect x="14" y="80" width="112" height="90" fill="#fff4dc" stroke="#a8740f" stroke-width="4"/>
+          <rect x="54" y="120" width="32" height="50" fill="#a8740f"/><rect x="24" y="96" width="24" height="22" fill="#9fd8f0"/><rect x="92" y="96" width="24" height="22" fill="#9fd8f0"/>
+        </g>
+        <g transform="translate(170,70) scale(.8)">
+          <path d="M0 80 L70 20 L140 80Z" fill="#2b8f99"/><rect x="14" y="80" width="112" height="90" fill="#fff4dc" stroke="#a8740f" stroke-width="4"/>
+          <rect x="54" y="120" width="32" height="50" fill="#a8740f"/><rect x="24" y="96" width="24" height="22" fill="#9fd8f0"/><rect x="92" y="96" width="24" height="22" fill="#9fd8f0"/>
+        </g>
+        <text x="150" y="252" font-size="20" font-weight="900" fill="#1f6f78" text-anchor="middle">很多房子：看起來很有錢</text>
+        <!-- 空口袋 -->
+        <g transform="translate(400,60)">
+          <path d="M0 0 H90 V60 Q45 110 0 60Z" fill="#c9d6da" stroke="#5e6f78" stroke-width="4"/>
+          <path d="M0 0 Q45 30 90 0" stroke="#5e6f78" stroke-width="4" fill="none"/>
+          <text x="45" y="62" font-size="22" font-weight="900" fill="#5e6f78" text-anchor="middle">空</text>
+        </g>
+        <!-- 麵 -->
+        <g transform="translate(540,90)">
+          <path d="M-50 0 H50 Q46 52 0 56 Q-46 52 -50 0Z" fill="#fff" stroke="#a8740f" stroke-width="4"/>
+          <path d="M-36 0 q8 -24 0 -44 M-12 0 q8 -24 0 -44 M12 0 q8 -24 0 -44" stroke="#f2b84b" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M-60 -60 L60 70 M60 -60 L-60 70" stroke="#e2674f" stroke-width="8" stroke-linecap="round" opacity=".85"/>
+        </g>
+        <text x="490" y="252" font-size="20" font-weight="900" fill="#e2674f" text-anchor="middle">口袋沒錢：連一碗麵都買不起</text>
+        <line x1="320" y1="20" x2="320" y2="230" stroke="#dcebec" stroke-width="3" stroke-dasharray="6 8"/>
+      </svg>
+      <div class="cap">流動性危機：有資產，卻拿不出現金</div>
+    </div>
+    <p class="rd" data-say="想像一個人擁有好幾棟大房子，看起來很有錢，口袋裡卻一張鈔票都沒有，結果連一碗麵都買不起。這就叫流動性危機：有資產，卻拿不出現金。">想像一個人擁有好幾棟大房子，看起來很有錢，口袋裡卻一張鈔票都沒有，結果連一碗麵都買不起。這就叫<b>流動性危機</b>：有資產，卻拿不出現金。</p>
+    <div class="card rd" data-say="流動性，就是東西多快能變成真鈔票。現金馬上能用，流動性最高；房子要賣很久才換得到錢，流動性就很低。">
+      <h4>⚡ 流動性</h4>就是東西<b>「多快能變成真鈔票」</b>。現金馬上能用，流動性最高；房子要賣很久才換得到錢，流動性就很低。
+    </div>
+    <div class="fig">
+      <svg viewBox="0 0 640 250" aria-hidden="true">
+        <line x1="20" y1="200" x2="620" y2="200" stroke="#9bbcc1" stroke-width="4"/>
+        <g font-size="17" font-weight="700" text-anchor="middle">
+          <g transform="translate(80,200) rotate(-62)"><rect x="0" y="-26" width="120" height="52" rx="8" fill="#e2674f"/></g>
+          <g transform="translate(190,200) rotate(-48)"><rect x="0" y="-26" width="120" height="52" rx="8" fill="#ec8a5f"/></g>
+          <g transform="translate(300,200) rotate(-32)"><rect x="0" y="-26" width="120" height="52" rx="8" fill="#f2b84b"/></g>
+          <g transform="translate(410,200) rotate(-14)"><rect x="0" y="-26" width="120" height="52" rx="8" fill="#9fd3d8"/></g>
+          <rect x="532" y="80" width="52" height="120" rx="8" fill="#1f6f78"/>
+        </g>
+        <g font-size="17" font-weight="700" text-anchor="middle">
+          <text x="90" y="232" fill="#b4432c">① 房價跌</text>
+          <text x="200" y="232" fill="#b4432c">② 沒人借錢</text>
+          <text x="310" y="232" fill="#a8740f">③ 利息飆高</text>
+          <text x="430" y="232" fill="#1f6f78">④ 沒現金</text>
+          <text x="558" y="232" fill="#1f6f78">⑤ 倒閉</text>
+        </g>
+      </svg>
+    </div>
+    <p class="rd" data-say="二零零八年，有些銀行把太多錢，借給很可能環不出錢的人，也就是高風險貸款。後來借錢的人環不出來，銀行帳面上雖然還有很多借據和資產，卻換不成現金。民眾來領錢時，銀行拿不出鈔票，最後倒閉。">2008 年，有些銀行把太多錢借給<b>很可能還不出錢的人</b>，也就是<b>高風險貸款</b>。後來借錢的人還不出來，銀行帳面上雖然還有很多借據和資產，卻換不成現金。民眾來領錢時，銀行拿不出鈔票，最後倒閉。</p>
+  </section>
+
+  <section class="chap" id="c2">
+    <div class="chap-head">
+      <div><div class="chap-no">CHAPTER 2・第二章</div>
+        <h2 class="rd" data-say="第二章，LCR：規定銀行，準備好救命零用錢。">LCR：規定銀行<br>準備好救命零用錢</h2></div>
+      <button class="listen" onclick="playSection('c2')">🔊 聽這一章</button>
+    </div>
+    <p class="rd" data-say="為了不讓歷史重演，全世界的銀行多了一條規定，叫做流動性覆蓋率，英文全名是 Liquidity Coverage Ratio，縮寫 LCR。">為了不讓歷史重演，全世界的銀行多了一條規定，叫做<b>流動性覆蓋率</b>，英文全名是 <b>Liquidity Coverage Ratio</b>，縮寫 <b>LCR</b>。</p>
+    <div class="three">
+      <div class="card rd" data-say="Liquidity：流動性，也就是變成現金的速度。"><h4>Liquidity</h4>流動性，也就是<b>變成現金的速度</b>。</div>
+      <div class="card rd" data-say="Coverage：覆蓋、支應，也就是夠不夠付。"><h4>Coverage</h4>覆蓋、支應，也就是<b>夠不夠付</b>。</div>
+      <div class="card rd" data-say="Ratio：比率。"><h4>Ratio</h4><b>比率</b>。</div>
+    </div>
+    <div class="stat rd" data-say="合起來，就是：手邊能馬上變現的錢，夠不夠付短期要付的錢。">
+      <div class="n">💡</div><div>合起來，就是「<b>手邊能馬上變現的錢，夠不夠付短期要付的錢</b>」。</div>
+    </div>
+    <div class="fig">
+      <svg viewBox="0 0 640 290" aria-hidden="true">
+        <!-- 撲滿 -->
+        <g transform="translate(230,160)">
+          <ellipse cx="0" cy="0" rx="130" ry="96" fill="#f7b6c2" stroke="#d98a98" stroke-width="5"/>
+          <ellipse cx="122" cy="6" rx="28" ry="24" fill="#f49aac" stroke="#d98a98" stroke-width="4"/>
+          <circle cx="114" cy="2" r="5" fill="#a85868"/><circle cx="130" cy="2" r="5" fill="#a85868"/>
+          <circle cx="70" cy="-34" r="9" fill="#2f2a24"/>
+          <path d="M40 -86 L66 -120 L80 -78Z" fill="#f49aac" stroke="#d98a98" stroke-width="4" stroke-linejoin="round"/>
+          <rect x="-40" y="-100" width="80" height="12" rx="6" fill="#a85868"/>
+          <g fill="#d98a98"><rect x="-90" y="78" width="30" height="40" rx="10"/><rect x="50" y="78" width="30" height="40" rx="10"/></g>
+          <path d="M-128 -10 q-30 -10 -24 -36" stroke="#d98a98" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <text x="-10" y="20" font-size="26" font-weight="900" fill="#fff" text-anchor="middle">救命零用錢</text>
+        </g>
+        <!-- 硬幣 -->
+        <g transform="translate(230,30)">
+          <circle r="20" fill="#f2b84b" stroke="#a8740f" stroke-width="3"/><text y="8" font-size="22" font-weight="900" fill="#5a3d05" text-anchor="middle">$</text>
+        </g>
+        <path d="M230 54 v20" stroke="#a8740f" stroke-width="4" stroke-dasharray="4 5"/>
+        <!-- 日曆 -->
+        <g transform="translate(500,80)">
+          <rect x="0" y="0" width="110" height="120" rx="14" fill="#fff" stroke="#1f6f78" stroke-width="5"/>
+          <rect x="0" y="0" width="110" height="34" rx="12" fill="#1f6f78"/>
+          <text x="55" y="25" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">至少夠用</text>
+          <text x="55" y="88" font-size="40" font-weight="900" fill="#e2674f" text-anchor="middle">30</text>
+          <text x="55" y="112" font-size="17" font-weight="700" fill="#1f6f78" text-anchor="middle">天</text>
+        </g>
+        <text x="555" y="236" font-size="17" font-weight="700" fill="#1f6f78" text-anchor="middle">大家一起來領錢</text>
+        <text x="555" y="260" font-size="17" font-weight="700" fill="#1f6f78" text-anchor="middle">也撐得住</text>
+      </svg>
+    </div>
+    <p class="rd" data-say="把銀行想成一個大撲滿：萬一大家同時來把錢拿走，撲滿裡就得有足夠的救命零用錢。LCR 就是規定銀行，平常就要準備好，至少夠用三十天的救命零用錢。">把銀行想成一個大撲滿 🐷：萬一大家同時來把錢拿走，撲滿裡就得有足夠的「<b>救命零用錢</b>」。LCR 就是規定銀行，<b>平常就要準備好至少夠用 30 天的救命零用錢</b>。</p>
+    <p class="rd" data-say="救命零用錢的正式名稱，叫高品質流動性資產，英文全名是 High-Quality Liquid Assets，縮寫 HQLA，意思是又安全、又能很快換成現金的資產。主要有三種。">救命零用錢的正式名稱叫<b>高品質流動性資產</b>，英文全名是 <b>High-Quality Liquid Assets</b>，縮寫 <b>HQLA</b>，意思是「<b>又安全、又能很快換成現金的資產</b>」。主要有三種：</p>
+    <div class="card good rd" data-say="第一種，現金：真的鈔票，隨時能用。">
+      <h4>💵 現金</h4>真的鈔票，隨時能用。
+    </div>
+    <div class="card rd" data-say="第二種，約當現金：英文是 Cash Equivalents。Equivalent 是相等的意思，中文翻成約當，也就是大約相當於。它指跟現金幾乎一樣、很快就能用的錢，就像手機裡能直接掃碼付款的電子錢包。">
+      <h4>📱 約當現金</h4>英文是 <b>Cash Equivalents</b>。Equivalent 是「相等」的意思，中文翻成「約當」，也就是「大約相當於」。它指<b>跟現金幾乎一樣、很快就能用的錢</b>，就像手機裡能直接掃碼付款的電子錢包。
+    </div>
+    <div class="card tip rd" data-say="第三種，短期公債：公債是政府開的借據。短期公債就像一張下個月就到期、政府保證兌現的借據，想提早換現金，馬上有人用幾乎原價跟你買。">
+      <h4>📜 短期公債</h4><b>公債</b>是政府開的借據。短期公債就像一張「<b>下個月就到期、政府保證兌現</b>」的借據，想提早換現金，馬上有人用幾乎原價跟你買。
+    </div>
+  </section>
+
+  <section class="chap" id="c3">
+    <div class="chap-head">
+      <div><div class="chap-no">CHAPTER 3・第三章</div>
+        <h2 class="rd" data-say="第三章，LCR 怎麼算？">LCR 怎麼算？</h2></div>
+      <button class="listen" onclick="playSection('c3')">🔊 聽這一章</button>
+    </div>
+    <div class="formula rd" data-say="公式：LCR 等於，救命零用錢 HQLA，除以未來三十天要付出去的錢。">
+      <div class="f">LCR ＝ <span class="num">救命零用錢 HQLA</span> ÷ <span class="den">未來 30 天要付出去的錢</span></div>
+      <div class="pass">至少要 100%</div>
+    </div>
+    <p class="rd" data-say="未來三十天要付出去的錢，是指預估會被領走的錢，減掉預估會流進來的錢。計算時要假設最糟的情況：大家都搶著來領錢。"><b>未來 30 天要付出去的錢</b>，是指預估會被領走的錢，減掉預估會流進來的錢。計算時要假設最糟的情況：<b>大家都搶著來領錢</b>。</p>
+    <p class="rd" data-say="規定是：LCR 至少要百分之一百，也就是救命零用錢，至少要夠付三十天要付的錢。">規定是：<b>LCR 至少要 100%</b>，也就是救命零用錢至少要夠付 30 天要付的錢。</p>
+    <div class="fig">
+      <svg viewBox="0 0 640 300" aria-hidden="true">
+        <!-- 長條比較 A -->
+        <g transform="translate(160,0)">
+          <text x="0" y="34" font-size="22" font-weight="900" fill="#3c8c5a" text-anchor="middle">150% 及格 ✓</text>
+          <line x1="-120" y1="240" x2="120" y2="240" stroke="#9bbcc1" stroke-width="3"/>
+          <rect x="-90" y="90" width="70" height="150" rx="8" fill="#3c8c5a"/>
+          <text x="-55" y="80" font-size="18" font-weight="900" fill="#3c8c5a" text-anchor="middle">150 元</text>
+          <rect x="20" y="140" width="70" height="100" rx="8" fill="#e2674f"/>
+          <text x="55" y="130" font-size="18" font-weight="900" fill="#e2674f" text-anchor="middle">100 元</text>
+          <line x1="-95" y1="140" x2="-15" y2="140" stroke="#fff" stroke-width="3" stroke-dasharray="5 5"/>
+          <text x="-55" y="122" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">多 50</text>
+          <text x="-55" y="264" font-size="16" font-weight="700" fill="#3c8c5a" text-anchor="middle">救命資產</text>
+          <text x="55" y="264" font-size="16" font-weight="700" fill="#e2674f" text-anchor="middle">30 天流出</text>
+        </g>
+        <line x1="320" y1="20" x2="320" y2="280" stroke="#dcebec" stroke-width="3" stroke-dasharray="6 8"/>
+        <!-- 長條比較 B -->
+        <g transform="translate(480,0)">
+          <text x="0" y="34" font-size="22" font-weight="900" fill="#e2674f" text-anchor="middle">60% 不及格 ✗</text>
+          <line x1="-120" y1="240" x2="120" y2="240" stroke="#9bbcc1" stroke-width="3"/>
+          <rect x="-90" y="180" width="70" height="60" rx="8" fill="#7cc79a"/>
+          <rect x="-90" y="140" width="70" height="40" rx="8" fill="none" stroke="#e2674f" stroke-width="3" stroke-dasharray="6 5"/>
+          <text x="-55" y="166" font-size="14" font-weight="700" fill="#e2674f" text-anchor="middle">缺 40</text>
+          <text x="-55" y="217" font-size="18" font-weight="900" fill="#fff" text-anchor="middle">60 元</text>
+          <rect x="20" y="140" width="70" height="100" rx="8" fill="#e2674f"/>
+          <text x="55" y="130" font-size="18" font-weight="900" fill="#e2674f" text-anchor="middle">100 元</text>
+          <text x="-55" y="264" font-size="16" font-weight="700" fill="#3c8c5a" text-anchor="middle">救命資產</text>
+          <text x="55" y="264" font-size="16" font-weight="700" fill="#e2674f" text-anchor="middle">30 天流出</text>
+        </g>
+      </svg>
+    </div>
+    <p class="rd" data-say="舉例：未來三十天，大家會來領走一百元，銀行口袋裡準備了一百五十元。"><b>舉例</b>：未來 30 天大家會來領走 <b>100 元</b>，銀行口袋裡準備了 <b>150 元</b>。</p>
+    <div class="three two">
+      <div class="card best rd" data-say="一百五十除以一百，等於百分之一百五十：付完還多出五十元，及格。">
+        <h4>✅ 150 ÷ 100 ＝ 150%</h4>付完還多出 50 元，<b>及格</b>。
+      </div>
+      <div class="card warn rd" data-say="如果只準備六十元：六十除以一百，等於百分之六十，只夠付六成，不及格。">
+        <h4>❌ 60 ÷ 100 ＝ 60%</h4>如果只準備 60 元，只夠付六成，<b>不及格</b>。
+      </div>
+    </div>
+  </section>
+
+  <section class="chap" id="c4">
+    <div class="chap-head">
+      <div><div class="chap-no">CHAPTER 4・第四章</div>
+        <h2 class="rd" data-say="第四章，LCR 也有代價。">LCR 也有代價</h2></div>
+      <button class="listen" onclick="playSection('c4')">🔊 聽這一章</button>
+    </div>
+    <div class="fig">
+      <svg viewBox="0 0 640 250" aria-hidden="true">
+        <path d="M290 210 L350 210 L320 160Z" fill="#5e6f78"/>
+        <rect x="80" y="146" width="480" height="14" rx="6" fill="#36565f"/>
+        <!-- 左：安全 -->
+        <g transform="translate(160,0)">
+          <path d="M0 40 L46 56 L46 92 C46 120 20 134 0 142 C-20 134 -46 120 -46 92 L-46 56Z" fill="#3c8c5a"/>
+          <path d="M-14 90 L-4 100 L16 78" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="0" y="196" font-size="20" font-weight="900" fill="#3c8c5a" text-anchor="middle">安全穩健</text>
+          <text x="0" y="222" font-size="15" fill="#3c8c5a" text-anchor="middle">錢留手邊，利息少</text>
+        </g>
+        <!-- 右：獲利 -->
+        <g transform="translate(480,0)">
+          <circle cx="-22" cy="110" r="28" fill="#f2b84b"/><circle cx="14" cy="96" r="28" fill="#f7cf7a"/><circle cx="0" cy="60" r="26" fill="#f2b84b"/>
+          <g font-size="22" font-weight="900" fill="#5a3d05" text-anchor="middle"><text x="-22" y="118">$</text><text x="14" y="104">$</text><text x="0" y="68">$</text></g>
+          <text x="0" y="196" font-size="20" font-weight="900" fill="#a8740f" text-anchor="middle">獲利</text>
+          <text x="0" y="222" font-size="15" fill="#a8740f" text-anchor="middle">錢借出去，現金少</text>
+        </g>
+        <text x="320" y="40" font-size="20" font-weight="700" fill="#1f6f78" text-anchor="middle">找到平衡點</text>
+      </svg>
+    </div>
+    <p class="rd" data-say="錢留在口袋裡雖然安全，卻不能拿去借給別人賺利息，銀行就賺得比較少。而且未來的危機，可能比二零零八年更嚴重，百分之一百夠不夠，誰也無法保證。">錢留在口袋裡雖然安全，卻不能拿去借給別人賺利息，銀行就賺得比較少。而且未來的危機可能比 2008 年更嚴重，<b>100% 夠不夠，誰也無法保證</b>。</p>
+    <div class="summary rd" data-say="所以，防範危機要兩件事一起做。第一，口袋留足現金，萬一出狀況，銀行還撐得住。第二，從源頭不要隨便借錢給環不出錢的人，銀行一開始就少出狀況。下一集，我們來認識第二道防線，NSFR。謝謝收聽。">
+      <div class="tt">🌟 小結</div>
+      <p>防範危機要兩件事一起做：</p>
+      <p>① <b>口袋留足現金</b>：萬一出狀況，銀行還撐得住。</p>
+      <p>② <b>不要隨便借錢給還不出錢的人</b>：從源頭讓銀行少出狀況。</p>
+    </div>
+    <a class="nextep" href="bank-nsfr.html"><span class="ic">👉</span><span><b>看第二集：銀行的錢穩不穩？</b><small>淨穩定資金比率 NSFR</small></span></a>
+    <div class="end">📌 本刊為金融知識科普整理，僅供學習參考，不構成任何投資建議。</div>
+  </section>
+
+  <p style="text-align:center;margin:30px 0"><a href="#top" style="color:var(--teal)">⬆ 回到首頁</a></p>
+</div>
+
+<!-- ===================== 播放控制列 ===================== -->
+<div class="player">
+  <div class="row">
+    <button class="pbtn main" id="btnPlay" onclick="togglePause()">▶ 朗讀</button>
+    <button class="pbtn" id="btnStop" onclick="stopAll()" disabled>⏹ 停止</button>
+    <button class="pbtn help" onclick="showHelp()">🔇 沒聲音？</button>
+    <div class="speed">🐢<input type="range" id="rate" min="0.6" max="1.4" step="0.1" value="0.9">🐇 <span id="rateTxt">0.9</span></div>
+    <button class="pbtn" onclick="fontSize(-1)">字－</button><button class="pbtn" onclick="fontSize(1)">字＋</button>
+  </div>
+  <div class="row" style="margin-top:6px">
+    <label class="speed">🗣️ 聲音 <select id="voiceSel"><option>自動選擇</option></select></label>
+    <div class="speed">🔈<input type="range" id="vol" min="0.3" max="1" step="0.1" value="0.9">🔊</div>
+  </div>
+  <div class="status" id="status">點任何一段文字，就會從那裡開始唸</div>
+</div>
+
+<script>
+/* 備用：萬一共用的 speak.js 沒有載入（例如直接傳檔案給別人），用最簡單的方式朗讀 */
+if (!window.Speak) (function(){
+  const sy = window.speechSynthesis; let list = [], i = 0, on = false, pz = false, o = {}, rate = 0.9, vol = 0.9, gen = 0;
+  const st = [], ch = [];
+  const fire = (a, x) => a.forEach(f => { try { f(x); } catch(e){} });
+  function next(){
+    if (!on) return;
+    if (i >= list.length){ on = false; fire(ch); fire(st, ''); o.onDone && o.onDone(); return; }
+    const it = list[i], my = ++gen;
+    o.onItem && o.onItem(it, i);
+    const u = new SpeechSynthesisUtterance(String(it.text || it).replace(/[「」（）()]/g, '，'));
+    u.lang = 'zh-TW'; u.rate = rate; u.volume = vol;
+    u.onend = u.onerror = () => { if (my === gen && on){ i++; setTimeout(next, 200); } };
+    window._u = u; sy.speak(u);
+  }
+  window.Speak = {
+    play(l, s, opts){ if (!sy) { alert('這個瀏覽器不能朗讀，請用 Chrome 或 Safari 開啟。'); return; } list = l; i = s || 0; o = opts || {}; on = true; pz = false; gen++; sy.cancel(); fire(ch); next(); },
+    stop(){ on = false; pz = false; gen++; sy && sy.cancel(); fire(ch); fire(st, ''); },
+    pause(){ if (!on) return; on = false; pz = true; gen++; sy.cancel(); fire(ch); },
+    resume(){ if (!pz) return; on = true; pz = false; fire(ch); next(); },
+    isPlaying: () => on, isPaused: () => pz,
+    setRate(r){ rate = r; }, setVolume(v){ vol = v; },
+    onStatus(f){ st.push(f); }, onChange(f){ ch.push(f); }, onVoices(){},
+    setVoice(){}, showHelp(){ alert('沒有聲音時：請用 Chrome（Android）或 Safari（iPhone）開啟，並把媒體音量調大。'); }
+  };
+})();
+</script>
+<script>
+/* ===== 本頁的朗讀控制（聲音引擎在共用的 speak.js） ===== */
+const blocks = Array.from(document.querySelectorAll('.rd'));
+// 首頁朗讀順序：先唸標題，再唸祝福經文
+(function(){ const t = document.getElementById('coverTitle'); blocks.splice(blocks.indexOf(t), 1); blocks.unshift(t); })();
+
+function setStatus(t){ document.getElementById('status').textContent = t || '點任何一段文字，就會從那裡開始唸'; }
+function updateButtons(){
+  const inGap = !!gapTimer, gapPaused = !gapTimer && !!gapNext;
+  document.getElementById('btnPlay').textContent = (Speak.isPlaying() || inGap) ? '⏸ 暫停' : ((Speak.isPaused() || gapPaused) ? '▶ 繼續' : '▶ 朗讀');
+  document.getElementById('btnStop').disabled = !Speak.isPlaying() && !Speak.isPaused() && !gapNext;
+}
+function inView(el){ const r = el.getBoundingClientRect(); return r.top > 60 && r.bottom < innerHeight - 220; }
+function items(els){ return els.map(el => ({ text: el.dataset.say || el.innerText, el })); }
+/* 唸完標題後，停 2 秒再唸經文 */
+let gapTimer = null, gapNext = null;
+function clearGap(){ clearTimeout(gapTimer); gapTimer = null; gapNext = null; }
+function playRange(list, start, onDone){
+  Speak.play(list, start, {
+    onItem: it => { if (it.el && !inView(it.el)) it.el.scrollIntoView({ behavior: 'smooth', block: 'center' }); },
+    onDone: onDone || (() => setStatus('朗讀完畢，謝謝收聽'))
+  });
+}
+function startList(els, i){
+  clearGap(); i = i || 0;
+  const list = items(els);
+  const t = list.findIndex(x => x.el && x.el.id === 'coverTitle');
+  if (t >= i && t < list.length - 1){
+    playRange(list.slice(0, t + 1), i, () => {
+      gapNext = () => { clearGap(); playRange(list, t + 1); };
+      gapTimer = setTimeout(gapNext, 2000);
+      setStatus('…'); updateButtons();
+    });
+  } else playRange(list, i);
+}
+function playAll(){ startList(blocks, 0); }
+function playSection(id){ startList(Array.from(document.getElementById(id).querySelectorAll('.rd')), 0); }
+function playFrom(el){ startList(blocks, blocks.indexOf(el)); }
+function togglePause(){
+  if (gapTimer){ clearTimeout(gapTimer); gapTimer = null; updateButtons(); return; }
+  if (gapNext && !Speak.isPlaying()){ gapNext(); return; }
+  if (Speak.isPlaying()) Speak.pause();
+  else if (Speak.isPaused()) Speak.resume();
+  else playAll();
+}
+function stopAll(){ clearGap(); Speak.stop(); updateButtons(); }
+function showHelp(){ Speak.showHelp(); }
+
+Speak.onStatus(setStatus);
+Speak.onChange(updateButtons);
+blocks.forEach(el => el.addEventListener('click', e => { if (!e.target.closest('button,a')) playFrom(el); }));
+
+const rateEl = document.getElementById('rate');
+rateEl.addEventListener('input', () => { document.getElementById('rateTxt').textContent = parseFloat(rateEl.value).toFixed(1); });
+rateEl.addEventListener('change', () => Speak.setRate(parseFloat(rateEl.value)));
+document.getElementById('vol').addEventListener('change', e => Speak.setVolume(parseFloat(e.target.value)));
+const sel = document.getElementById('voiceSel');
+Speak.onVoices(list => {
+  sel.innerHTML = list.length ? '' : '<option>手機預設</option>';
+  list.forEach(v => { const o = document.createElement('option'); o.value = v.index; o.textContent = v.label; o.selected = v.selected; sel.appendChild(o); });
+});
+sel.addEventListener('change', e => Speak.setVoice(parseInt(e.target.value, 10)));
+
+let fs = 21;
+function fontSize(d){ fs = Math.min(30, Math.max(17, fs + d*2)); document.documentElement.style.setProperty('--fs', fs + 'px'); }
+</script>
+</body>
+</html>
