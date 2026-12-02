@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>window.SPEAK_CONFIG = { helpButton: false, english: true };</script>
+<script src="https://cishieh04-star.github.io/math-elementary6-1/speak.js"></script>
+<title>抗癌名醫的十年體悟：吃對、避毒、好好睡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4fafa; --paper:#ffffff; --ink:#22313a; --muted:#5e6f78;
+  --teal:#1f6f78; --teal-l:#e2f3f4; --sky:#d5ecf6; --coral:#e2674f; --coral-l:#fde9e3;
+  --gold:#f2b84b; --gold-l:#fff4dc; --green:#3c8c5a; --green-l:#e4f4e8; --line:#dcebec;
+  --fs:21px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  font-size:var(--fs);line-height:1.9;padding-bottom:240px}
+h1,h2,h3{font-family:"Noto Serif TC","Noto Serif CJK TC","PMingLiU",serif;line-height:1.4}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+b{color:#0f4f57}
+
+/* 封面 */
+.cover{background:linear-gradient(170deg,#fff4e0 0%,#eaf5ec 55%,#d6ece2 100%);padding:40px 0 80px;text-align:center;overflow:hidden}
+.badge{display:inline-block;background:#fff;border:2px solid var(--teal);color:var(--teal);border-radius:40px;
+  padding:4px 20px;font-size:.82em;font-weight:700;letter-spacing:.12em}
+.cover h1{font-size:2.05em;font-weight:900;color:#17525a;margin:18px 0 6px;letter-spacing:.03em}
+.cover h1 em{font-style:normal;color:var(--coral)}
+.cover .sub{font-size:1.05em;color:#3f5660;margin:6px auto 10px;max-width:640px}
+.cover svg{width:100%;max-width:620px;height:auto;display:block;margin:6px auto 4px}
+.bless{margin:18px auto 4px;max-width:560px}
+.bless-short{display:inline-block;background:linear-gradient(90deg,#f2b84b,#f7cf7a);color:#4a3307;font-weight:700;
+  border-radius:40px;padding:6px 26px;font-size:1.05em;letter-spacing:.12em;box-shadow:0 4px 12px rgba(242,184,75,.35)}
+.bless-verse{margin:14px auto 0;background:rgba(255,255,255,.75);border:1.5px solid #ecd39b;border-radius:20px;
+  padding:14px 18px;font-family:"Noto Serif TC","Noto Serif CJK TC",serif;font-size:1.08em;line-height:1.8;color:#3a2f22}
+.bless-verse .ref{display:block;font-family:"Noto Sans TC",sans-serif;font-size:.78em;color:#a8740f;letter-spacing:.15em;margin-top:4px}
+@media(max-width:520px){.cover h1{font-size:1.5em}.cover .sub{font-size:.95em}.bless-short{font-size:.95em;padding:6px 18px}}
+.bigbtn{display:inline-flex;align-items:center;gap:8px;background:var(--coral);color:#fff;border:none;border-radius:44px;
+  padding:16px 34px;font-size:1.1em;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 8px 20px rgba(226,103,79,.35)}
+.bigbtn:active{transform:scale(.97)}
+
+/* 使用說明 */
+.guide{background:var(--paper);border-radius:24px;margin:-48px auto 0;position:relative;z-index:2;
+  padding:26px 24px;box-shadow:0 12px 32px rgba(20,70,80,.12);border-top:7px solid var(--gold)}
+.guide h2{margin:0 0 10px;font-size:1.35em;color:#9a6a0c}
+.guide ol{margin:0;padding:0;list-style:none;counter-reset:g}
+.guide li{counter-increment:g;position:relative;padding:10px 0 10px 54px;border-bottom:1px dashed var(--line)}
+.guide li:last-child{border-bottom:none}
+.guide li::before{content:counter(g);position:absolute;left:0;top:12px;width:38px;height:38px;border-radius:50%;
+  background:var(--gold);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.key{display:inline-block;background:var(--gold-l);border:1px solid #ecd39b;border-radius:8px;padding:0 8px;font-weight:700;white-space:nowrap}
+
+/* 目錄 */
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:28px 0 6px}
+.toc a{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border-radius:16px;
+  padding:14px 16px;border:1px solid var(--line);font-weight:500;line-height:1.5}
+.toc a b{display:block;color:var(--coral);font-size:.78em;letter-spacing:.12em}
+
+/* 章節 */
+section.chap{background:var(--paper);border-radius:26px;padding:30px 24px;margin:32px 0;box-shadow:0 4px 20px rgba(20,70,80,.06)}
+.chap-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;
+  border-bottom:2px solid var(--line);padding-bottom:14px;margin-bottom:18px}
+.chap-no{color:var(--coral);font-weight:700;letter-spacing:.2em;font-size:.8em}
+.chap h2{margin:2px 0 0;font-size:1.55em;color:var(--teal)}
+.listen{background:var(--teal-l);color:var(--teal);border:2px solid var(--teal);border-radius:30px;padding:8px 18px;
+  font-size:.85em;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
+.listen:active{transform:scale(.96)}
+h3{font-size:1.22em;margin:26px 0 8px;display:flex;align-items:center;gap:10px;color:#1c3b44}
+h3 .dot{width:12px;height:12px;border-radius:50%;background:var(--coral);flex:none}
+.rd{cursor:pointer}
+p.rd{margin:8px 0}
+.fig{background:linear-gradient(180deg,#f7fcfd,#eef7f8);border-radius:20px;padding:12px;margin:14px 0;border:1px solid var(--line)}
+.fig svg{width:100%;height:auto;display:block}
+.cap{text-align:center;font-size:.8em;color:var(--muted);margin-top:4px}
+.card{border-radius:18px;padding:16px 18px;margin:14px 0;border:1px solid var(--line);background:#fbfefe}
+.card.good{background:var(--green-l);border-color:#bfe2c9}
+.card.warn{background:var(--coral-l);border-color:#f4c7ba}
+.card.tip{background:var(--gold-l);border-color:#f0dcaa}
+.card h4{margin:0 0 4px;font-size:1.05em;display:flex;gap:8px;align-items:center}
+.stat{display:flex;align-items:center;gap:18px;border-radius:18px;padding:16px 20px;margin:12px 0;
+  background:linear-gradient(90deg,var(--teal-l),#fff)}
+.stat .n{font-family:"Noto Serif TC","Noto Serif CJK TC",serif;font-size:2.3em;font-weight:900;color:var(--teal);line-height:1;white-space:nowrap}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:640px){.three{grid-template-columns:1fr}}
+.three .card{margin:0}
+.three.two{grid-template-columns:1fr 1fr}
+@media(max-width:640px){.three.two{grid-template-columns:1fr}}
+.three .card.best{border:2.5px solid var(--green);background:var(--green-l)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+.steps li{counter-increment:s;position:relative;padding:10px 12px 10px 56px;margin:8px 0;background:var(--teal-l);border-radius:14px}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:10px;width:34px;height:34px;border-radius:50%;
+  background:var(--teal);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.mine{border:2px solid #f1d3c9;border-radius:22px;padding:18px;margin:22px 0;background:#fffaf8}
+.mine-tag{display:inline-block;background:var(--coral);color:#fff;font-weight:700;border-radius:10px;padding:2px 12px;font-size:.8em;letter-spacing:.1em}
+.mine h3{margin-top:8px}
+.note{font-size:.85em;color:var(--muted)}
+.end{background:#eef6f7;text-align:center;border-radius:18px;padding:18px;margin-top:26px;font-size:.92em}
+
+/* 播放列 */
+.player{position:fixed;left:0;right:0;bottom:0;background:rgba(23,50,58,.97);color:#fff;z-index:50;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 22px rgba(0,0,0,.22)}
+.player .row{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.pbtn{background:#36565f;color:#fff;border:none;border-radius:12px;padding:11px 14px;font-size:17px;font-weight:700;
+  cursor:pointer;font-family:inherit;min-width:76px}
+.pbtn.main{background:var(--gold);color:#2a2a2a}
+.pbtn:disabled{opacity:.4}
+.speed{display:flex;align-items:center;gap:6px;font-size:16px}
+.speed input{width:110px;accent-color:var(--gold)}
+.player select{font-size:16px;padding:6px 8px;border-radius:10px;border:none;max-width:200px;font-family:inherit}
+.status{text-align:center;font-size:14px;opacity:.8;margin:4px auto 0;max-width:860px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 聲音問題解決 */
+.sos{display:flex;align-items:center;gap:14px;background:linear-gradient(90deg,#fff1d6,#ffe3d8);border:2.5px solid var(--coral);
+  border-radius:20px;padding:16px 18px;margin:22px 0 0;cursor:pointer;font-family:inherit;font-size:1em;width:100%;text-align:left;color:var(--ink)}
+.sos .ic{font-size:2em;line-height:1}
+.sos b{color:#b4432c;font-size:1.1em;display:block}
+.sos small{color:#6a4a3a}
+.sbar{display:none;position:sticky;top:0;z-index:60;background:#b4432c;color:#fff;padding:12px 14px;text-align:center;font-size:.95em;line-height:1.6}
+.sbar a,.sbar button{display:inline-block;margin:6px 4px 0;background:#fff;color:#b4432c;border:none;border-radius:30px;padding:8px 18px;
+  font-weight:700;text-decoration:none;font-size:1em;font-family:inherit;cursor:pointer}
+.pbtn.help{background:var(--coral)}
+.modal{display:none;position:fixed;inset:0;background:rgba(20,40,46,.6);z-index:100;overflow-y:auto;padding:20px 12px 40px}
+.modal.show{display:block}
+.mbox{background:#fff;border-radius:24px;max-width:640px;margin:0 auto;padding:22px 20px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.mbox h2{margin:0 0 6px;color:#b4432c;font-size:1.4em}
+.mbox h3{margin:18px 0 6px;font-size:1.1em;color:var(--teal)}
+.mbox ol{margin:6px 0;padding-left:1.4em}
+.mbox li{margin:6px 0}
+.mbox .hl{background:var(--gold-l);border-radius:14px;padding:10px 14px;margin:8px 0}
+.mbox .close{display:block;width:100%;margin-top:18px;background:var(--teal);color:#fff;border:none;border-radius:16px;padding:14px;
+  font-size:1.05em;font-weight:700;font-family:inherit;cursor:pointer}
+.mbox .tag{display:inline-block;background:var(--coral);color:#fff;border-radius:8px;padding:0 8px;font-size:.75em;margin-left:6px;vertical-align:middle}
+.summary{background:linear-gradient(135deg,#fff4dc,#e3f4f6);border:2.5px solid var(--gold);border-radius:24px;padding:20px 22px;margin:26px 0 0;font-size:1.08em}
+.summary .tt{font-family:"Noto Serif TC","Noto Serif CJK TC",serif;font-size:1.25em;font-weight:900;color:#9a6a0c}
+.summary p{margin:8px 0}
+.note{font-size:.92em;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="cover" id="top">
+  <div class="wrap">
+    <span class="badge">健康小刊物・抗癌生活</span>
+    <div class="bless">
+      <div class="bless-short">✨ 願主醫治，賜你平安 ✨</div>
+      <div class="bless-verse rd" data-say="神所賜出人意外的平安，必在基督耶穌裡，保守你們的心懷意念。">
+        「神所賜出人意外的平安，<br>必在基督耶穌裡保守你們的心懷意念。」
+        <span class="ref">腓立比書 4:7</span>
+      </div>
+    </div>
+    <h1 class="rd" id="coverTitle" data-say="抗癌名醫的十年體悟：吃對、避毒、好好睡。">抗癌名醫的十年體悟<br><em style="white-space:nowrap">吃對、避毒、好好睡</em></h1>
+    <p class="sub">一位醫師走過肺腺癌復發的真實經驗，<br>整理成每個人都做得到的日常抗癌生活。</p>
+
+    <svg viewBox="0 0 640 330" aria-hidden="true">
+      <defs><radialGradient id="sunG"><stop offset="0" stop-color="#ffe7a3"/><stop offset="1" stop-color="#ffe7a3" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="560" cy="60" r="100" fill="url(#sunG)"/><circle cx="560" cy="60" r="32" fill="#ffd36b"/>
+      <!-- 餐盤 -->
+      <ellipse cx="300" cy="300" rx="190" ry="18" fill="#dcebec"/>
+      <circle cx="300" cy="185" r="120" fill="#fff" stroke="#c9d6da" stroke-width="6"/>
+      <circle cx="300" cy="185" r="98" fill="#f7fbfb"/>
+      <!-- 蔬菜半邊 -->
+      <path d="M300 87 A98 98 0 0 1 300 283Z" fill="#cfeccf"/>
+      <g fill="#3c8c5a"><circle cx="340" cy="140" r="18"/><circle cx="360" cy="160" r="16"/><circle cx="330" cy="164" r="15"/></g>
+      <rect x="342" y="166" width="8" height="26" fill="#5b9a62"/>
+      <path d="M320 220 q20 -26 50 -4 q-22 26 -50 4Z" fill="#7cc79a"/>
+      <circle cx="372" cy="232" r="14" fill="#e2674f"/>
+      <!-- 蛋白質 -->
+      <path d="M300 87 A98 98 0 0 0 206 160 L300 185Z" fill="#fde9e3"/>
+      <ellipse cx="262" cy="140" rx="30" ry="18" fill="#f2a27f"/>
+      <path d="M238 140 q24 -10 48 0" stroke="#fff" stroke-width="3" fill="none"/>
+      <!-- 澱粉 -->
+      <path d="M206 160 A98 98 0 0 0 300 283 L300 185Z" fill="#fff4dc"/>
+      <ellipse cx="256" cy="226" rx="32" ry="22" fill="#fffbf0" stroke="#e8d5a8" stroke-width="3"/>
+      <!-- 菇 -->
+      <path d="M406 120 q14 -26 34 0Z" fill="#a9744a"/><rect x="418" y="118" width="10" height="16" rx="3" fill="#f3e2c6"/>
+      <!-- 月亮與運動鞋 -->
+      <path d="M90 70 a32 32 0 1 0 36 48 a26 26 0 1 1 -36 -48Z" fill="#9fb8d8"/>
+      <text x="108" y="150" font-size="17" font-weight="700" fill="#5b7aa0" text-anchor="middle">早點睡</text>
+      <g transform="translate(500,180)">
+        <path d="M-50 20 q0 -30 30 -36 l24 18 q30 6 46 18 v10 h-100Z" fill="#2b8f99"/>
+        <rect x="-52" y="28" width="104" height="10" rx="5" fill="#17525a"/>
+      </g>
+      <text x="500" y="250" font-size="17" font-weight="700" fill="#1f6f78" text-anchor="middle">多運動</text>
+      <text x="300" y="56" font-size="18" font-weight="700" fill="#3c8c5a" text-anchor="middle">吃對食物</text>
+    </svg>
+
+    <button class="bigbtn" onclick="playAll()">🔊 從頭開始朗讀</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="guide">
+    <h2>📖 使用說明</h2>
+    <ol>
+      <li>按上方紅色的 <span class="key">🔊 從頭開始朗讀</span>，就會從第一章一路唸到最後。</li>
+      <li>每一章右上角都有 <span class="key">🔊 聽這一章</span>，只想聽某一章，按它就好。</li>
+      <li>用手指<b>點任何一段文字</b>，就會從那一段開始唸，畫面會跟著捲動。</li>
+      <li>畫面最下方是控制列：<span class="key">⏸ 暫停</span> <span class="key">▶ 繼續</span> <span class="key">⏹ 停止</span>，拉動 <span class="key">🐢 速度 🐇</span> 可調慢或調快。</li>
+      <li>字太小？按控制列的 <span class="key">字＋</span> <span class="key">字－</span> 調整大小。</li>
+      <li>覺得聲音不好聽或太吵？用控制列的 <span class="key">🗣️ 聲音</span> 換一個你喜歡的聲音，或用 <span class="key">🔈 音量 🔊</span> 調小聲。</li>
+      <li>按了沒聲音？請確認手機<b>不是靜音</b>、音量已打開；用 LINE 打開沒聲音時，請點右上角改用<b>手機瀏覽器</b>開啟。</li>
+    </ol>
+  </div>
+
+  <button class="sos" onclick="showHelp()">
+    <span class="ic">🔇</span>
+    <span><b>按了朗讀沒有聲音？點這裡</b><small>三星、Android、iPhone、LINE 的解決方法</small></span>
+  </button>
+
+  <nav class="toc">
+    <a href="#c1"><b>第一章</b>名醫的親身經歷</a>
+    <a href="#c2"><b>第二章</b>日常抗癌餐盤</a>
+    <a href="#c3"><b>第三章</b>化療期間的照護</a>
+    <a href="#c4"><b>第四章</b>先避毒，再排毒</a>
+    <a href="#c5"><b>第五章</b>不花錢的好習慣</a>
+  </nav>
+
+  <!-- ===================== 第一章 ===================== -->
+  <section class="chap" id="c1">
+    <div class="chap-head">
+      <div><div class="chap-no">CHAPTER 1・第一章</div>
+        <h2 class="rd" data-say="第一章，名醫的親身經歷。">名醫的親身經歷</h2></div>
+      <button class="listen" onclick="playSection('c1')">🔊 聽這一章</button>
+    </div>
+
+    <div class="fig">
+      <svg viewBox="0 62 640 156" aria-hidden="true">
+        <line x1="40" y1="120" x2="610" y2="120" stroke="#9bbcc1" stroke-width="6" stroke-linecap="round"/>
+        <g font-weight="700" text-anchor="middle">
+          <circle cx="70" cy="120" r="16" fill="#e2674f"/>
+          <text x="70" y="88" font-size="18" fill="#b4432c">54 歲</text>
+          <text x="70" y="160" font-size="16" fill="#22313a">健檢發現</text>
+          <text x="70" y="182" font-size="16" fill="#22313a">肺腺癌</text>
+
+          <circle cx="190" cy="120" r="16" fill="#f2b84b"/>
+          <text x="190" y="88" font-size="18" fill="#a8740f">治療</text>
+          <text x="190" y="160" font-size="16" fill="#22313a">開刀</text>
+          <text x="190" y="182" font-size="16" fill="#22313a">＋化療</text>
+
+          <circle cx="310" cy="120" r="16" fill="#e2674f"/>
+          <text x="310" y="88" font-size="18" fill="#b4432c">5 個月後</text>
+          <text x="310" y="160" font-size="16" fill="#22313a">復發</text>
+
+          <circle cx="430" cy="120" r="16" fill="#2b8f99"/>
+          <text x="430" y="88" font-size="18" fill="#1f6f78">改變生活</text>
+          <text x="430" y="160" font-size="16" fill="#22313a">吃好・運動</text>
+          <text x="430" y="182" font-size="16" fill="#22313a">調整壓力</text>
+
+          <circle cx="560" cy="120" r="20" fill="#3c8c5a"/>
+          <path d="M550 120 l7 7 l13 -14" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="560" y="88" font-size="18" fill="#3c8c5a">約 10 個月後</text>
+          <text x="560" y="160" font-size="16" fill="#22313a">腫瘤消失</text>
+          <text x="560" y="182" font-size="16" fill="#3c8c5a">至今 10 年</text>
+          <text x="560" y="204" font-size="16" fill="#3c8c5a">沒有復發</text>
+        </g>
+      </svg>
+      <div class="cap">蔡松彥醫師的抗癌歷程</div>
+    </div>
+
+    <h3 class="rd"><span class="dot"></span>54 歲，健檢發現肺腺癌</h3>
+    <p class="rd" data-say="蔡松彥醫師五十四歲那年，在健康檢查中，發現自己罹患第二期肺腺癌。">蔡松彥醫師 54 歲那年，在健康檢查中發現自己得了<b>第二期肺腺癌</b>。</p>
+    <div class="three two">
+      <div class="card rd" data-say="肺腺癌：肺癌中最常見的一種，常常發生在不抽菸的人身上。早期通常沒有症狀，很多人是做健康檢查才發現。">
+        <h4>🫁 肺腺癌</h4>肺癌中<b>最常見</b>的一種，常常發生在<b>不抽菸</b>的人身上。早期通常沒有症狀，很多人是做健康檢查才發現。
+      </div>
+      <div class="card rd" data-say="第二期：癌症依嚴重程度，分成第一到第四期，數字越大越嚴重。第二期代表腫瘤還算早期，有機會靠手術切除。">
+        <h4>📊 第二期</h4>癌症依嚴重程度分成<b>第一到第四期</b>，數字越大越嚴重。第二期代表還算早期，有機會靠手術切除。
+      </div>
+    </div>
+    <p class="rd">他坦言自己並不意外，因為發病前的三到五年，生活壓力非常大：</p>
+    <ol class="steps">
+      <li class="rd"><b>工作很忙</b>：一邊看診、一邊處理醫院的行政工作，還要往返美國攻讀公共衛生博士。</li>
+      <li class="rd"><b>作息顛倒</b>：常常熬夜，日夜顛倒。</li>
+      <li class="rd"><b>沒時間運動</b>：運動都被犧牲掉了。</li>
+      <li class="rd"><b>靠甜食紓壓</b>：累了、壓力大，就吃甜食快速補充體力。</li>
+    </ol>
+
+    <h3 class="rd"><span class="dot"></span>五個月後復發，如今十年沒再發作</h3>
+    <div class="fig">
+      <svg viewBox="0 0 640 300" aria-hidden="true">
+        <!-- 氣管 -->
+        <rect x="310" y="20" width="20" height="70" rx="8" fill="#d9a3ad"/>
+        <path d="M320 86 L250 120 M320 86 L390 120" stroke="#d9a3ad" stroke-width="14" stroke-linecap="round"/>
+        <!-- 右肺（圖左） -->
+        <path d="M290 110 C230 90 160 150 160 230 C160 270 200 284 250 270 C280 262 296 240 296 200Z" fill="#f7c7cf" stroke="#d98a98" stroke-width="4"/>
+        <path d="M170 180 L292 160 M180 232 L294 210" stroke="#d98a98" stroke-width="3"/>
+        <text x="228" y="296" font-size="17" font-weight="700" fill="#5e6f78" text-anchor="middle">右肺（3 葉）</text>
+        <!-- 左肺（圖右） -->
+        <path d="M350 110 C410 90 480 150 480 230 C480 270 440 284 390 270 C360 262 344 240 344 200Z" fill="#fde9e3" stroke="#d98a98" stroke-width="4"/>
+        <path d="M352 110 C410 92 476 150 478 200 L346 186Z" fill="#f2b84b" opacity=".85"/>
+        <path d="M346 186 L478 200" stroke="#d98a98" stroke-width="3"/>
+        <circle cx="420" cy="236" r="12" fill="#e2674f"/>
+        <text x="412" y="296" font-size="17" font-weight="700" fill="#5e6f78" text-anchor="middle">左肺（2 葉）</text>
+        <!-- 標示 -->
+        <g font-size="17" font-weight="700">
+          <path d="M470 150 L520 120" stroke="#a8740f" stroke-width="3"/>
+          <text x="526" y="112" fill="#a8740f">左上肺葉</text>
+          <text x="526" y="134" fill="#a8740f" font-size="15">先開刀切除</text>
+          <path d="M432 236 L520 230" stroke="#e2674f" stroke-width="3"/>
+          <text x="526" y="226" fill="#b4432c">左下肺葉</text>
+          <text x="526" y="248" fill="#b4432c" font-size="15">5 個月後復發</text>
+        </g>
+        <text x="90" y="40" font-size="14" fill="#5e6f78" text-anchor="middle">面對面看：</text>
+        <text x="90" y="60" font-size="14" fill="#5e6f78" text-anchor="middle">左肺在圖的右邊</text>
+      </svg>
+    </div>
+    <p class="rd" data-say="他先開刀，把左邊肺臟上半部的左上肺葉切除，接著接受預防性化療。">他先開刀，把左邊肺臟上半部的「<b>左上肺葉</b>」切除，接著接受<b>預防性化療</b>。</p>
+    <div class="three two">
+      <div class="card rd" data-say="化療：化學治療的簡稱，用藥物殺死癌細胞。">
+        <h4>💊 化療</h4>「<b>化學治療</b>」的簡稱，用藥物殺死癌細胞。
+      </div>
+      <div class="card rd" data-say="預防性化療：手術已經把看得到的腫瘤切掉，再用化療，把可能殘留、看不到的癌細胞清除，降低復發的機會。">
+        <h4>🛡️ 預防性化療</h4>手術已切掉看得到的腫瘤，再用化療清除<b>可能殘留、看不到的癌細胞</b>，降低復發機會。
+      </div>
+    </div>
+    <p class="rd">沒想到五個月後，癌細胞又在左邊肺臟下半部的「<b>左下肺葉</b>」出現，這叫做<b>復發</b>。</p>
+    <p class="rd" data-say="考慮到肺已經切掉一部分，肺功能有限，加上當時的治療選擇不多，他決定不再開刀、也不再化療，而是改變生活。">考量到肺已經切掉一部分，肺功能有限，加上當時的治療選擇不多，他決定不再開刀、也不再化療，而是改變生活：</p>
+    <ol class="steps">
+      <li class="rd">好好吃正常的三餐。</li>
+      <li class="rd">規律運動。</li>
+      <li class="rd">學習調整面對壓力的方式。</li>
+    </ol>
+    <div class="stat rd" data-say="大約十個月後，腫瘤消失了，到現在已經十年沒有復發。">
+      <div class="n">10 年</div><div>大約十個月後，腫瘤消失了，到現在已經<b>十年沒有復發</b>。</div>
+    </div>
+
+    <h3 class="rd"><span class="dot"></span>他特別提醒：不要排斥正規治療</h3>
+    <p class="rd">這是他個人的經驗，不代表每個人都能這樣做。近十年來，肺癌的治療進步很多，例如<b>標靶藥物</b>。</p>
+    <div class="card tip rd" data-say="標靶藥物：就像射飛鏢瞄準靶心一樣，專門針對癌細胞身上特定的弱點攻擊，對正常細胞的傷害，比傳統化療小。">
+      <h4>🎯 標靶藥物</h4>就像<b>射飛鏢瞄準靶心</b>一樣，專門針對癌細胞身上特定的弱點攻擊，對正常細胞的傷害比傳統化療小。
+    </div>
+    <div class="card warn rd" data-say="所以他強調：生病時一定要和醫師好好配合，千萬不要排斥正規治療，也不要迷信偏方。">
+      <h4>⚠️ 他強調</h4>生病時一定要和醫師好好配合，<b>千萬不要排斥正規治療，也不要迷信偏方</b>。
+    </div>
+  </section>
+
+  <!-- ===================== 第二章 ===================== -->
+  <section class="chap" id="c2">
+    <div class="chap-head">
+      <div><div class="chap-no">CHAPTER 2・第二章</div>
+        <h2 class="rd" data-say="第二章，日常抗癌餐盤：六個飲食原則。">日常抗癌餐盤：六個飲食原則</h2></div>
+      <button class="listen" onclick="playSection('c2')">🔊 聽這一章</button>
+    </div>
+
+    <!-- 原則 1 -->
+    <div class="mine">
+      <span class="mine-tag">原則 1</span>
+      <h3 class="rd" data-say="原則一，少吃糖，也要少吃精緻澱粉。">🍚 少吃糖，也要少吃精緻澱粉</h3>
+      <div class="fig">
+        <svg viewBox="0 0 640 250" aria-hidden="true">
+          <text x="150" y="30" font-size="19" font-weight="900" fill="#b4432c" text-anchor="middle">明顯的糖</text>
+          <text x="470" y="30" font-size="19" font-weight="900" fill="#a8740f" text-anchor="middle">看不出來的糖</text>
+          <!-- 蛋糕 -->
+          <g transform="translate(90,60)">
+            <rect x="0" y="40" width="80" height="50" rx="6" fill="#f7c7cf"/><rect x="0" y="40" width="80" height="14" fill="#fff"/>
+            <path d="M40 40 v-16" stroke="#f2b84b" stroke-width="5"/><circle cx="40" cy="18" r="6" fill="#e2674f"/>
+            <text x="40" y="118" font-size="16" font-weight="700" fill="#22313a" text-anchor="middle">蛋糕</text>
+          </g>
+          <!-- 飲料 -->
+          <g transform="translate(200,56)">
+            <path d="M0 30 h50 l-6 64 h-38Z" fill="#f2b84b" stroke="#a8740f" stroke-width="3"/>
+            <path d="M30 30 l10 -26" stroke="#e2674f" stroke-width="5" stroke-linecap="round"/>
+            <g fill="#5a3d05"><circle cx="16" cy="84" r="4"/><circle cx="28" cy="80" r="4"/><circle cx="36" cy="86" r="4"/></g>
+            <text x="25" y="122" font-size="16" font-weight="700" fill="#22313a" text-anchor="middle">含糖飲料</text>
+          </g>
+          <line x1="320" y1="44" x2="320" y2="190" stroke="#dcebec" stroke-width="3" stroke-dasharray="6 8"/>
+          <!-- 飯 -->
+          <g transform="translate(360,80)">
+            <path d="M0 20 h70 q-4 44 -35 48 q-31 -4 -35 -48Z" fill="#fff" stroke="#5e6f78" stroke-width="3"/>
+            <path d="M4 20 q31 -30 62 0Z" fill="#fffbf0" stroke="#e8d5a8" stroke-width="2"/>
+            <text x="35" y="98" font-size="16" font-weight="700" fill="#22313a" text-anchor="middle">白飯</text>
+          </g>
+          <!-- 麵 -->
+          <g transform="translate(450,80)">
+            <path d="M0 20 h70 q-4 44 -35 48 q-31 -4 -35 -48Z" fill="#fff" stroke="#5e6f78" stroke-width="3"/>
+            <path d="M10 20 q6 -20 0 -34 M26 20 q6 -20 0 -34 M42 20 q6 -20 0 -34 M58 20 q6 -20 0 -34" stroke="#f2b84b" stroke-width="4" fill="none"/>
+            <text x="35" y="98" font-size="16" font-weight="700" fill="#22313a" text-anchor="middle">麵條</text>
+          </g>
+          <!-- 牛奶 -->
+          <g transform="translate(540,64)">
+            <path d="M10 20 l10 -16 h24 l10 16 v76 h-44Z" fill="#fff" stroke="#2b6fa8" stroke-width="3"/>
+            <rect x="10" y="48" width="44" height="22" fill="#9fd8f0"/>
+            <text x="32" y="114" font-size="16" font-weight="700" fill="#22313a" text-anchor="middle">牛奶乳糖</text>
+          </g>
+          <rect x="140" y="202" width="360" height="40" rx="20" fill="#fde9e3"/>
+          <text x="320" y="229" font-size="18" font-weight="900" fill="#b4432c" text-anchor="middle">吃進肚子，都會變成糖</text>
+        </svg>
+      </div>
+      <p class="rd">很多人以為不吃甜點就沒吃到糖，其實糖藏在很多地方：</p>
+      <div class="three two">
+        <div class="card warn rd"><h4>🍰 明顯的糖</h4>蛋糕、餅乾、含糖飲料。</div>
+        <div class="card tip rd" data-say="看不出來的糖：白飯、麵條、麵包等澱粉，吃進肚子後，會被分解成糖；牛奶裡的乳糖，也是糖的一種。"><h4>🍚 看不出來的糖</h4>白飯、麵條、麵包等<b>澱粉</b>，吃進肚子後會被分解成糖；牛奶裡的<b>乳糖</b>也是糖的一種。</div>
+      </div>
+      <div class="card rd" data-say="精緻澱粉：是指白米、白麵粉這類，去掉外殼和纖維、加工得很細的澱粉。它們消化得快，吃完血糖容易一下子升很高。可以改吃糙米、五穀飯、地瓜等，保留纖維的全穀根莖類。">
+        <h4>🌾 精緻澱粉</h4>指白米、白麵粉這類<b>去掉外殼和纖維、加工得很細</b>的澱粉。消化得快，吃完血糖容易一下子升很高。可以改吃<b>糙米、五穀飯、地瓜</b>等保留纖維的全穀根莖類。
+      </div>
+      <p class="rd">建議盡量減少糖和精緻澱粉，但<b>不需要極端到一口糖都不碰</b>，過度節食反而會營養不良。</p>
+    </div>
+
+    <!-- 原則 2 -->
+    <div class="mine">
+      <span class="mine-tag">原則 2</span>
+      <h3 class="rd" data-say="原則二，吃好油，多吃蔬菜水果。">🥦 吃好油，多吃蔬菜水果</h3>
+      <div class="card good rd" data-say="好油：鮭魚、鯖魚等深海魚，以及堅果、核桃，含有豐富的 Omega-3 脂肪酸。Omega-3 是一種對身體有益的油脂，有助於減少身體裡的慢性發炎。長期發炎，和許多慢性病、癌症都有關係。">
+        <h4>🐟 好油</h4>鮭魚、鯖魚等<b>深海魚</b>，以及<b>堅果、核桃</b>，含有豐富的 <b>Omega-3 脂肪酸</b>。這是一種對身體有益的油脂，有助於減少身體裡的<b>慢性發炎</b>，長期發炎和許多慢性病、癌症都有關係。
+      </div>
+      <div class="fig">
+        <svg viewBox="0 0 640 260" aria-hidden="true">
+          <text x="20" y="34" font-size="19" font-weight="900" fill="#3c8c5a">一份蔬菜＝煮熟後半碗</text>
+          <g transform="translate(40,54)">
+            <path d="M0 10 h80 q-4 46 -40 50 q-36 -4 -40 -50Z" fill="#fff" stroke="#5e6f78" stroke-width="3"/>
+            <path d="M4 26 q36 -10 72 0 q-4 30 -36 32 q-32 -2 -36 -32Z" fill="#7cc79a"/>
+          </g>
+          <text x="80" y="140" font-size="16" font-weight="700" fill="#5e6f78" text-anchor="middle">半碗</text>
+          <text x="20" y="190" font-size="17" font-weight="700" fill="#22313a">一般人：3 份</text>
+          <g fill="#7cc79a"><circle cx="180" cy="184" r="12"/><circle cx="210" cy="184" r="12"/><circle cx="240" cy="184" r="12"/></g>
+          <text x="20" y="232" font-size="17" font-weight="700" fill="#3c8c5a">癌症病人：5 份</text>
+          <g fill="#3c8c5a"><circle cx="180" cy="226" r="12"/><circle cx="210" cy="226" r="12"/><circle cx="240" cy="226" r="12"/><circle cx="270" cy="226" r="12"/><circle cx="300" cy="226" r="12"/></g>
+          <line x1="350" y1="20" x2="350" y2="240" stroke="#dcebec" stroke-width="3" stroke-dasharray="6 8"/>
+          <text x="380" y="34" font-size="19" font-weight="900" fill="#e2674f">一份水果＝一個拳頭</text>
+          <g transform="translate(470,110)">
+            <circle r="42" fill="#e2674f"/><path d="M0 -42 q6 -16 18 -20" stroke="#3c8c5a" stroke-width="5" fill="none"/>
+            <ellipse cx="-14" cy="-14" rx="10" ry="6" fill="#fff" opacity=".4"/>
+          </g>
+          <text x="380" y="210" font-size="17" font-weight="700" fill="#22313a">每天 2 份</text>
+          <g fill="#e2674f"><circle cx="490" cy="204" r="12"/><circle cx="520" cy="204" r="12"/></g>
+        </svg>
+      </div>
+      <p class="rd" data-say="天天五蔬果：一般人每天吃三份蔬菜、兩份水果。一份蔬菜，大約是煮熟後半碗的量；一份水果，大約是一個拳頭大小。癌症病人的蔬菜，可以增加到每天大約五份，也就是煮熟後兩碗半左右。"><b>天天五蔬果</b>：一般人每天吃 <b>三份蔬菜、兩份水果</b>。一份蔬菜大約是煮熟後<b>半碗</b>，一份水果大約是<b>一個拳頭</b>大小。癌症病人的蔬菜可以增加到每天約 <b>五份</b>，也就是煮熟後兩碗半左右。</p>
+      <p class="rd">有兩類蔬菜特別推薦：</p>
+      <div class="three two">
+        <div class="card good rd" data-say="十字花科蔬菜：花椰菜、高麗菜、白菜、芥藍、蘿蔔等，因為開的花有四片花瓣，排成十字形，而德名。">
+          <h4>🥦 十字花科蔬菜</h4>花椰菜、高麗菜、白菜、芥藍、蘿蔔等，因為開的花有<b>四片花瓣排成十字形</b>而得名。
+        </div>
+        <div class="card good rd" data-say="蔥蒜類：洋蔥、大蒜、青蔥、韭菜等。它們特有的辛辣味，來自硫化物，具有抗氧化作用，能幫助身體對抗會傷害細胞的物質。">
+          <h4>🧄 蔥蒜類</h4>洋蔥、大蒜、青蔥、韭菜等。辛辣味來自<b>硫化物</b>，具有<b>抗氧化</b>作用，能幫助身體對抗會傷害細胞的物質。
+        </div>
+      </div>
+    </div>
+
+    <!-- 原則 3 -->
+    <div class="mine">
+      <span class="mine-tag">原則 3</span>
+      <h3 class="rd" data-say="原則三，每天吃菇類、藻類。">🍄 每天吃菇類、藻類</h3>
+      <div class="card rd" data-say="菇類和藻類：菇類像香菇、金針菇、木耳；藻類像海帶、紫菜。它們含有多醣體，這是一種天然成分，有助於調節免疫系統，讓身體的防禦力保持在好的狀態。建議每天都吃一些。">
+        <h4>🍄 菇類和藻類</h4>菇類如香菇、金針菇、木耳；藻類如海帶、紫菜。它們含有<b>多醣體</b>，這是一種天然成分，有助於<b>調節免疫系統</b>，讓身體的防禦力保持在好的狀態。建議每天都吃一些。
+      </div>
+    </div>
+
+    <!-- 原則 4 -->
+    <div class="mine">
+      <span class="mine-tag">原則 4</span>
+      <h3 class="rd" data-say="原則四，補足益生菌：腸道保健的關鍵。">🦠 補足益生菌：腸道保健的關鍵</h3>
+      <p class="rd" data-say="我們的腸子裡，住著非常多細菌，統稱為腸道菌。其中對身體有幫助的，叫做好菌，也就是益生菌。">我們的腸子裡住著非常多細菌，統稱為<b>腸道菌</b>。其中對身體有幫助的叫做「<b>好菌</b>」，也就是<b>益生菌</b>。</p>
+
+      <h3 class="rd"><span class="dot"></span>腸道好菌的四大作用</h3>
+      <div class="fig">
+        <svg viewBox="0 0 640 300" aria-hidden="true">
+          <!-- 腸 -->
+          <g transform="translate(320,160)">
+            <rect x="-86" y="-70" width="172" height="140" rx="40" fill="#fde9e3" stroke="#e2674f" stroke-width="5"/>
+            <path d="M-56 -36 h112 M-56 0 h112 M-56 36 h112" stroke="#f2a27f" stroke-width="10" stroke-linecap="round"/>
+            <g fill="#7cc79a"><circle cx="-40" cy="-18" r="7"/><circle cx="20" cy="18" r="7"/><circle cx="44" cy="-18" r="6"/></g>
+            <text x="0" y="96" font-size="18" font-weight="900" fill="#b4432c" text-anchor="middle">腸道好菌</text>
+          </g>
+          <g stroke="#9bbcc1" stroke-width="5" stroke-linecap="round">
+            <path d="M234 110 L180 80"/><path d="M406 110 L460 80"/><path d="M234 210 L180 240"/><path d="M406 210 L460 240"/>
+          </g>
+          <g font-weight="900" text-anchor="middle">
+            <rect x="40" y="40" width="150" height="56" rx="18" fill="#fff4dc"/><text x="115" y="76" font-size="19" fill="#a8740f">🍽️ 消化</text>
+            <rect x="450" y="40" width="150" height="56" rx="18" fill="#e4f4e8"/><text x="525" y="76" font-size="19" fill="#3c8c5a">🛡️ 免疫</text>
+            <rect x="40" y="224" width="150" height="56" rx="18" fill="#e6f0fa"/><text x="115" y="260" font-size="19" fill="#2b6fa8">🔥 代謝</text>
+            <rect x="450" y="224" width="150" height="56" rx="18" fill="#efe6f8"/><text x="525" y="260" font-size="19" fill="#7a4fb0">🧠 大腦</text>
+          </g>
+        </svg>
+      </div>
+      <p class="rd" data-say="腸道菌不只負責消化，還和免疫系統、身體代謝，以及大腦神經都有密切關係。">腸道菌不只負責<b>消化</b>，還和<b>免疫系統</b>、<b>身體代謝</b>，以及<b>大腦神經</b>都有密切關係。</p>
+      <div class="three two">
+        <div class="card rd" data-say="代謝：是指身體把吃進去的食物，轉換成能量、再把廢物排出去的過程。"><h4>🔥 代謝</h4>身體把吃進去的食物<b>轉換成能量</b>、再把廢物排出去的過程。</div>
+        <div class="card rd" data-say="腸腦軸：腸道和大腦之間，會互相傳遞訊息，影響情緒和睡眠，這種連結叫做腸腦軸。"><h4>🧠 腸腦軸</h4>腸道和大腦之間會<b>互相傳遞訊息</b>，影響情緒和睡眠，這種連結叫做「腸腦軸」。</div>
+      </div>
+      <div class="card warn rd" data-say="當腸道裡的好菌太少、壞菌太多，也就是腸道菌相失衡時，可能出現經常腹瀉、便祕、免疫力失調、代謝異常。研究也發現，腸道菌相失衡，和大腦退化的風險有關聯。">
+        <h4>⚠️ 腸道菌相失衡</h4>好菌太少、壞菌太多，叫做<b>腸道菌相失衡</b>。可能出現<b>經常腹瀉、便祕、免疫力失調、代謝異常</b>；研究也發現，它和<b>大腦退化</b>的風險有關聯。
+      </div>
+
+      <h3 class="rd" data-say="核心好菌：A B 菌。"><span class="dot"></span>核心好菌：「AB 菌」</h3>
+      <div class="fig">
+        <svg viewBox="0 0 640 290" aria-hidden="true">
+          <!-- A 菌 -->
+          <rect x="20" y="20" width="260" height="190" rx="22" fill="#fff4dc"/>
+          <text x="150" y="56" font-size="22" font-weight="900" fill="#a8740f" text-anchor="middle">A 菌：乳酸菌</text>
+          <g fill="#f2b84b" stroke="#a8740f" stroke-width="3">
+            <rect x="60" y="80" width="70" height="24" rx="12"/><rect x="150" y="96" width="70" height="24" rx="12" transform="rotate(20 185 108)"/>
+            <rect x="80" y="134" width="70" height="24" rx="12" transform="rotate(-15 115 146)"/><rect x="170" y="150" width="60" height="22" rx="11"/>
+          </g>
+          <text x="150" y="196" font-size="16" font-weight="700" fill="#a8740f" text-anchor="middle">底下有好幾種菌株</text>
+          <!-- B 菌 -->
+          <rect x="360" y="20" width="260" height="190" rx="22" fill="#e6f0fa"/>
+          <text x="490" y="56" font-size="22" font-weight="900" fill="#2b6fa8" text-anchor="middle">B 菌：比菲德氏菌</text>
+          <g stroke="#2b6fa8" stroke-width="12" stroke-linecap="round" fill="none">
+            <path d="M420 160 v-34 l-18 -24 M420 126 l18 -24"/>
+            <path d="M500 168 v-34 l-18 -24 M500 134 l18 -24"/>
+            <path d="M570 150 v-30 l-16 -22 M570 120 l16 -22"/>
+          </g>
+          <text x="490" y="196" font-size="16" font-weight="700" fill="#2b6fa8" text-anchor="middle">形狀像 Y，也有好幾種菌株</text>
+          <text x="320" y="122" font-size="40" font-weight="900" fill="#9bbcc1" text-anchor="middle">＋</text>
+          <rect x="120" y="230" width="400" height="48" rx="24" fill="#e4f4e8"/>
+          <text x="320" y="262" font-size="19" font-weight="900" fill="#3c8c5a" text-anchor="middle">再加其他好菌：共 10 到 15 種最理想</text>
+        </svg>
+      </div>
+      <p class="rd" data-say="節目中，醫師把公認對人體有益的代表性好菌，稱為 A B 菌：A 菌是乳酸菌，B 菌是比菲德氏菌。">節目中，醫師把公認對人體有益的代表性好菌稱為「<b>AB 菌</b>」：<b>A 菌是乳酸菌</b>，<b>B 菌是比菲德氏菌</b>。</p>
+      <div class="card rd" data-say="菌屬與菌株：A B 菌指的是兩大家族，在生物學上叫做菌屬。每個家族底下，又各有五、六種不同的成員，叫做菌株。不同的菌株，在腸道裡負責的工作也不太一樣。">
+        <h4>👨‍👩‍👧 菌屬與菌株</h4>AB 菌指的是<b>兩大家族</b>，生物學上叫做「<b>菌屬</b>」。每個家族底下又各有五、六種不同的成員，叫做「<b>菌株</b>」。不同菌株在腸道裡負責的工作也不太一樣。
+      </div>
+      <div class="three two">
+        <div class="card good rd" data-say="種類要多：最理想的補充方式，是吃進大約十到十五種不同的好菌，也就是 A 菌加上 B 菌，再搭配其他益生菌。">
+          <h4>🌈 種類要多</h4>最理想的是吃進約 <b>10 到 15 種</b>不同的好菌：A 菌加 B 菌，再搭配其他益生菌。
+        </div>
+        <div class="card good rd" data-say="數量要夠：每天建議的菌數，大約是十億到一百億隻。">
+          <h4>🔢 數量要夠</h4>每天建議的菌數，大約是 <b>10 億到 100 億</b>隻。
+        </div>
+      </div>
+
+      <h3 class="rd"><span class="dot"></span>怎麼補充好菌？</h3>
+      <ol class="steps">
+        <li class="rd" data-say="優先從天然食物攝取：例如多吃蔬菜等天然原型食物，蔬菜裡的纖維，是腸道好菌的食物。"><b>優先從天然食物攝取</b>：多吃蔬菜等天然原型食物，蔬菜裡的<b>纖維是腸道好菌的食物</b>。</li>
+        <li class="rd" data-say="吃傳統發酵食物：例如泡菜，在天然發酵的過程中，會自然產生乳酸菌；還有納豆、優格、優酪乳、乳酪等。這些是各地流傳了好幾百年的發酵食物。"><b>吃傳統發酵食物</b>：例如<b>泡菜</b>在天然發酵過程中會自然產生乳酸菌；還有<b>納豆、優格、優酪乳、乳酪</b>等，都是各地流傳數百年的發酵食物。</li>
+        <li class="rd" data-say="必要時補充益生菌膠囊：醫師指出，現代環境中的毒素和飲食習慣，容易破壞腸道好菌，只靠日常飲食，往往只能勉強維持在及格邊緣。所以可以依照個人體質，再用益生菌膠囊額外補足。"><b>必要時補充益生菌膠囊</b>：現代環境中的毒素和飲食習慣容易破壞腸道好菌，只靠日常飲食往往只能<b>勉強維持在及格邊緣</b>，可以依個人體質，再用益生菌膠囊額外補足。</li>
+      </ol>
+      <div class="three two">
+        <div class="card warn rd" data-say="注意一：發酵食物，不等於高鹽的醃漬物。像鹹菜、醬菜這類用很多鹽醃出來的食物，鹽分太高，不能當成補充好菌的來源。">
+          <h4>⚠️ 發酵不等於醃漬</h4>發酵食物<b>不等於高鹽的醃漬物</b>。鹹菜、醬菜這類用很多鹽醃出來的食物，鹽分太高，不能當成補充好菌的來源。
+        </div>
+        <div class="card warn rd" data-say="注意二：留意保存期限。益生菌是活的菌，過期後，活菌會越來越少。優酪乳過期了，就算喝起來還甜甜的，也不要再喝。">
+          <h4>⚠️ 留意保存期限</h4>益生菌是<b>活的菌</b>，過期後活菌會越來越少。優酪乳過期了，<b>就算喝起來還甜甜的，也不要再喝</b>。
+        </div>
+      </div>
+      <p class="rd note" data-say="提醒：正在化療，或白血球太低的人，吃發酵食物和益生菌之前，請先問過醫師。">⚠️ 正在化療或白血球太低的人，吃發酵食物和益生菌之前，請先問過醫師。</p>
+    </div>
+
+    <!-- 原則 5 -->
+    <div class="mine">
+      <span class="mine-tag">原則 5</span>
+      <h3 class="rd" data-say="原則五，早餐吃好，晚餐吃少。">🌅 早餐吃好，晚餐吃少</h3>
+      <div class="fig">
+        <svg viewBox="0 0 640 240" aria-hidden="true">
+          <!-- 早餐 -->
+          <circle cx="90" cy="60" r="30" fill="#ffd36b"/>
+          <g stroke="#ffd36b" stroke-width="5" stroke-linecap="round"><path d="M90 16 v-10 M134 60 h10 M46 60 h-10 M121 29 l7 -7 M59 29 l-7 -7"/></g>
+          <ellipse cx="160" cy="170" rx="130" ry="22" fill="#dcebec"/>
+          <ellipse cx="160" cy="150" rx="120" ry="40" fill="#fff" stroke="#c9d6da" stroke-width="4"/>
+          <ellipse cx="110" cy="144" rx="30" ry="16" fill="#f2a27f"/>
+          <circle cx="170" cy="140" r="18" fill="#fff" stroke="#f2b84b" stroke-width="3"/><circle cx="170" cy="140" r="8" fill="#f2b84b"/>
+          <g fill="#7cc79a"><circle cx="216" cy="148" r="12"/><circle cx="234" cy="140" r="10"/></g>
+          <path d="M140 160 h50" stroke="#e8d5a8" stroke-width="10" stroke-linecap="round"/>
+          <text x="160" y="226" font-size="20" font-weight="900" fill="#a8740f" text-anchor="middle">早餐：豐盛</text>
+          <line x1="320" y1="20" x2="320" y2="220" stroke="#dcebec" stroke-width="3" stroke-dasharray="6 8"/>
+          <!-- 晚餐 -->
+          <path d="M530 34 a28 28 0 1 0 32 42 a22 22 0 1 1 -32 -42Z" fill="#9fb8d8"/>
+          <ellipse cx="480" cy="170" rx="90" ry="18" fill="#dcebec"/>
+          <ellipse cx="480" cy="152" rx="80" ry="30" fill="#fff" stroke="#c9d6da" stroke-width="4"/>
+          <g fill="#7cc79a"><circle cx="460" cy="148" r="12"/><circle cx="490" cy="150" r="10"/></g>
+          <text x="480" y="226" font-size="20" font-weight="900" fill="#5b7aa0" text-anchor="middle">晚餐：清淡</text>
+        </svg>
+      </div>
+      <div class="three two">
+        <div class="card tip rd" data-say="早餐吃豐盛：白天活動多、消耗的能量大，早餐吃得好，才有體力。"><h4>☀️ 早餐吃豐盛</h4>白天活動多、消耗的能量大，早餐吃得好，才有體力。</div>
+        <div class="card rd" data-say="晚餐吃清淡：晚上活動少，吃太多會加重腸胃負擔，也會影響睡眠。晚餐清淡，身體晚上才能好好休息、修復。"><h4>🌙 晚餐吃清淡</h4>晚上活動少，吃太多會加重腸胃負擔、影響睡眠。晚餐清淡，身體晚上才能好好休息、修復。</div>
+      </div>
+      <p class="rd" data-say="飲料這樣換：把冰冷的含糖飲料，換成溫熱的無糖豆漿或牛奶。這樣可以減少糖分，又能補充蛋白質；溫熱的飲料，對腸胃也比較溫和。"><b>飲料這樣換</b>：把<b>冰冷的含糖飲料</b>，換成<b>溫熱的無糖豆漿或牛奶</b>。這樣可以減少糖分，又能補充蛋白質；溫熱的飲料對腸胃也比較溫和。</p>
+    </div>
+
+    <!-- 原則 6 -->
+    <div class="mine">
+      <span class="mine-tag">原則 6</span>
+      <h3 class="rd" data-say="原則六，換個吃飯順序：先吃蛋白質，最後吃澱粉。">🍽️ 換個吃飯順序：先吃蛋白質，最後吃澱粉</h3>
+      <div class="fig">
+        <svg viewBox="0 0 640 210" aria-hidden="true">
+          <g text-anchor="middle" font-weight="700">
+            <circle cx="110" cy="90" r="64" fill="#fde9e3" stroke="#e2674f" stroke-width="4"/>
+            <text x="110" y="72" font-size="30" fill="#e2674f">1</text>
+            <text x="110" y="102" font-size="18" fill="#b4432c">蛋白質</text>
+            <text x="110" y="126" font-size="14" fill="#b4432c">肉魚蛋豆腐</text>
+            <circle cx="320" cy="90" r="64" fill="#e4f4e8" stroke="#3c8c5a" stroke-width="4"/>
+            <text x="320" y="72" font-size="30" fill="#3c8c5a">2</text>
+            <text x="320" y="102" font-size="18" fill="#2c6b44">蔬菜</text>
+            <text x="320" y="126" font-size="14" fill="#2c6b44">和水果</text>
+            <circle cx="530" cy="90" r="64" fill="#fff4dc" stroke="#f2b84b" stroke-width="4"/>
+            <text x="530" y="72" font-size="30" fill="#a8740f">3</text>
+            <text x="530" y="102" font-size="18" fill="#a8740f">澱粉</text>
+            <text x="530" y="126" font-size="14" fill="#a8740f">飯麵麵包</text>
+          </g>
+          <g stroke="#9bbcc1" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M184 90 h50"/><path d="M222 78 l14 12 l-14 12"/>
+            <path d="M394 90 h50"/><path d="M432 78 l14 12 l-14 12"/>
+          </g>
+          <text x="320" y="196" font-size="18" font-weight="700" fill="#1f6f78" text-anchor="middle">血糖上升得比較慢、比較平穩</text>
+        </svg>
+      </div>
+      <ol class="steps">
+        <li class="rd"><b>先吃蛋白質</b>：肉、魚、蛋、豆腐。</li>
+        <li class="rd"><b>再吃蔬菜和水果</b>。</li>
+        <li class="rd"><b>最後才吃澱粉</b>：飯、麵、麵包。</li>
+      </ol>
+      <div class="card tip rd" data-say="為什麼？先吃蛋白質和蔬菜，胃裡比較有飽足感，澱粉自然吃得少；而且血糖會上升得比較慢、比較平穩。">
+        <h4>💡 為什麼？</h4>先吃蛋白質和蔬菜，胃裡比較有飽足感，澱粉自然吃得少；而且<b>血糖會上升得比較慢、比較平穩</b>。
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 第三章 ===================== -->
+  <section class="chap" id="c3">
+    <div class="chap-head">
+      <div><div class="chap-no">CHAPTER 3・第三章</div>
+        <h2 class="rd" data-say="第三章，化療期間的照護重點。">化療期間的照護重點</h2></div>
+      <button class="listen" onclick="playSection('c3')">🔊 聽這一章</button>
+    </div>
+
+    <h3 class="rd"><span class="dot"></span>吃得下、吃得夠，最重要</h3>
+    <p class="rd">化療的副作用常讓人<b>胃口變差、噁心、沒有體力</b>。這段時間的首要目標是：</p>
+    <div class="three">
+      <div class="card good rd" data-say="第一，吃得下：先求有吃進去。"><h4>😋 吃得下</h4>先求有吃進去。</div>
+      <div class="card good rd" data-say="第二，蛋白質和熱量要夠：蛋白質幫助身體修復，熱量提供體力。"><h4>🍗 蛋白質和熱量要夠</h4>蛋白質幫助身體修復，熱量提供體力。</div>
+      <div class="card good rd" data-say="第三，水要喝夠：幫助身體代謝藥物。"><h4>💧 水要喝夠</h4>幫助身體代謝藥物。</div>
+    </div>
+    <div class="card tip rd" data-say="沒胃口時的小技巧：用香味引起食慾。例如買炸雞或肉乾，香味比較能引起食慾。吃炸雞時，記得去掉油炸的外皮，只吃裡面的瘦肉來補充蛋白質。這只是治療期間的權宜之計，等熬過治療期，再回到清淡健康的飲食。">
+      <h4>👃 沒胃口時：用香味引起食慾</h4>例如買炸雞或肉乾，香味比較能引起食慾。吃炸雞時記得<b>去掉油炸的外皮</b>，只吃裡面的瘦肉來補充蛋白質。這只是治療期間的權宜之計，<b>等熬過治療期，再回到清淡健康的飲食</b>。
+    </div>
+
+    <h3 class="rd"><span class="dot"></span>注意食物安全</h3>
+    <div class="fig">
+      <svg viewBox="0 0 640 240" aria-hidden="true">
+        <!-- 白血球士兵 -->
+        <g transform="translate(130,120)">
+          <circle r="62" fill="#fff" stroke="#9fd8f0" stroke-width="6"/>
+          <circle r="26" fill="#c9b6e4"/>
+          <circle cx="-14" cy="-8" r="6" fill="#2f2a24"/><circle cx="14" cy="-8" r="6" fill="#2f2a24"/>
+          <path d="M-14 16 q14 10 28 0" stroke="#2f2a24" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M54 -10 l40 -30" stroke="#5e6f78" stroke-width="6" stroke-linecap="round"/>
+          <path d="M-74 -10 L-44 -22 L-44 10 C-44 30 -60 40 -74 46 C-88 40 -104 30 -104 10 L-104 -22Z" fill="#3c8c5a"/>
+        </g>
+        <text x="130" y="220" font-size="18" font-weight="900" fill="#2b6fa8" text-anchor="middle">白血球＝身體的防衛部隊</text>
+        <!-- 細菌 -->
+        <g fill="#7cc79a" stroke="#3c8c5a" stroke-width="3">
+          <circle cx="430" cy="80" r="24"/><circle cx="510" cy="120" r="20"/><circle cx="450" cy="160" r="18"/><circle cx="560" cy="60" r="16"/>
+        </g>
+        <g stroke="#3c8c5a" stroke-width="3" stroke-linecap="round">
+          <path d="M430 50 v-10 M406 80 h-10 M454 80 h10 M510 94 v-10 M534 120 h10 M450 136 v-10 M560 38 v-8"/>
+        </g>
+        <text x="490" y="220" font-size="18" font-weight="900" fill="#b4432c" text-anchor="middle">白血球太少，細菌病毒容易入侵</text>
+        <line x1="300" y1="20" x2="300" y2="200" stroke="#dcebec" stroke-width="3" stroke-dasharray="6 8"/>
+      </svg>
+    </div>
+    <p class="rd">化療會讓<b>白血球</b>變少。白血球是身體裡負責對抗細菌和病毒的「<b>防衛部隊</b>」。白血球太少時，抵抗力很弱，很容易因為吃了不乾淨的食物而感染。</p>
+    <div class="card rd" data-say="只喝湯不夠：雞湯、魚湯裡的蛋白質其實不多，營養大多留在肉裡，湯裡的肉也要吃。">
+      <h4>🍲 只喝湯不夠</h4>雞湯、魚湯裡的蛋白質其實不多，營養大多留在肉裡，<b>湯裡的肉也要吃</b>。
+    </div>
+    <div class="card rd" data-say="食物要新鮮：煮好的食物，不要放在室溫太久，以免細菌滋生。">
+      <h4>🥬 食物要新鮮</h4>煮好的食物不要放在室溫太久，以免細菌滋生。
+    </div>
+    <div class="card warn rd" data-say="白血球太低時：避免吃生魚片、生菜沙拉、半熟蛋等生食。水果要洗乾淨，最好選可以削皮的，削皮後再吃。">
+      <h4>⚠️ 白血球太低時</h4>避免吃生魚片、生菜沙拉、半熟蛋等<b>生食</b>。水果要洗乾淨，<b>最好選可以削皮的</b>，削皮後再吃。
+    </div>
+    <div class="card warn rd" data-say="發酵食物和益生菌：它們含有活的細菌，對抵抗力很弱的人，可能有感染風險。化療期間或白血球低時，先問過醫師再吃。">
+      <h4>⚠️ 發酵食物和益生菌</h4>它們含有活的細菌，對抵抗力很弱的人可能有感染風險。化療期間或白血球低時，<b>先問過醫師再吃</b>。
+    </div>
+
+    <h3 class="rd"><span class="dot"></span>斷食要理性看待</h3>
+    <p class="rd"><b>斷食</b>是指在一段時間內不吃東西，或只吃很少的東西。</p>
+    <ol class="steps">
+      <li class="rd">斷食<b>不是一開始就硬餓肚子</b>。</li>
+      <li class="rd" data-say="有些研究發現，在化療前一天到治療後短時間內，短暫斷食，可能有助於讓腸胃休息，減輕化療的不舒服。">有些研究發現，在<b>化療前一天到治療後短時間內</b>短暫斷食，可能有助於讓腸胃休息、減輕化療的不舒服。</li>
+      <li class="rd">但每個人狀況不同，<b>一定要先和主治醫師討論</b>，量力而為。</li>
+      <li class="rd"><b>體重一直往下掉、營養不良、有糖尿病的人</b>，不適合自己嘗試。</li>
+    </ol>
+  </section>
+
+  <!-- ===================== 第四章 ===================== -->
+  <section class="chap" id="c4">
+    <div class="chap-head">
+      <div><div class="chap-no">CHAPTER 4・第四章</div>
+        <h2 class="rd" data-say="第四章，先避毒，再談排毒。">先「避毒」，再談「排毒」</h2></div>
+      <button class="listen" onclick="playSection('c4')">🔊 聽這一章</button>
+    </div>
+    <p class="rd" data-say="市面上有很多標榜排毒的產品。與其花錢排毒，不如先減少接觸有害的東西，這叫做避毒。有害的東西，分成兩大類：環境中的毒，和心裡的毒。">市面上有很多標榜「排毒」的產品。與其花錢排毒，不如<b>先減少接觸有害的東西</b>，這叫做「<b>避毒</b>」。有害的東西分成兩大類：<b>環境中的毒</b>和<b>心裡的毒</b>。</p>
+
+    <div class="fig">
+      <svg viewBox="0 0 640 250" aria-hidden="true">
+        <g text-anchor="middle" font-weight="700">
+          <rect x="20" y="20" width="190" height="170" rx="20" fill="#e6f0fa"/>
+          <text x="115" y="54" font-size="20" fill="#2b6fa8">① 物理性</text>
+          <rect x="95" y="74" width="40" height="70" rx="8" fill="#36565f"/><rect x="101" y="82" width="28" height="50" rx="4" fill="#9fd8f0"/>
+          <path d="M150 90 q12 18 0 36 M162 80 q20 28 0 56" stroke="#2b6fa8" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <text x="115" y="176" font-size="16" fill="#2b6fa8">電磁波</text>
+
+          <rect x="225" y="20" width="190" height="170" rx="20" fill="#fff4dc"/>
+          <text x="320" y="54" font-size="20" fill="#a8740f">② 化學性</text>
+          <path d="M290 80 h30 v14 l14 10 v46 h-58 v-46 l14 -10Z" fill="#f2b84b"/>
+          <path d="M346 100 q10 -24 0 -40 q16 14 10 40" fill="#c9d6da"/><path d="M360 110 q12 -28 0 -48 q18 16 12 48" fill="#c9d6da"/>
+          <text x="320" y="176" font-size="16" fill="#a8740f">農藥・清潔劑・油煙</text>
+
+          <rect x="430" y="20" width="190" height="170" rx="20" fill="#e4f4e8"/>
+          <text x="525" y="54" font-size="20" fill="#3c8c5a">③ 生物性</text>
+          <g fill="#7cc79a" stroke="#3c8c5a" stroke-width="3"><circle cx="505" cy="110" r="22"/><circle cx="550" cy="126" r="16"/></g>
+          <text x="525" y="176" font-size="16" fill="#3c8c5a">細菌・病毒</text>
+        </g>
+        <text x="320" y="230" font-size="19" font-weight="900" fill="#1f6f78" text-anchor="middle">第一類：環境中的毒，分成三種</text>
+      </svg>
+    </div>
+
+    <h3 class="rd"><span class="dot"></span>第一類：環境中的毒</h3>
+    <div class="card rd" data-say="第一種，物理性的毒：指的是看不見的能量，例如手機、五 G 基地台發出的電磁波。電磁波會不會致癌，目前還沒有確定的證據。不過少滑手機，能減少熬夜、保護眼睛，對身體一定有好處。">
+      <h4>① 物理性的毒</h4>指的是看不見的<b>能量</b>，例如手機、5G 基地台發出的<b>電磁波</b>。電磁波會不會致癌，<b>目前還沒有確定的證據</b>；不過少滑手機能減少熬夜、保護眼睛，對身體一定有好處。
+    </div>
+    <div class="card tip rd" data-say="第二種，化學性的毒。">
+      <h4>② 化學性的毒</h4>
+    </div>
+    <ol class="steps">
+      <li class="rd"><b>農藥</b>：蔬菜水果要用流動的清水多沖洗幾次。</li>
+      <li class="rd"><b>化妝品、居家清潔劑</b>：選擇成分單純的產品，使用時保持通風。</li>
+      <li class="rd"><b>空氣污染</b>：空氣品質差的日子，減少外出或戴口罩。</li>
+      <li class="rd" data-say="重金屬：例如鉛、汞、鎘，可能藏在受污染的水、土壤或食物裡。"><b>重金屬</b>：例如鉛、汞、鎘，可能藏在受污染的水、土壤或食物裡。</li>
+      <li class="rd"><b>油煙</b>：廚房炒菜的油煙、餐廳排煙口排出的廢氣，都是常被忽略的污染。煮飯時記得開抽油煙機，走路時遠離排煙口。</li>
+    </ol>
+    <div class="card good rd" data-say="第三種，生物性的毒：指的是會讓人生病的細菌和病毒。勤洗手、吃煮熟的食物，就是最簡單的防護。">
+      <h4>③ 生物性的毒</h4>指的是會讓人生病的<b>細菌和病毒</b>。勤洗手、吃煮熟的食物，就是最簡單的防護。
+    </div>
+
+    <h3 class="rd"><span class="dot"></span>第二類：心裡的毒</h3>
+    <div class="three">
+      <div class="card warn rd" data-say="負面情緒：例如生氣、焦慮、憂鬱。"><h4>😠 負面情緒</h4>例如生氣、焦慮、憂鬱。</div>
+      <div class="card warn rd" data-say="長期壓力太大：身體一直處在緊繃狀態，免疫力也會跟著下降。"><h4>😫 長期壓力太大</h4>身體一直緊繃，免疫力也會跟著下降。</div>
+      <div class="card warn rd" data-say="想不開的心態：一件事情在心裡反覆糾結、放不下。"><h4>🌀 想不開</h4>一件事情在心裡反覆糾結、放不下。</div>
+    </div>
+    <p class="rd" data-say="蔡醫師自己的經驗也提醒我們：長期高壓，可能就是生病的原因之一。">蔡醫師自己的經驗也提醒我們：<b>長期高壓，可能就是生病的原因之一</b>。</p>
+  </section>
+
+  <!-- ===================== 第五章 ===================== -->
+  <section class="chap" id="c5">
+    <div class="chap-head">
+      <div><div class="chap-no">CHAPTER 5・第五章</div>
+        <h2 class="rd" data-say="第五章，不花錢就能做到的三個好習慣。">不花錢就能做到的三個好習慣</h2></div>
+      <button class="listen" onclick="playSection('c5')">🔊 聽這一章</button>
+    </div>
+
+    <div class="mine">
+      <span class="mine-tag">習慣 1</span>
+      <h3 class="rd" data-say="習慣一，少滑手機，晚上十一點前睡覺。">🌙 少滑手機，晚上 11 點前睡覺</h3>
+      <p class="rd" data-say="為什麼要早睡？晚上是身體休息和修復的重要時間，熬夜會打亂身體的節奏。建議晚上十一點前入睡。"><b>為什麼要早睡？</b>晚上是身體休息和修復的重要時間，熬夜會打亂身體的節奏。建議<b>晚上 11 點前入睡</b>。</p>
+      <p class="rd"><b>少滑手機</b>：睡前滑手機很容易越滑越晚。能用電腦處理的事情，就少用手機。</p>
+    </div>
+
+    <div class="mine">
+      <span class="mine-tag">習慣 2</span>
+      <h3 class="rd" data-say="習慣二，持續運動。">🏃 持續運動</h3>
+      <div class="fig">
+        <svg viewBox="0 0 640 230" aria-hidden="true">
+          <g text-anchor="middle" font-weight="900">
+            <rect x="30" y="20" width="170" height="160" rx="22" fill="#fde9e3"/>
+            <text x="115" y="104" font-size="72" fill="#e2674f">5</text>
+            <text x="115" y="150" font-size="18" fill="#b4432c">每週 5 次</text>
+            <rect x="235" y="20" width="170" height="160" rx="22" fill="#fff4dc"/>
+            <text x="320" y="104" font-size="72" fill="#a8740f">3</text>
+            <text x="320" y="150" font-size="18" fill="#a8740f">每次 30 分鐘</text>
+            <rect x="440" y="20" width="170" height="160" rx="22" fill="#e4f4e8"/>
+            <text x="525" y="104" font-size="72" fill="#3c8c5a">3</text>
+            <text x="525" y="150" font-size="18" fill="#2c6b44">心跳約 130 下</text>
+          </g>
+          <text x="320" y="218" font-size="18" font-weight="700" fill="#1f6f78" text-anchor="middle">記不住？就記：會流汗、會喘、持續 30 分鐘</text>
+        </svg>
+      </div>
+      <p class="rd" data-say="五三三原則：五，每週運動五次；三，每次三十分鐘；三，心跳達到每分鐘一百三十下左右。"><b>「533」原則</b>：每週運動 <b>5 次</b>，每次 <b>30 分鐘</b>，心跳達到每分鐘 <b>130 下</b>左右。</p>
+      <div class="card tip rd" data-say="心跳的目標要依年齡調整，年紀越大，目標可以越低。常見的估算方法是：先用兩百二十減去年齡，得到最大心跳，運動時讓心跳維持在最大心跳的六到七成。例如六十歲的人：兩百二十減六十等於一百六十，六到七成，就是每分鐘大約九十六到一百一十二下。">
+        <h4>❤️ 心跳目標要依年齡調整</h4>年紀越大，目標可以越低。常見算法：先用 <b>220 減去年齡</b>，得到「最大心跳」，運動時讓心跳維持在最大心跳的<b>六到七成</b>。<br>例如 60 歲的人：220 − 60 ＝ 160，六到七成就是每分鐘大約 <b>96 到 112 下</b>。
+      </div>
+      <div class="stat rd" data-say="如果不想計算，記住這個口訣就好：會流汗、會喘、持續三十分鐘。意思是運動到微微流汗、有點喘但還能說話，並且持續三十分鐘。">
+        <div class="n">💪</div><div>不想計算，記住口訣就好：<b>會流汗、會喘、持續 30 分鐘</b>。運動到微微流汗、有點喘但還能說話，並持續 30 分鐘。</div>
+      </div>
+      <p class="rd note" data-say="有心臟病、高血壓等慢性病的人，開始運動前，請先問醫師。">⚠️ 有心臟病、高血壓等慢性病的人，開始運動前請先問醫師。</p>
+    </div>
+
+    <div class="mine">
+      <span class="mine-tag">習慣 3</span>
+      <h3 class="rd" data-say="習慣三，保持好心情，定期健康檢查。">😊 保持好心情，定期健康檢查</h3>
+      <p class="rd"><b>換個角度看壓力</b>：壓力無法完全避免，但可以改變面對它的態度。多做讓自己開心的事，和家人朋友聊聊天。</p>
+      <div class="card warn rd" data-say="定期健康檢查：健檢報告上，用紅色字標示的項目，代表那個數值超出正常範圍。看到紅字，一定要回診追蹤，不要等到身體不舒服才看醫生。蔡醫師的癌症，就是靠健康檢查及早發現的。">
+        <h4>📋 定期健康檢查</h4>健檢報告上用<b>紅色字</b>標示的項目，代表那個數值<b>超出正常範圍</b>。看到「紅字」一定要回診追蹤，不要等到身體不舒服才看醫生。蔡醫師的癌症，就是靠健康檢查及早發現的。
+      </div>
+    </div>
+
+    <div class="summary rd" data-say="結語：蔡醫師的體悟是，吃對食物、避開毒物、睡飽覺、多運動、心情好。這些不花大錢的日常習慣，加上與醫師好好配合，就是最實在的抗癌生活。">
+      <div class="tt">🌱 結語</div>
+      <p>蔡醫師的體悟是：<b>吃對食物、避開毒物、睡飽覺、多運動、心情好</b>。</p>
+      <p>這些不花大錢的日常習慣，加上與醫師好好配合，就是最實在的抗癌生活。</p>
+    </div>
+
+    <div class="end rd" data-say="本刊整理自健康節目內容，僅供衛教參考，不能取代醫師的診斷與治療。謝謝收聽。">
+      📌 本刊整理自健康節目內容，僅供衛教參考，<br>不能取代醫師的診斷與治療。
+    </div>
+  </section>
+
+  <p style="text-align:center;margin:30px 0"><a href="#top" style="color:var(--teal)">⬆ 回到首頁</a></p>
+</div>
+
+<!-- ===================== 播放控制列 ===================== -->
+<div class="player">
+  <div class="row">
+    <button class="pbtn main" id="btnPlay" onclick="togglePause()">▶ 朗讀</button>
+    <button class="pbtn" id="btnStop" onclick="stopAll()" disabled>⏹ 停止</button>
+    <button class="pbtn help" onclick="showHelp()">🔇 沒聲音？</button>
+    <div class="speed">🐢<input type="range" id="rate" min="0.6" max="1.4" step="0.1" value="0.9">🐇 <span id="rateTxt">0.9</span></div>
+    <button class="pbtn" onclick="fontSize(-1)">字－</button><button class="pbtn" onclick="fontSize(1)">字＋</button>
+  </div>
+  <div class="row" style="margin-top:6px">
+    <label class="speed">🗣️ 聲音 <select id="voiceSel"><option>自動選擇</option></select></label>
+    <div class="speed">🔈<input type="range" id="vol" min="0.3" max="1" step="0.1" value="0.9">🔊</div>
+  </div>
+  <div class="status" id="status">點任何一段文字，就會從那裡開始唸</div>
+</div>
+
+<script>
+/* 備用：萬一共用的 speak.js 沒有載入（例如直接傳檔案給別人），用最簡單的方式朗讀 */
+if (!window.Speak) (function(){
+  const sy = window.speechSynthesis; let list = [], i = 0, on = false, pz = false, o = {}, rate = 0.9, vol = 0.9, gen = 0;
+  const st = [], ch = [];
+  const fire = (a, x) => a.forEach(f => { try { f(x); } catch(e){} });
+  function next(){
+    if (!on) return;
+    if (i >= list.length){ on = false; fire(ch); fire(st, ''); o.onDone && o.onDone(); return; }
+    const it = list[i], my = ++gen;
+    o.onItem && o.onItem(it, i);
+    const u = new SpeechSynthesisUtterance(String(it.text || it).replace(/[「」（）()]/g, '，'));
+    u.lang = 'zh-TW'; u.rate = rate; u.volume = vol;
+    u.onend = u.onerror = () => { if (my === gen && on){ i++; setTimeout(next, 200); } };
+    window._u = u; sy.speak(u);
+  }
+  window.Speak = {
+    play(l, s, opts){ if (!sy) { alert('這個瀏覽器不能朗讀，請用 Chrome 或 Safari 開啟。'); return; } list = l; i = s || 0; o = opts || {}; on = true; pz = false; gen++; sy.cancel(); fire(ch); next(); },
+    stop(){ on = false; pz = false; gen++; sy && sy.cancel(); fire(ch); fire(st, ''); },
+    pause(){ if (!on) return; on = false; pz = true; gen++; sy.cancel(); fire(ch); },
+    resume(){ if (!pz) return; on = true; pz = false; fire(ch); next(); },
+    isPlaying: () => on, isPaused: () => pz,
+    setRate(r){ rate = r; }, setVolume(v){ vol = v; },
+    onStatus(f){ st.push(f); }, onChange(f){ ch.push(f); }, onVoices(){},
+    setVoice(){}, showHelp(){ alert('沒有聲音時：請用 Chrome（Android）或 Safari（iPhone）開啟，並把媒體音量調大。'); }
+  };
+})();
+</script>
+<script>
+/* ===== 本頁的朗讀控制（聲音引擎在共用的 speak.js） ===== */
+const blocks = Array.from(document.querySelectorAll('.rd'));
+// 首頁朗讀順序：先唸標題，再唸祝福經文
+(function(){ const t = document.getElementById('coverTitle'); blocks.splice(blocks.indexOf(t), 1); blocks.unshift(t); })();
+
+function setStatus(t){ document.getElementById('status').textContent = t || '點任何一段文字，就會從那裡開始唸'; }
+function updateButtons(){
+  const inGap = !!gapTimer, gapPaused = !gapTimer && !!gapNext;
+  document.getElementById('btnPlay').textContent = (Speak.isPlaying() || inGap) ? '⏸ 暫停' : ((Speak.isPaused() || gapPaused) ? '▶ 繼續' : '▶ 朗讀');
+  document.getElementById('btnStop').disabled = !Speak.isPlaying() && !Speak.isPaused() && !gapNext;
+}
+function inView(el){ const r = el.getBoundingClientRect(); return r.top > 60 && r.bottom < innerHeight - 220; }
+function items(els){ return els.map(el => ({ text: el.dataset.say || el.innerText, el })); }
+/* 唸完標題後，停 2 秒再唸經文 */
+let gapTimer = null, gapNext = null;
+function clearGap(){ clearTimeout(gapTimer); gapTimer = null; gapNext = null; }
+function playRange(list, start, onDone){
+  Speak.play(list, start, {
+    onItem: it => { if (it.el && !inView(it.el)) it.el.scrollIntoView({ behavior: 'smooth', block: 'center' }); },
+    onDone: onDone || (() => setStatus('朗讀完畢，謝謝收聽'))
+  });
+}
+function startList(els, i){
+  clearGap(); i = i || 0;
+  const list = items(els);
+  const t = list.findIndex(x => x.el && x.el.id === 'coverTitle');
+  if (t >= i && t < list.length - 1){
+    playRange(list.slice(0, t + 1), i, () => {
+      gapNext = () => { clearGap(); playRange(list, t + 1); };
+      gapTimer = setTimeout(gapNext, 2000);
+      setStatus('…'); updateButtons();
+    });
+  } else playRange(list, i);
+}
+function playAll(){ startList(blocks, 0); }
+function playSection(id){ startList(Array.from(document.getElementById(id).querySelectorAll('.rd')), 0); }
+function playFrom(el){ startList(blocks, blocks.indexOf(el)); }
+function togglePause(){
+  if (gapTimer){ clearTimeout(gapTimer); gapTimer = null; updateButtons(); return; }
+  if (gapNext && !Speak.isPlaying()){ gapNext(); return; }
+  if (Speak.isPlaying()) Speak.pause();
+  else if (Speak.isPaused()) Speak.resume();
+  else playAll();
+}
+function stopAll(){ clearGap(); Speak.stop(); updateButtons(); }
+function showHelp(){ Speak.showHelp(); }
+
+Speak.onStatus(setStatus);
+Speak.onChange(updateButtons);
+blocks.forEach(el => el.addEventListener('click', e => { if (!e.target.closest('button,a')) playFrom(el); }));
+
+const rateEl = document.getElementById('rate');
+rateEl.addEventListener('input', () => { document.getElementById('rateTxt').textContent = parseFloat(rateEl.value).toFixed(1); });
+rateEl.addEventListener('change', () => Speak.setRate(parseFloat(rateEl.value)));
+document.getElementById('vol').addEventListener('change', e => Speak.setVolume(parseFloat(e.target.value)));
+const sel = document.getElementById('voiceSel');
+Speak.onVoices(list => {
+  sel.innerHTML = list.length ? '' : '<option>手機預設</option>';
+  list.forEach(v => { const o = document.createElement('option'); o.value = v.index; o.textContent = v.label; o.selected = v.selected; sel.appendChild(o); });
+});
+sel.addEventListener('change', e => Speak.setVoice(parseInt(e.target.value, 10)));
+
+let fs = 21;
+function fontSize(d){ fs = Math.min(30, Math.max(17, fs + d*2)); document.documentElement.style.setProperty('--fs', fs + 'px'); }
+</script>
+</body>
+</html>
