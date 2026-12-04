@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>window.SPEAK_CONFIG = { helpButton: false, english: true };</script>
+<script src="https://cishieh04-star.github.io/math-elementary6-1/speak.js"></script>
+<title>減醣減錯，比不減更傷身！吃對碳水，避開三大代謝陷阱</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4fafa; --paper:#ffffff; --ink:#22313a; --muted:#5e6f78;
+  --teal:#1f6f78; --teal-l:#e2f3f4; --sky:#d5ecf6; --coral:#e2674f; --coral-l:#fde9e3;
+  --gold:#f2b84b; --gold-l:#fff4dc; --green:#3c8c5a; --green-l:#e4f4e8; --line:#dcebec;
+  --fs:21px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  font-size:var(--fs);line-height:1.9;padding-bottom:240px}
+h1,h2,h3{font-family:"Noto Serif TC","Noto Serif CJK TC","PMingLiU",serif;line-height:1.4}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+b{color:#0f4f57}
+
+/* 封面 */
+.cover{background:linear-gradient(170deg,#fff4e0 0%,#eaf5ec 55%,#d6ece2 100%);padding:40px 0 80px;text-align:center;overflow:hidden}
+.badge{display:inline-block;background:#fff;border:2px solid var(--teal);color:var(--teal);border-radius:40px;
+  padding:4px 20px;font-size:.82em;font-weight:700;letter-spacing:.12em}
+.cover h1{font-size:2.05em;font-weight:900;color:#17525a;margin:18px 0 6px;letter-spacing:.03em}
+.cover h1 em{font-style:normal;color:var(--coral)}
+.cover .sub{font-size:1.05em;color:#3f5660;margin:6px auto 10px;max-width:640px}
+.cover svg{width:100%;max-width:620px;height:auto;display:block;margin:6px auto 4px}
+.bless{margin:18px auto 4px;max-width:560px}
+.bless-short{display:inline-block;background:linear-gradient(90deg,#f2b84b,#f7cf7a);color:#4a3307;font-weight:700;
+  border-radius:40px;padding:6px 26px;font-size:1.05em;letter-spacing:.12em;box-shadow:0 4px 12px rgba(242,184,75,.35)}
+.bless-verse{margin:14px auto 0;background:rgba(255,255,255,.75);border:1.5px solid #ecd39b;border-radius:20px;
+  padding:14px 18px;font-family:"Noto Serif TC","Noto Serif CJK TC",serif;font-size:1.08em;line-height:1.8;color:#3a2f22}
+.bless-verse .ref{display:block;font-family:"Noto Sans TC",sans-serif;font-size:.78em;color:#a8740f;letter-spacing:.15em;margin-top:4px}
+@media(max-width:520px){.cover h1{font-size:1.5em}.cover .sub{font-size:.95em}.bless-short{font-size:.95em;padding:6px 18px}}
+.bigbtn{display:inline-flex;align-items:center;gap:8px;background:var(--coral);color:#fff;border:none;border-radius:44px;
+  padding:16px 34px;font-size:1.1em;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 8px 20px rgba(226,103,79,.35)}
+.bigbtn:active{transform:scale(.97)}
+
+/* 使用說明 */
+.guide{background:var(--paper);border-radius:24px;margin:-48px auto 0;position:relative;z-index:2;
+  padding:26px 24px;box-shadow:0 12px 32px rgba(20,70,80,.12);border-top:7px solid var(--gold)}
+.guide h2{margin:0 0 10px;font-size:1.35em;color:#9a6a0c}
+.guide ol{margin:0;padding:0;list-style:none;counter-reset:g}
+.guide li{counter-increment:g;position:relative;padding:10px 0 10px 54px;border-bottom:1px dashed var(--line)}
+.guide li:last-child{border-bottom:none}
+.guide li::before{content:counter(g);position:absolute;left:0;top:12px;width:38px;height:38px;border-radius:50%;
+  background:var(--gold);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.key{display:inline-block;background:var(--gold-l);border:1px solid #ecd39b;border-radius:8px;padding:0 8px;font-weight:700;white-space:nowrap}
+
+/* 目錄 */
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:28px 0 6px}
+.toc a{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border-radius:16px;
+  padding:14px 16px;border:1px solid var(--line);font-weight:500;line-height:1.5}
+.toc a b{display:block;color:var(--coral);font-size:.78em;letter-spacing:.12em}
+
+/* 章節 */
+section.chap{background:var(--paper);border-radius:26px;padding:30px 24px;margin:32px 0;box-shadow:0 4px 20px rgba(20,70,80,.06)}
+.chap-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;
+  border-bottom:2px solid var(--line);padding-bottom:14px;margin-bottom:18px}
+.chap-no{color:var(--coral);font-weight:700;letter-spacing:.2em;font-size:.8em}
+.chap h2{margin:2px 0 0;font-size:1.55em;color:var(--teal)}
+.listen{background:var(--teal-l);color:var(--teal);border:2px solid var(--teal);border-radius:30px;padding:8px 18px;
+  font-size:.85em;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
+.listen:active{transform:scale(.96)}
+h3{font-size:1.22em;margin:26px 0 8px;display:flex;align-items:center;gap:10px;color:#1c3b44}
+h3 .dot{width:12px;height:12px;border-radius:50%;background:var(--coral);flex:none}
+.rd{cursor:pointer}
+p.rd{margin:8px 0}
+.fig{background:linear-gradient(180deg,#f7fcfd,#eef7f8);border-radius:20px;padding:12px;margin:14px 0;border:1px solid var(--line)}
+.fig svg{width:100%;height:auto;display:block}
+.cap{text-align:center;font-size:.8em;color:var(--muted);margin-top:4px}
+.card{border-radius:18px;padding:16px 18px;margin:14px 0;border:1px solid var(--line);background:#fbfefe}
+.card.good{background:var(--green-l);border-color:#bfe2c9}
+.card.warn{background:var(--coral-l);border-color:#f4c7ba}
+.card.tip{background:var(--gold-l);border-color:#f0dcaa}
+.card h4{margin:0 0 4px;font-size:1.05em;display:flex;gap:8px;align-items:center}
+.stat{display:flex;align-items:center;gap:18px;border-radius:18px;padding:16px 20px;margin:12px 0;
+  background:linear-gradient(90deg,var(--teal-l),#fff)}
+.stat .n{font-family:"Noto Serif TC","Noto Serif CJK TC",serif;font-size:2.3em;font-weight:900;color:var(--teal);line-height:1;white-space:nowrap}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:640px){.three{grid-template-columns:1fr}}
+.three .card{margin:0}
+.three.two{grid-template-columns:1fr 1fr}
+@media(max-width:640px){.three.two{grid-template-columns:1fr}}
+.three .card.best{border:2.5px solid var(--green);background:var(--green-l)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+.steps li{counter-increment:s;position:relative;padding:10px 12px 10px 56px;margin:8px 0;background:var(--teal-l);border-radius:14px}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:10px;width:34px;height:34px;border-radius:50%;
+  background:var(--teal);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.mine{border:2px solid #f1d3c9;border-radius:22px;padding:18px;margin:22px 0;background:#fffaf8}
+.mine-tag{display:inline-block;background:var(--coral);color:#fff;font-weight:700;border-radius:10px;padding:2px 12px;font-size:.8em;letter-spacing:.1em}
+.mine h3{margin-top:8px}
+.note{font-size:.85em;color:var(--muted)}
+.end{background:#eef6f7;text-align:center;border-radius:18px;padding:18px;margin-top:26px;font-size:.92em}
+
+/* 播放列 */
+.player{position:fixed;left:0;right:0;bottom:0;background:rgba(23,50,58,.97);color:#fff;z-index:50;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 22px rgba(0,0,0,.22)}
+.player .row{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.pbtn{background:#36565f;color:#fff;border:none;border-radius:12px;padding:11px 14px;font-size:17px;font-weight:700;
+  cursor:pointer;font-family:inherit;min-width:76px}
+.pbtn.main{background:var(--gold);color:#2a2a2a}
+.pbtn:disabled{opacity:.4}
+.speed{display:flex;align-items:center;gap:6px;font-size:16px}
+.speed input{width:110px;accent-color:var(--gold)}
+.player select{font-size:16px;padding:6px 8px;border-radius:10px;border:none;max-width:200px;font-family:inherit}
+.status{text-align:center;font-size:14px;opacity:.8;margin:4px auto 0;max-width:860px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 聲音問題解決 */
+.sos{display:flex;align-items:center;gap:14px;background:linear-gradient(90deg,#fff1d6,#ffe3d8);border:2.5px solid var(--coral);
+  border-radius:20px;padding:16px 18px;margin:22px 0 0;cursor:pointer;font-family:inherit;font-size:1em;width:100%;text-align:left;color:var(--ink)}
+.sos .ic{font-size:2em;line-height:1}
+.sos b{color:#b4432c;font-size:1.1em;display:block}
+.sos small{color:#6a4a3a}
+.sbar{display:none;position:sticky;top:0;z-index:60;background:#b4432c;color:#fff;padding:12px 14px;text-align:center;font-size:.95em;line-height:1.6}
+.sbar a,.sbar button{display:inline-block;margin:6px 4px 0;background:#fff;color:#b4432c;border:none;border-radius:30px;padding:8px 18px;
+  font-weight:700;text-decoration:none;font-size:1em;font-family:inherit;cursor:pointer}
+.pbtn.help{background:var(--coral)}
+.modal{display:none;position:fixed;inset:0;background:rgba(20,40,46,.6);z-index:100;overflow-y:auto;padding:20px 12px 40px}
+.modal.show{display:block}
+.mbox{background:#fff;border-radius:24px;max-width:640px;margin:0 auto;padding:22px 20px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.mbox h2{margin:0 0 6px;color:#b4432c;font-size:1.4em}
+.mbox h3{margin:18px 0 6px;font-size:1.1em;color:var(--teal)}
+.mbox ol{margin:6px 0;padding-left:1.4em}
+.mbox li{margin:6px 0}
+.mbox .hl{background:var(--gold-l);border-radius:14px;padding:10px 14px;margin:8px 0}
+.mbox .close{display:block;width:100%;margin-top:18px;background:var(--teal);color:#fff;border:none;border-radius:16px;padding:14px;
+  font-size:1.05em;font-weight:700;font-family:inherit;cursor:pointer}
+.mbox .tag{display:inline-block;background:var(--coral);color:#fff;border-radius:8px;padding:0 8px;font-size:.75em;margin-left:6px;vertical-align:middle}
+.summary{background:linear-gradient(135deg,#fff4dc,#e3f4f6);border:2.5px solid var(--gold);border-radius:24px;padding:20px 22px;margin:26px 0 0;font-size:1.08em}
+.summary .tt{font-family:"Noto Serif TC","Noto Serif CJK TC",serif;font-size:1.25em;font-weight:900;color:#9a6a0c}
+.summary p{margin:8px 0}
+.note{font-size:.92em;color:var(--muted)}
+.cmp2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+@media(max-width:640px){.cmp2{grid-template-columns:1fr}}
+.cmp2 .col{border-radius:18px;padding:14px 16px;border:2px solid}
+.cmp2 .bad{background:var(--coral-l);border-color:#f4c7ba}.cmp2 .good2{background:var(--green-l);border-color:#bfe2c9}
+.cmp2 .hd{font-weight:900;font-size:1.1em;margin-bottom:6px}
+.cmp2 .r{display:flex;gap:10px;padding:6px 0;border-top:1px dashed rgba(0,0,0,.12);line-height:1.6}
+.cmp2 .r span{flex:none;width:3.6em;color:var(--muted);font-size:.88em;padding-top:2px}
+.cmp2 .res{margin-top:8px;font-weight:700}
+</style>
+</head>
+<body>
+
+<header class="cover" id="top">
+  <div class="wrap">
+    <span class="badge">健康小刊物・聰明減醣</span>
+    <div class="bless">
+      <div class="bless-short">✨ 願主保守你的身體 ✨</div>
+      <div class="bless-verse rd" data-say="所以，你們或吃或喝，無論做甚麼，都要為榮耀神而行。">
+        「所以，你們或吃或喝，無論做甚麼，<br>都要為榮耀神而行。」
+        <span class="ref">哥林多前書 10:31</span>
+      </div>
+    </div>
+    <h1 class="rd" id="coverTitle" data-say="減醣減錯，比不減更傷身！吃對碳水，避開三大代謝陷阱。">減醣減錯，<em style="white-space:nowrap">比不減更傷身！</em><br>吃對碳水，避開三大代謝陷阱</h1>
+    <p class="sub">少吃白飯，卻吃甜點？<br>聰明減醣的關鍵是「吃對」，不是「少吃」。</p>
+    <svg viewBox="0 0 640 300" aria-hidden="true">
+      <!-- 錯的 -->
+      <g transform="translate(160,150)">
+        <circle r="110" fill="#fff" stroke="#f4c7ba" stroke-width="6"/>
+        <rect x="-70" y="-50" width="60" height="44" rx="10" fill="#e9c08a"/>
+        <path d="M10 -40 h56 l-6 70 h-44Z" fill="#c9a77a"/><rect x="10" y="-40" width="56" height="12" fill="#fff"/>
+        <rect x="-64" y="10" width="70" height="24" rx="12" fill="#c4553f"/>
+        <path d="M-110 -110 L110 110 M110 -110 L-110 110" stroke="#e2674f" stroke-width="10" stroke-linecap="round" opacity=".75"/>
+      </g>
+      <text x="160" y="290" font-size="20" font-weight="900" fill="#b4432c" text-anchor="middle">甜點、加工肉</text>
+      <!-- 對的 -->
+      <g transform="translate(480,150)">
+        <circle r="110" fill="#fff" stroke="#bfe2c9" stroke-width="6"/>
+        <path d="M0 -96 A96 96 0 0 1 0 96Z" fill="#cfeccf"/>
+        <g fill="#3c8c5a"><circle cx="40" cy="-30" r="18"/><circle cx="58" cy="-6" r="14"/></g>
+        <path d="M20 40 q20 -24 50 -2 q-22 24 -50 2Z" fill="#7cc79a"/>
+        <path d="M0 -96 A96 96 0 0 0 -96 0 L0 0Z" fill="#fde9e3"/><ellipse cx="-44" cy="-40" rx="26" ry="14" fill="#f7f0e8" stroke="#e8d5a8" stroke-width="3"/>
+        <path d="M-96 0 A96 96 0 0 0 0 96 L0 0Z" fill="#fff4dc"/><ellipse cx="-44" cy="40" rx="26" ry="18" fill="#f2a24b"/>
+        <circle r="105" fill="none" stroke="#3c8c5a" stroke-width="8" stroke-dasharray="0" opacity=".0"/>
+      </g>
+      <g transform="translate(580,52)"><circle r="26" fill="#3c8c5a"/><path d="M-12 0 l8 9 l16 -18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <text x="480" y="290" font-size="20" font-weight="900" fill="#3c8c5a" text-anchor="middle">糙米、南瓜、魚、蔬菜</text>
+    </svg>
+    <button class="bigbtn" onclick="playAll()">🔊 從頭開始朗讀</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="guide">
+    <h2>📖 使用說明</h2>
+    <ol>
+      <li>按上方紅色的 <span class="key">🔊 從頭開始朗讀</span>，就會從第一章一路唸到最後。</li>
+      <li>每一章右上角都有 <span class="key">🔊 聽這一章</span>，只想聽某一章，按它就好。</li>
+      <li>用手指<b>點任何一段文字</b>，就會從那一段開始唸，畫面會跟著捲動。</li>
+      <li>畫面最下方是控制列：<span class="key">⏸ 暫停</span> <span class="key">▶ 繼續</span> <span class="key">⏹ 停止</span>，拉動 <span class="key">🐢 速度 🐇</span> 可調慢或調快。</li>
+      <li>字太小？按控制列的 <span class="key">字＋</span> <span class="key">字－</span> 調整大小。</li>
+      <li>覺得聲音不好聽或太吵？用控制列的 <span class="key">🗣️ 聲音</span> 換一個你喜歡的聲音，或用 <span class="key">🔈 音量 🔊</span> 調小聲。</li>
+      <li>按了沒聲音？請確認手機<b>不是靜音</b>、音量已打開；用 LINE 打開沒聲音時，請點右上角改用<b>手機瀏覽器</b>開啟。</li>
+    </ol>
+  </div>
+
+  <button class="sos" onclick="showHelp()">
+    <span class="ic">🔇</span>
+    <span><b>按了朗讀沒有聲音？點這裡</b><small>三星、Android、iPhone、LINE 的解決方法</small></span>
+  </button>
+
+  <nav class="toc">
+    <a href="#c0"><b>開始之前</b>先認識幾個名詞</a>
+    <a href="#c1"><b>第一章</b>為什麼需要減醣？</a>
+    <a href="#c2"><b>第二章</b>錯誤減醣三大陷阱</a>
+    <a href="#c3"><b>第三章</b>瘦不等於健康</a>
+    <a href="#c4"><b>第四章</b>自助餐聰明挑菜</a>
+  </nav>
+
+  <!-- ===================== 名詞 ===================== -->
+  <section class="chap" id="c0">
+    <div class="chap-head">
+      <div><div class="chap-no">BEFORE・開始之前</div>
+        <h2 class="rd" data-say="開始之前，先認識幾個名詞。">先認識幾個名詞</h2></div>
+      <button class="listen" onclick="playSection('c0')">🔊 聽這一段</button>
+    </div>
+    <div class="three two">
+      <div class="card rd" data-say="碳水化合物：簡稱碳水，是身體最主要的能量來源，包括白飯、麵包、麵條、地瓜等澱粉類，以及砂糖、果糖等糖類。"><h4>🍚 碳水化合物</h4>簡稱「碳水」，是身體最主要的能量來源，包括白飯、麵包、麵條、地瓜等<b>澱粉類</b>，以及砂糖、果糖等<b>糖類</b>。</div>
+      <div class="card rd" data-say="醣：澱粉和糖的總稱。減醣，就是減少碳水化合物，不是只少吃甜食。"><h4>🔤 醣</h4>澱粉和糖的總稱。「減醣」就是<b>減少碳水化合物</b>，不是只少吃甜食。</div>
+      <div class="card rd" data-say="精緻澱粉：白米、白麵粉這類，去掉外殼和纖維、加工得很細的澱粉，例如白飯、白吐司、蛋糕。"><h4>🍞 精緻澱粉</h4>白米、白麵粉這類<b>去掉外殼和纖維、加工得很細</b>的澱粉，例如白飯、白吐司、蛋糕。</div>
+      <div class="card good rd" data-say="原型食物：保留食物原本樣子、沒有過度加工的食物，例如糙米、地瓜、南瓜、青菜、魚、豆腐。"><h4>🥕 原型食物</h4>保留食物原本樣子、<b>沒有過度加工</b>的食物，例如糙米、地瓜、南瓜、青菜、魚、豆腐。</div>
+    </div>
+  </section>
+
+  <!-- ===================== 第一章 ===================== -->
+  <section class="chap" id="c1">
+    <div class="chap-head">
+      <div><div class="chap-no">CHAPTER 1・第一章</div>
+        <h2 class="rd" data-say="第一章，為什麼現代人需要減醣？關鍵是吃對，不是少吃。">為什麼現代人需要減醣？<br>關鍵是「吃對」，不是「少吃」</h2></div>
+      <button class="listen" onclick="playSection('c1')">🔊 聽這一章</button>
+    </div>
+
+    <h3 class="rd"><span class="dot"></span>吃多少碳水，要看你動多少</h3>
+    <p class="rd">早期人類常常走路、勞動，消耗很大，碳水化合物是必要的燃料。現代人大多<b>久坐少動</b>，吃進去的碳水用不完：</p>
+    <ol class="steps">
+      <li class="rd">身體會先把多的碳水變成「<b>肝醣</b>」，存在肌肉和肝臟裡，當作備用能量。</li>
+      <li class="rd">肝醣的儲存空間有限，滿了以後，多出來的碳水就會<b>變成脂肪</b>囤積起來。</li>
+    </ol>
+    <p class="rd">所以久坐的人適度減少碳水，讓身體重新學會「該用糖時用糖、該燒脂肪時燒脂肪」，這種能力叫做<b>代謝靈活性</b>。但前提是：<b>要選對食物</b>。</p>
+
+    <h3 class="rd"><span class="dot"></span>大型研究發現：吃錯，比不減更傷身</h3>
+    <p class="rd" data-say="影片引用了一項追蹤將近二十萬人、長達三十年的大型研究，把減醣分成兩種：不健康的減醣，和健康的減醣。">影片引用了一項追蹤近 <b>20 萬人</b>、長達 <b>30 年</b>的大型研究，把減醣分成兩種：</p>
+    <div class="cmp2">
+      <div class="col bad rd" data-say="不健康的減醣：碳水總量減少，剩下的卻吃白吐司、蛋糕、含糖飲料；蛋白質大量吃紅肉、香腸等加工肉品；動物油用得多。結果，糖尿病風險反而增加。">
+        <div class="hd">❌ 不健康的減醣</div>
+        <div class="r"><span>碳水</span>總量減少，剩下的卻吃白吐司、蛋糕、含糖飲料</div>
+        <div class="r"><span>蛋白質</span>大量吃紅肉、香腸等加工肉品</div>
+        <div class="r"><span>油</span>動物油較多</div>
+        <div class="res">結果：糖尿病風險<b>反而增加</b></div>
+      </div>
+      <div class="col good2 rd" data-say="健康的減醣：保留糙米、全穀雜糧等好的澱粉；多吃毛豆、豆腐等植物性蛋白；用橄欖油等好的植物油。結果，糖尿病風險降低。">
+        <div class="hd">✅ 健康的減醣</div>
+        <div class="r"><span>碳水</span>保留糙米、全穀雜糧等好的澱粉</div>
+        <div class="r"><span>蛋白質</span>多吃毛豆、豆腐等植物性蛋白</div>
+        <div class="r"><span>油</span>橄欖油等好的植物油</div>
+        <div class="res">結果：糖尿病風險<b>降低</b></div>
+      </div>
+    </div>
+
+    <h3 class="rd"><span class="dot"></span>另一項研究也有相同發現</h3>
+    <p class="rd" data-say="另一項研究，觀察了大約四萬名成人、長達十五年，結果發現：不健康的低碳或低脂飲食，會增加死亡風險；健康的飲食方式，則能降低死亡風險。">另一項研究觀察了約 <b>4 萬名成人</b>、長達 <b>15 年</b>：<b>不健康</b>的低碳或低脂飲食會<b>增加</b>死亡風險，<b>健康</b>的飲食方式則能<b>降低</b>死亡風險。</p>
+    <div class="card tip rd" data-say="重點不是極端地少吃碳水或少吃油，而是少吃精緻澱粉和飽和脂肪，飽和脂肪多在肥肉、奶油、加工肉品裡；並且多吃全穀類、植物油和植物性蛋白。">
+      <h4>💡 重點</h4>不是極端地少吃碳水或少吃油，而是：少吃精緻澱粉和<b>飽和脂肪</b>（多在肥肉、奶油、加工肉品裡）；多吃<b>全穀類、植物油和植物性蛋白</b>。
+    </div>
+  </section>
+
+  <!-- ===================== 第二章 ===================== -->
+  <section class="chap" id="c2">
+    <div class="chap-head">
+      <div><div class="chap-no">CHAPTER 2・第二章</div>
+        <h2 class="rd" data-say="第二章，錯誤減醣的三大代謝陷阱。">錯誤減醣的三大代謝陷阱</h2></div>
+      <button class="listen" onclick="playSection('c2')">🔊 聽這一章</button>
+    </div>
+    <p class="rd">很多人是這樣減醣的：<b>正餐不吃飯，只吃排骨、香腸、蝦捲；下午茶卻來一杯拿鐵配甜點。</b>這樣吃，會踩到三個陷阱：</p>
+
+    <div class="mine">
+      <span class="mine-tag">陷阱 1</span>
+      <h3 class="rd" data-say="陷阱一，血糖少了煞車，一路暴衝。">🚗 血糖少了煞車，一路暴衝</h3>
+      <div class="fig">
+        <svg viewBox="0 0 640 280" aria-hidden="true">
+          <line x1="60" y1="230" x2="610" y2="230" stroke="#9bbcc1" stroke-width="3"/>
+          <line x1="60" y1="30" x2="60" y2="230" stroke="#9bbcc1" stroke-width="3"/>
+          <text x="40" y="130" font-size="16" fill="#5e6f78" text-anchor="middle" transform="rotate(-90 40 130)">血糖</text>
+          <text x="600" y="256" font-size="16" fill="#5e6f78" text-anchor="end">吃完後的時間 →</text>
+          <path d="M60 200 C120 200 150 40 200 40 C250 40 270 230 330 220 C370 214 390 200 440 200" stroke="#e2674f" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M60 200 C160 200 220 140 300 136 C380 132 460 170 600 190" stroke="#3c8c5a" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <g font-weight="900" font-size="18">
+            <text x="214" y="30" fill="#b4432c">麵包、甜點：沒煞車，暴衝又暴跌</text>
+            <text x="390" y="92" fill="#2c6b44">糙米、南瓜：有纖維當煞車</text>
+            <text x="390" y="116" fill="#2c6b44">慢慢上升、平穩</text>
+          </g>
+        </svg>
+      </div>
+      <ol class="steps">
+        <li class="rd">糙米、南瓜等好的澱粉富含<b>膳食纖維</b>，能減緩血糖上升，就像車子的「<b>煞車</b>」。</li>
+        <li class="rd">換成麵包、甜點，等於拆掉煞車，只剩下精緻糖分這個「<b>油門</b>」。</li>
+        <li class="rd">結果就算吃得不多，<b>血糖也會忽高忽低</b>，胰臟只好一下子分泌大量<b>胰島素</b>。</li>
+      </ol>
+      <div class="card rd" data-say="胰島素：胰臟分泌的荷爾蒙，負責把血液裡的糖，送進細胞使用。"><h4>💉 胰島素</h4>胰臟分泌的荷爾蒙，負責<b>把血液裡的糖送進細胞</b>使用。</div>
+    </div>
+
+    <div class="mine">
+      <span class="mine-tag">陷阱 2</span>
+      <h3 class="rd" data-say="陷阱二，身體發炎，越吃越嚴重。">🔥 身體發炎，越吃越嚴重</h3>
+      <ol class="steps">
+        <li class="rd" data-say="高升糖食物，容易讓身體發炎。升糖指數，英文縮寫 G I，表示吃下去以後，血糖上升得多快。白麵包、甜點，都是高 G I 食物。"><b>高升糖食物</b>容易讓身體發炎。<b>升糖指數</b>，英文縮寫 <b>GI</b>，表示吃下去以後血糖上升得多快。白麵包、甜點都是高 GI 食物。</li>
+        <li class="rd" data-say="為了少吃澱粉，而大量吃紅肉和加工肉品，也會讓身體發炎。裡面的飽和脂肪，加上紅肉中的血基質鐵，一種容易被身體吸收的鐵質，吃太多會讓細胞承受氧化壓力，就像鐵生鏽一樣，造成細胞損傷和發炎。">為了少吃澱粉而大量吃<b>紅肉和加工肉品</b>，也會讓身體發炎：裡面的飽和脂肪，加上紅肉中的<b>血基質鐵</b>（一種容易被吸收的鐵質），吃太多會讓細胞承受「<b>氧化壓力</b>」，就像鐵生鏽一樣，造成細胞損傷和發炎。</li>
+        <li class="rd" data-say="高 G I 食物，和紅肉、加工肉品一起作用，會讓胰島素越來越難發揮作用，這叫做胰島素阻抗。">高 GI 食物和紅肉、加工肉品一起作用，會讓胰島素越來越難發揮作用，這叫做<b>胰島素阻抗</b>。</li>
+      </ol>
+      <div class="card warn rd" data-say="胰島素阻抗：身體對胰島素不再敏感，胰臟要分泌更多胰島素，才能降血糖。時間久了，就容易變成糖尿病。"><h4>⚠️ 胰島素阻抗</h4>身體對胰島素不再敏感，胰臟要分泌更多胰島素才能降血糖。時間久了，就<b>容易變成糖尿病</b>。</div>
+    </div>
+
+    <div class="mine">
+      <span class="mine-tag">陷阱 3</span>
+      <h3 class="rd" data-say="陷阱三，腸道好菌餓肚子，變成一片荒漠。">🏜️ 腸道好菌餓肚子，變成一片荒漠</h3>
+      <ol class="steps">
+        <li class="rd">為了少吃碳水，連蔬菜和全穀雜糧都不吃，<b>腸道好菌就沒有食物</b>，很難生存。好菌最愛吃的，是蔬菜和全穀裡的<b>膳食纖維</b>。</li>
+        <li class="rd">同時也少了<b>植化素</b>，這是蔬菜水果裡天然的保護成分，例如番茄的茄紅素、花椰菜的蘿蔔硫素。</li>
+        <li class="rd">腸道的保護牆，也就是<b>腸道屏障</b>，可能因此受損，讓全身的代謝和發炎更惡化。</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================== 第三章 ===================== -->
+  <section class="chap" id="c3">
+    <div class="chap-head">
+      <div><div class="chap-no">CHAPTER 3・第三章</div>
+        <h2 class="rd" data-say="第三章，瘦不等於健康：小心隱性肥胖。">瘦不等於健康：小心「隱性肥胖」</h2></div>
+      <button class="listen" onclick="playSection('c3')">🔊 聽這一章</button>
+    </div>
+    <h3 class="rd"><span class="dot"></span>體重正常，也可能有代謝問題</h3>
+    <div class="card rd" data-say="BMI，中文叫身體質量指數，是用身高和體重算出來的數字，常用來判斷胖瘦。"><h4>📏 BMI</h4>中文叫「<b>身體質量指數</b>」，是用身高和體重算出來的數字，常用來判斷胖瘦。</div>
+    <p class="rd" data-say="研究發現，在 BMI 小於三十，也就是沒有到肥胖程度的人當中，不健康減醣帶來的糖尿病風險，反而增加得更明顯。">研究發現，在 <b>BMI 小於 30</b>、也就是沒有到肥胖程度的人當中，不健康減醣帶來的糖尿病風險<b>反而增加得更明顯</b>。</p>
+    <p class="rd">臨床上也常看到體重很標準，卻已經有<b>脂肪肝</b>、<b>內臟脂肪</b>偏高的人，這叫做「<b>隱性肥胖</b>」。</p>
+    <div class="card warn rd" data-say="內臟脂肪：包在肝臟、腸子等內臟周圍的脂肪，比皮下脂肪更容易引起發炎和代謝疾病。"><h4>⚠️ 內臟脂肪</h4>包在肝臟、腸子等<b>內臟周圍</b>的脂肪，比皮下脂肪更容易引起發炎和代謝疾病。</div>
+
+    <h3 class="rd" data-say="肌肉掉了，脂肪卻增加得更快。"><span class="dot"></span>肌肉掉了，脂肪卻長得更快</h3>
+    <ol class="steps">
+      <li class="rd"><b>身體拿肌肉當燃料</b>：減醣方式錯誤、營養不均衡時，身體可能分解<b>肌肉</b>來提供能量。</li>
+      <li class="rd"><b>血糖沒地方去</b>：肌肉是身體最大的「<b>血糖儲存庫</b>」，肌肉變少，吃進去的糖就更難被妥善處理。</li>
+      <li class="rd" data-say="脂肪補回來得比肌肉快：之後體重回升時，增加回來的多半是脂肪，而且新的脂肪，可能更容易堆積在內臟，並釋放發炎物質。"><b>脂肪長回來比肌肉快</b>：之後體重回升時，長回來的多半是脂肪，而且新的脂肪<b>可能更容易堆積在內臟</b>，並釋放發炎物質。</li>
+    </ol>
+    <div class="stat rd" data-say="最後就變成：體重看起來標準，身體裡卻處在高發炎、高血糖風險的狀態。">
+      <div class="n">⚠️</div><div>最後就變成：<b>體重看起來標準，身體裡卻處在高發炎、高血糖風險的狀態。</b></div>
+    </div>
+  </section>
+
+  <!-- ===================== 第四章 ===================== -->
+  <section class="chap" id="c4">
+    <div class="chap-head">
+      <div><div class="chap-no">CHAPTER 4・第四章</div>
+        <h2 class="rd" data-say="第四章，自助餐聰明挑菜三原則。">自助餐聰明挑菜三原則</h2></div>
+      <button class="listen" onclick="playSection('c4')">🔊 聽這一章</button>
+    </div>
+    <div class="fig">
+      <svg viewBox="0 0 640 300" aria-hidden="true">
+        <rect x="60" y="30" width="520" height="230" rx="30" fill="#fff" stroke="#c9d6da" stroke-width="6"/>
+        <!-- 格子 -->
+        <rect x="84" y="54" width="230" height="90" rx="18" fill="#e4f4e8"/>
+        <rect x="326" y="54" width="230" height="90" rx="18" fill="#e4f4e8"/>
+        <rect x="84" y="156" width="230" height="80" rx="18" fill="#e6f0fa"/>
+        <rect x="326" y="156" width="230" height="80" rx="18" fill="#fff4dc"/>
+        <g fill="#7cc79a"><circle cx="130" cy="96" r="20"/><circle cx="160" cy="88" r="18"/><circle cx="190" cy="100" r="18"/></g>
+        <g fill="#fff" stroke="#d9d9c8" stroke-width="2"><circle cx="372" cy="94" r="16"/><circle cx="398" cy="86" r="14"/><circle cx="420" cy="100" r="15"/></g>
+        <path d="M460 80 q40 -10 70 10 q-30 30 -70 10Z" fill="#9fcf8e"/>
+        <path d="M120 196 q60 -30 130 0 q-70 30 -130 0Z" fill="#fff" stroke="#c9d6da" stroke-width="3"/>
+        <ellipse cx="440" cy="196" rx="70" ry="26" fill="#f2a24b"/>
+        <g font-size="17" font-weight="700" text-anchor="middle">
+          <text x="240" y="132" fill="#2c6b44">高麗菜</text><text x="470" y="132" fill="#2c6b44">白花椰・苦瓜</text>
+          <text x="270" y="228" fill="#2b6fa8">魚</text><text x="530" y="228" fill="#a8740f">南瓜</text>
+        </g>
+        <text x="320" y="292" font-size="18" font-weight="900" fill="#1f6f78" text-anchor="middle">蔬菜一半、魚當蛋白質、南瓜當澱粉</text>
+      </svg>
+    </div>
+    <p class="rd" data-say="影片示範在自助餐店這樣挑：蔬菜選高麗菜、白花椰菜、苦瓜；蛋白質選扁鱈；澱粉選南瓜。從這個例子，可以整理出三個日常原則。">影片示範在自助餐店這樣挑：<b>蔬菜</b>選高麗菜、白花椰菜、苦瓜；<b>蛋白質</b>選扁鱈；<b>澱粉</b>選南瓜。從這個例子，可以整理出三個日常原則：</p>
+
+    <div class="mine">
+      <span class="mine-tag">原則 1</span>
+      <h3 class="rd" data-say="原則一，碳水要吃，但要吃好的碳水。">🎃 碳水要吃，但要吃「好的碳水」</h3>
+      <p class="rd">不必完全不吃碳水。<b>白飯換成糙米飯</b>；<b>白吐司換成南瓜、地瓜</b>等富含纖維的原型澱粉，血糖上升會比較慢、比較平穩。</p>
+    </div>
+    <div class="mine">
+      <span class="mine-tag">原則 2</span>
+      <h3 class="rd" data-say="原則二，蛋白質優先選白肉和植物性蛋白。">🐟 蛋白質優先選白肉和植物性蛋白</h3>
+      <p class="rd">紅肉，例如豬肉、牛肉、羊肉，以及香腸、培根等加工肉品，<b>不要吃得太頻繁</b>。平常多選<b>魚肉等白肉</b>，以及<b>豆漿、豆腐、毛豆</b>等植物性蛋白。</p>
+    </div>
+    <div class="mine">
+      <span class="mine-tag">原則 3</span>
+      <h3 class="rd" data-say="原則三，不要用空熱量填肚子。">🍪 不要用「空熱量」填肚子</h3>
+      <div class="card rd" data-say="空熱量：只有熱量、幾乎沒有營養的食物，例如餅乾、甜點、含糖飲料。"><h4>🍩 空熱量</h4>只有熱量、<b>幾乎沒有營養</b>的食物，例如餅乾、甜點、含糖飲料。</div>
+      <p class="rd">不要因為正餐少吃了飯，就把省下的熱量拿去吃零食。把胃留給<b>營養豐富的原型食物</b>。</p>
+    </div>
+
+    <div class="summary rd" data-say="結語：減醣不是越少越好，而是吃對碳水、選對蛋白質、遠離空熱量。把好的飲食，當成一輩子的習慣，而不是短期的衝刺，身體才會真正受益。">
+      <div class="tt">🌱 結語</div>
+      <p>減醣不是越少越好，而是<b>吃對碳水、選對蛋白質、遠離空熱量</b>。</p>
+      <p>把好的飲食當成一輩子的習慣，而不是短期的衝刺，身體才會真正受益。</p>
+    </div>
+    <div class="end rd" data-say="本文整理自健康影片內容，僅供衛教參考。有糖尿病、腎臟病，或正在服藥的人，調整飲食前，請先和醫師或營養師討論。謝謝收聽。">
+      📌 本文整理自健康影片內容，僅供衛教參考。<br>有糖尿病、腎臟病或正在服藥的人，調整飲食前請先和醫師或營養師討論。
+    </div>
+  </section>
+
+  <p style="text-align:center;margin:30px 0"><a href="#top" style="color:var(--teal)">⬆ 回到首頁</a></p>
+</div>
+
+<!-- ===================== 播放控制列 ===================== -->
+<div class="player">
+  <div class="row">
+    <button class="pbtn main" id="btnPlay" onclick="togglePause()">▶ 朗讀</button>
+    <button class="pbtn" id="btnStop" onclick="stopAll()" disabled>⏹ 停止</button>
+    <button class="pbtn help" onclick="showHelp()">🔇 沒聲音？</button>
+    <div class="speed">🐢<input type="range" id="rate" min="0.6" max="1.4" step="0.1" value="0.9">🐇 <span id="rateTxt">0.9</span></div>
+    <button class="pbtn" onclick="fontSize(-1)">字－</button><button class="pbtn" onclick="fontSize(1)">字＋</button>
+  </div>
+  <div class="row" style="margin-top:6px">
+    <label class="speed">🗣️ 聲音 <select id="voiceSel"><option>自動選擇</option></select></label>
+    <div class="speed">🔈<input type="range" id="vol" min="0.3" max="1" step="0.1" value="0.9">🔊</div>
+  </div>
+  <div class="status" id="status">點任何一段文字，就會從那裡開始唸</div>
+</div>
+
+<script>
+/* 備用：萬一共用的 speak.js 沒有載入（例如直接傳檔案給別人），用最簡單的方式朗讀 */
+if (!window.Speak) (function(){
+  const sy = window.speechSynthesis; let list = [], i = 0, on = false, pz = false, o = {}, rate = 0.9, vol = 0.9, gen = 0;
+  const st = [], ch = [];
+  const fire = (a, x) => a.forEach(f => { try { f(x); } catch(e){} });
+  function next(){
+    if (!on) return;
+    if (i >= list.length){ on = false; fire(ch); fire(st, ''); o.onDone && o.onDone(); return; }
+    const it = list[i], my = ++gen;
+    o.onItem && o.onItem(it, i);
+    const u = new SpeechSynthesisUtterance(String(it.text || it).replace(/[「」（）()]/g, '，'));
+    u.lang = 'zh-TW'; u.rate = rate; u.volume = vol;
+    u.onend = u.onerror = () => { if (my === gen && on){ i++; setTimeout(next, 200); } };
+    window._u = u; sy.speak(u);
+  }
+  window.Speak = {
+    play(l, s, opts){ if (!sy) { alert('這個瀏覽器不能朗讀，請用 Chrome 或 Safari 開啟。'); return; } list = l; i = s || 0; o = opts || {}; on = true; pz = false; gen++; sy.cancel(); fire(ch); next(); },
+    stop(){ on = false; pz = false; gen++; sy && sy.cancel(); fire(ch); fire(st, ''); },
+    pause(){ if (!on) return; on = false; pz = true; gen++; sy.cancel(); fire(ch); },
+    resume(){ if (!pz) return; on = true; pz = false; fire(ch); next(); },
+    isPlaying: () => on, isPaused: () => pz,
+    setRate(r){ rate = r; }, setVolume(v){ vol = v; },
+    onStatus(f){ st.push(f); }, onChange(f){ ch.push(f); }, onVoices(){},
+    setVoice(){}, showHelp(){ alert('沒有聲音時：請用 Chrome（Android）或 Safari（iPhone）開啟，並把媒體音量調大。'); }
+  };
+})();
+</script>
+<script>
+/* ===== 本頁的朗讀控制（聲音引擎在共用的 speak.js） ===== */
+const blocks = Array.from(document.querySelectorAll('.rd'));
+// 首頁朗讀順序：先唸標題，再唸祝福經文
+(function(){ const t = document.getElementById('coverTitle'); blocks.splice(blocks.indexOf(t), 1); blocks.unshift(t); })();
+
+function setStatus(t){ document.getElementById('status').textContent = t || '點任何一段文字，就會從那裡開始唸'; }
+function updateButtons(){
+  const inGap = !!gapTimer, gapPaused = !gapTimer && !!gapNext;
+  document.getElementById('btnPlay').textContent = (Speak.isPlaying() || inGap) ? '⏸ 暫停' : ((Speak.isPaused() || gapPaused) ? '▶ 繼續' : '▶ 朗讀');
+  document.getElementById('btnStop').disabled = !Speak.isPlaying() && !Speak.isPaused() && !gapNext;
+}
+function inView(el){ const r = el.getBoundingClientRect(); return r.top > 60 && r.bottom < innerHeight - 220; }
+function items(els){ return els.map(el => ({ text: el.dataset.say || el.innerText, el })); }
+/* 唸完標題後，停 2 秒再唸經文 */
+let gapTimer = null, gapNext = null;
+function clearGap(){ clearTimeout(gapTimer); gapTimer = null; gapNext = null; }
+function playRange(list, start, onDone){
+  Speak.play(list, start, {
+    onItem: it => { if (it.el && !inView(it.el)) it.el.scrollIntoView({ behavior: 'smooth', block: 'center' }); },
+    onDone: onDone || (() => setStatus('朗讀完畢，謝謝收聽'))
+  });
+}
+function startList(els, i){
+  clearGap(); i = i || 0;
+  const list = items(els);
+  const t = list.findIndex(x => x.el && x.el.id === 'coverTitle');
+  if (t >= i && t < list.length - 1){
+    playRange(list.slice(0, t + 1), i, () => {
+      gapNext = () => { clearGap(); playRange(list, t + 1); };
+      gapTimer = setTimeout(gapNext, 2000);
+      setStatus('…'); updateButtons();
+    });
+  } else playRange(list, i);
+}
+function playAll(){ startList(blocks, 0); }
+function playSection(id){ startList(Array.from(document.getElementById(id).querySelectorAll('.rd')), 0); }
+function playFrom(el){ startList(blocks, blocks.indexOf(el)); }
+function togglePause(){
+  if (gapTimer){ clearTimeout(gapTimer); gapTimer = null; updateButtons(); return; }
+  if (gapNext && !Speak.isPlaying()){ gapNext(); return; }
+  if (Speak.isPlaying()) Speak.pause();
+  else if (Speak.isPaused()) Speak.resume();
+  else playAll();
+}
+function stopAll(){ clearGap(); Speak.stop(); updateButtons(); }
+function showHelp(){ Speak.showHelp(); }
+
+Speak.onStatus(setStatus);
+Speak.onChange(updateButtons);
+blocks.forEach(el => el.addEventListener('click', e => { if (!e.target.closest('button,a')) playFrom(el); }));
+
+const rateEl = document.getElementById('rate');
+rateEl.addEventListener('input', () => { document.getElementById('rateTxt').textContent = parseFloat(rateEl.value).toFixed(1); });
+rateEl.addEventListener('change', () => Speak.setRate(parseFloat(rateEl.value)));
+document.getElementById('vol').addEventListener('change', e => Speak.setVolume(parseFloat(e.target.value)));
+const sel = document.getElementById('voiceSel');
+Speak.onVoices(list => {
+  sel.innerHTML = list.length ? '' : '<option>手機預設</option>';
+  list.forEach(v => { const o = document.createElement('option'); o.value = v.index; o.textContent = v.label; o.selected = v.selected; sel.appendChild(o); });
+});
+sel.addEventListener('change', e => Speak.setVoice(parseInt(e.target.value, 10)));
+
+let fs = 21;
+function fontSize(d){ fs = Math.min(30, Math.max(17, fs + d*2)); document.documentElement.style.setProperty('--fs', fs + 'px'); }
+</script>
+</body>
+</html>
