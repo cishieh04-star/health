@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>window.SPEAK_CONFIG = { helpButton: false, english: true };</script>
+<script src="https://cishieh04-star.github.io/math-elementary6-1/speak.js"></script>
+<title>保溫杯洗完就蓋上？少了「晾乾」這一步，小心黴菌傷肝！</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4fafa; --paper:#ffffff; --ink:#22313a; --muted:#5e6f78;
+  --teal:#1f6f78; --teal-l:#e2f3f4; --sky:#d5ecf6; --coral:#e2674f; --coral-l:#fde9e3;
+  --gold:#f2b84b; --gold-l:#fff4dc; --green:#3c8c5a; --green-l:#e4f4e8; --line:#dcebec;
+  --fs:21px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  font-size:var(--fs);line-height:1.9;padding-bottom:240px}
+h1,h2,h3{font-family:"Noto Serif TC","Noto Serif CJK TC","PMingLiU",serif;line-height:1.4}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+b{color:#0f4f57}
+
+/* 封面 */
+.cover{background:linear-gradient(170deg,#fff4e0 0%,#eaf5ec 55%,#d6ece2 100%);padding:40px 0 80px;text-align:center;overflow:hidden}
+.badge{display:inline-block;background:#fff;border:2px solid var(--teal);color:var(--teal);border-radius:40px;
+  padding:4px 20px;font-size:.82em;font-weight:700;letter-spacing:.12em}
+.cover h1{font-size:2.05em;font-weight:900;color:#17525a;margin:18px 0 6px;letter-spacing:.03em}
+.cover h1 em{font-style:normal;color:var(--coral)}
+.cover .sub{font-size:1.05em;color:#3f5660;margin:6px auto 10px;max-width:640px}
+.cover svg{width:100%;max-width:620px;height:auto;display:block;margin:6px auto 4px}
+.bless{margin:18px auto 4px;max-width:560px}
+.bless-short{display:inline-block;background:linear-gradient(90deg,#f2b84b,#f7cf7a);color:#4a3307;font-weight:700;
+  border-radius:40px;padding:6px 26px;font-size:1.05em;letter-spacing:.12em;box-shadow:0 4px 12px rgba(242,184,75,.35)}
+.bless-verse{margin:14px auto 0;background:rgba(255,255,255,.75);border:1.5px solid #ecd39b;border-radius:20px;
+  padding:14px 18px;font-family:"Noto Serif TC","Noto Serif CJK TC",serif;font-size:1.08em;line-height:1.8;color:#3a2f22}
+.bless-verse .ref{display:block;font-family:"Noto Sans TC",sans-serif;font-size:.78em;color:#a8740f;letter-spacing:.15em;margin-top:4px}
+@media(max-width:520px){.cover h1{font-size:1.5em}.cover .sub{font-size:.95em}.bless-short{font-size:.95em;padding:6px 18px}}
+.bigbtn{display:inline-flex;align-items:center;gap:8px;background:var(--coral);color:#fff;border:none;border-radius:44px;
+  padding:16px 34px;font-size:1.1em;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 8px 20px rgba(226,103,79,.35)}
+.bigbtn:active{transform:scale(.97)}
+
+/* 使用說明 */
+.guide{background:var(--paper);border-radius:24px;margin:-48px auto 0;position:relative;z-index:2;
+  padding:26px 24px;box-shadow:0 12px 32px rgba(20,70,80,.12);border-top:7px solid var(--gold)}
+.guide h2{margin:0 0 10px;font-size:1.35em;color:#9a6a0c}
+.guide ol{margin:0;padding:0;list-style:none;counter-reset:g}
+.guide li{counter-increment:g;position:relative;padding:10px 0 10px 54px;border-bottom:1px dashed var(--line)}
+.guide li:last-child{border-bottom:none}
+.guide li::before{content:counter(g);position:absolute;left:0;top:12px;width:38px;height:38px;border-radius:50%;
+  background:var(--gold);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.key{display:inline-block;background:var(--gold-l);border:1px solid #ecd39b;border-radius:8px;padding:0 8px;font-weight:700;white-space:nowrap}
+
+/* 目錄 */
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:28px 0 6px}
+.toc a{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border-radius:16px;
+  padding:14px 16px;border:1px solid var(--line);font-weight:500;line-height:1.5}
+.toc a b{display:block;color:var(--coral);font-size:.78em;letter-spacing:.12em}
+
+/* 章節 */
+section.chap{background:var(--paper);border-radius:26px;padding:30px 24px;margin:32px 0;box-shadow:0 4px 20px rgba(20,70,80,.06)}
+.chap-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;
+  border-bottom:2px solid var(--line);padding-bottom:14px;margin-bottom:18px}
+.chap-no{color:var(--coral);font-weight:700;letter-spacing:.2em;font-size:.8em}
+.chap h2{margin:2px 0 0;font-size:1.55em;color:var(--teal)}
+.listen{background:var(--teal-l);color:var(--teal);border:2px solid var(--teal);border-radius:30px;padding:8px 18px;
+  font-size:.85em;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
+.listen:active{transform:scale(.96)}
+h3{font-size:1.22em;margin:26px 0 8px;display:flex;align-items:center;gap:10px;color:#1c3b44}
+h3 .dot{width:12px;height:12px;border-radius:50%;background:var(--coral);flex:none}
+.rd{cursor:pointer}
+p.rd{margin:8px 0}
+.fig{background:linear-gradient(180deg,#f7fcfd,#eef7f8);border-radius:20px;padding:12px;margin:14px 0;border:1px solid var(--line)}
+.fig svg{width:100%;height:auto;display:block}
+.cap{text-align:center;font-size:.8em;color:var(--muted);margin-top:4px}
+.card{border-radius:18px;padding:16px 18px;margin:14px 0;border:1px solid var(--line);background:#fbfefe}
+.card.good{background:var(--green-l);border-color:#bfe2c9}
+.card.warn{background:var(--coral-l);border-color:#f4c7ba}
+.card.tip{background:var(--gold-l);border-color:#f0dcaa}
+.card h4{margin:0 0 4px;font-size:1.05em;display:flex;gap:8px;align-items:center}
+.stat{display:flex;align-items:center;gap:18px;border-radius:18px;padding:16px 20px;margin:12px 0;
+  background:linear-gradient(90deg,var(--teal-l),#fff)}
+.stat .n{font-family:"Noto Serif TC","Noto Serif CJK TC",serif;font-size:2.3em;font-weight:900;color:var(--teal);line-height:1;white-space:nowrap}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:640px){.three{grid-template-columns:1fr}}
+.three .card{margin:0}
+.three.two{grid-template-columns:1fr 1fr}
+@media(max-width:640px){.three.two{grid-template-columns:1fr}}
+.three .card.best{border:2.5px solid var(--green);background:var(--green-l)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+.steps li{counter-increment:s;position:relative;padding:10px 12px 10px 56px;margin:8px 0;background:var(--teal-l);border-radius:14px}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:10px;width:34px;height:34px;border-radius:50%;
+  background:var(--teal);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.mine{border:2px solid #f1d3c9;border-radius:22px;padding:18px;margin:22px 0;background:#fffaf8}
+.mine-tag{display:inline-block;background:var(--coral);color:#fff;font-weight:700;border-radius:10px;padding:2px 12px;font-size:.8em;letter-spacing:.1em}
+.mine h3{margin-top:8px}
+.note{font-size:.85em;color:var(--muted)}
+.end{background:#eef6f7;text-align:center;border-radius:18px;padding:18px;margin-top:26px;font-size:.92em}
+
+/* 播放列 */
+.player{position:fixed;left:0;right:0;bottom:0;background:rgba(23,50,58,.97);color:#fff;z-index:50;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 22px rgba(0,0,0,.22)}
+.player .row{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.pbtn{background:#36565f;color:#fff;border:none;border-radius:12px;padding:11px 14px;font-size:17px;font-weight:700;
+  cursor:pointer;font-family:inherit;min-width:76px}
+.pbtn.main{background:var(--gold);color:#2a2a2a}
+.pbtn:disabled{opacity:.4}
+.speed{display:flex;align-items:center;gap:6px;font-size:16px}
+.speed input{width:110px;accent-color:var(--gold)}
+.player select{font-size:16px;padding:6px 8px;border-radius:10px;border:none;max-width:200px;font-family:inherit}
+.status{text-align:center;font-size:14px;opacity:.8;margin:4px auto 0;max-width:860px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 聲音問題解決 */
+.sos{display:flex;align-items:center;gap:14px;background:linear-gradient(90deg,#fff1d6,#ffe3d8);border:2.5px solid var(--coral);
+  border-radius:20px;padding:16px 18px;margin:22px 0 0;cursor:pointer;font-family:inherit;font-size:1em;width:100%;text-align:left;color:var(--ink)}
+.sos .ic{font-size:2em;line-height:1}
+.sos b{color:#b4432c;font-size:1.1em;display:block}
+.sos small{color:#6a4a3a}
+.sbar{display:none;position:sticky;top:0;z-index:60;background:#b4432c;color:#fff;padding:12px 14px;text-align:center;font-size:.95em;line-height:1.6}
+.sbar a,.sbar button{display:inline-block;margin:6px 4px 0;background:#fff;color:#b4432c;border:none;border-radius:30px;padding:8px 18px;
+  font-weight:700;text-decoration:none;font-size:1em;font-family:inherit;cursor:pointer}
+.pbtn.help{background:var(--coral)}
+.modal{display:none;position:fixed;inset:0;background:rgba(20,40,46,.6);z-index:100;overflow-y:auto;padding:20px 12px 40px}
+.modal.show{display:block}
+.mbox{background:#fff;border-radius:24px;max-width:640px;margin:0 auto;padding:22px 20px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.mbox h2{margin:0 0 6px;color:#b4432c;font-size:1.4em}
+.mbox h3{margin:18px 0 6px;font-size:1.1em;color:var(--teal)}
+.mbox ol{margin:6px 0;padding-left:1.4em}
+.mbox li{margin:6px 0}
+.mbox .hl{background:var(--gold-l);border-radius:14px;padding:10px 14px;margin:8px 0}
+.mbox .close{display:block;width:100%;margin-top:18px;background:var(--teal);color:#fff;border:none;border-radius:16px;padding:14px;
+  font-size:1.05em;font-weight:700;font-family:inherit;cursor:pointer}
+.mbox .tag{display:inline-block;background:var(--coral);color:#fff;border-radius:8px;padding:0 8px;font-size:.75em;margin-left:6px;vertical-align:middle}
+.summary{background:linear-gradient(135deg,#fff4dc,#e3f4f6);border:2.5px solid var(--gold);border-radius:24px;padding:20px 22px;margin:26px 0 0;font-size:1.08em}
+.summary .tt{font-family:"Noto Serif TC","Noto Serif CJK TC",serif;font-size:1.25em;font-weight:900;color:#9a6a0c}
+.summary p{margin:8px 0}
+.note{font-size:.92em;color:var(--muted)}
+.cmp2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+@media(max-width:640px){.cmp2{grid-template-columns:1fr}}
+.cmp2 .col{border-radius:18px;padding:14px 16px;border:2px solid}
+.cmp2 .bad{background:var(--coral-l);border-color:#f4c7ba}.cmp2 .good2{background:var(--green-l);border-color:#bfe2c9}
+.cmp2 .hd{font-weight:900;font-size:1.1em;margin-bottom:6px}
+.cmp2 .r{display:flex;gap:10px;padding:6px 0;border-top:1px dashed rgba(0,0,0,.12);line-height:1.6}
+.cmp2 .r span{flex:none;width:3.6em;color:var(--muted);font-size:.88em;padding-top:2px}
+.cmp2 .res{margin-top:8px;font-weight:700}
+</style>
+</head>
+<body>
+
+<header class="cover" id="top">
+  <div class="wrap">
+    <span class="badge">健康小刊物・保溫杯清潔</span>
+    <div class="bless">
+      <div class="bless-short">✨ 願主賜你健康平安 ✨</div>
+      <div class="bless-verse rd" data-say="又願你們的靈與魂與身子，得蒙保守。">
+        「又願你們的靈與魂與身子得蒙保守。」
+        <span class="ref">帖撒羅尼迦前書 5:23</span>
+      </div>
+    </div>
+    <h1 class="rd" id="coverTitle" data-say="保溫杯洗完就蓋上？少了晾乾這一步，小心黴菌傷肝！">保溫杯洗完就蓋上？<br>少了「晾乾」這一步，<em style="white-space:nowrap">小心黴菌傷肝！</em></h1>
+    <p class="sub">茶漬遮住了黴菌，天天用卻看不出來。<br>一個小動作，就能保護我們的肝。</p>
+    <svg viewBox="0 0 640 320" aria-hidden="true">
+      <defs><radialGradient id="sunG"><stop offset="0" stop-color="#ffe7a3"/><stop offset="1" stop-color="#ffe7a3" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="560" cy="60" r="100" fill="url(#sunG)"/><circle cx="560" cy="60" r="30" fill="#ffd36b"/>
+      <rect x="60" y="270" width="520" height="16" rx="8" fill="#c9d6da"/>
+      <!-- 杯身（打開） -->
+      <rect x="150" y="80" width="110" height="190" rx="26" fill="#5b9bd0"/>
+      <rect x="150" y="80" width="110" height="26" rx="12" fill="#2b6fa8"/>
+      <ellipse cx="205" cy="84" rx="44" ry="10" fill="#17323a"/>
+      <rect x="166" y="120" width="12" height="120" rx="6" fill="#fff" opacity=".35"/>
+      <!-- 杯蓋（分開放） -->
+      <rect x="300" y="200" width="90" height="70" rx="18" fill="#2b6fa8"/>
+      <rect x="300" y="200" width="90" height="16" rx="8" fill="#17525a"/>
+      <!-- 矽膠圈 -->
+      <ellipse cx="460" cy="252" rx="46" ry="16" fill="none" stroke="#f2b84b" stroke-width="10"/>
+      <!-- 水氣蒸發 -->
+      <g stroke="#9fd8f0" stroke-width="5" fill="none" stroke-linecap="round">
+        <path d="M190 64 q-8 -14 0 -28 q8 -14 0 -28"/><path d="M220 64 q-8 -14 0 -28 q8 -14 0 -28"/>
+        <path d="M345 186 q-6 -12 0 -24"/><path d="M460 226 q-6 -12 0 -24"/>
+      </g>
+      <g font-size="18" font-weight="700" text-anchor="middle">
+        <text x="205" y="308" fill="#2b6fa8">杯身</text><text x="345" y="308" fill="#17525a">杯蓋</text><text x="460" y="308" fill="#a8740f">矽膠圈</text>
+      </g>
+      <text x="80" y="150" font-size="22" font-weight="900" fill="#3c8c5a" text-anchor="middle">拆開</text>
+      <text x="80" y="180" font-size="22" font-weight="900" fill="#3c8c5a" text-anchor="middle">晾乾</text>
+    </svg>
+    <button class="bigbtn" onclick="playAll()">🔊 從頭開始朗讀</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="guide">
+    <h2>📖 使用說明</h2>
+    <ol>
+      <li>按上方紅色的 <span class="key">🔊 從頭開始朗讀</span>，就會從第一章一路唸到最後。</li>
+      <li>每一章右上角都有 <span class="key">🔊 聽這一章</span>，只想聽某一章，按它就好。</li>
+      <li>用手指<b>點任何一段文字</b>，就會從那一段開始唸，畫面會跟著捲動。</li>
+      <li>畫面最下方是控制列：<span class="key">⏸ 暫停</span> <span class="key">▶ 繼續</span> <span class="key">⏹ 停止</span>，拉動 <span class="key">🐢 速度 🐇</span> 可調慢或調快。</li>
+      <li>字太小？按控制列的 <span class="key">字＋</span> <span class="key">字－</span> 調整大小。</li>
+      <li>覺得聲音不好聽或太吵？用控制列的 <span class="key">🗣️ 聲音</span> 換一個你喜歡的聲音，或用 <span class="key">🔈 音量 🔊</span> 調小聲。</li>
+      <li>按了沒聲音？請確認手機<b>不是靜音</b>、音量已打開；用 LINE 打開沒聲音時，請點右上角改用<b>手機瀏覽器</b>開啟。</li>
+    </ol>
+  </div>
+
+  <button class="sos" onclick="showHelp()">
+    <span class="ic">🔇</span>
+    <span><b>按了朗讀沒有聲音？點這裡</b><small>三星、Android、iPhone、LINE 的解決方法</small></span>
+  </button>
+
+  <nav class="toc">
+    <a href="#c1"><b>第一章</b>醫師分享的真實故事</a>
+    <a href="#c2"><b>第二章</b>認識黃麴毒素</a>
+    <a href="#c3"><b>第三章</b>正確清洗四步驟</a>
+  </nav>
+
+  <!-- ===================== 第一章 ===================== -->
+  <section class="chap" id="c1">
+    <div class="chap-head">
+      <div><div class="chap-no">CHAPTER 1・第一章</div>
+        <h2 class="rd" data-say="第一章，醫師分享的真實故事。">醫師分享的真實故事</h2></div>
+      <button class="listen" onclick="playSection('c1')">🔊 聽這一章</button>
+    </div>
+    <p class="rd">錢政弘醫師分享過一位病人家屬的經歷：</p>
+    <ol class="steps">
+      <li class="rd"><b>生活習慣很健康</b>：這位父親不抽菸、不喝酒、飲食正常，也有運動習慣。</li>
+      <li class="rd" data-say="卻罹患肝癌：七十多歲時，被診斷出很大的肝癌，最後不幸過世。"><b>卻得了肝癌</b>：70 多歲時，被診斷出很大的肝癌，最後不幸過世。</li>
+      <li class="rd"><b>整理遺物時的發現</b>：家人才發現，他長年用來泡茶的保溫杯，裡面早就<b>嚴重發霉</b>了。</li>
+      <li class="rd"><b>為什麼沒發現</b>：茶漬的顏色很深，把黴菌遮住了，平常根本看不出來。</li>
+    </ol>
+    <div class="fig">
+      <svg viewBox="0 0 640 270" aria-hidden="true">
+        <!-- 杯子剖面 -->
+        <g transform="translate(200,0)">
+          <path d="M-80 40 h160 v190 q0 26 -26 26 h-108 q-26 0 -26 -26Z" fill="#dfe8ec" stroke="#5e6f78" stroke-width="5"/>
+          <path d="M-66 54 h132 v172 q0 16 -16 16 h-100 q-16 0 -16 -16Z" fill="#8a5a2b" opacity=".85"/>
+          <g fill="#3c5a2e" opacity=".9"><circle cx="-40" cy="200" r="9"/><circle cx="-20" cy="214" r="6"/><circle cx="30" cy="206" r="8"/><circle cx="48" cy="180" r="6"/><circle cx="-50" cy="160" r="5"/></g>
+        </g>
+        <text x="200" y="26" font-size="18" font-weight="900" fill="#5a3d05" text-anchor="middle">從外面看：只是茶色</text>
+        <!-- 放大鏡 -->
+        <g transform="translate(450,140)">
+          <circle r="80" fill="#fff" stroke="#1f6f78" stroke-width="10"/>
+          <circle r="70" fill="#a77a4a"/>
+          <g fill="#2f4a24"><circle cx="-30" cy="-10" r="14"/><circle cx="10" cy="20" r="18"/><circle cx="30" cy="-28" r="11"/><circle cx="-20" cy="34" r="9"/></g>
+          <g stroke="#2f4a24" stroke-width="3"><path d="M-30 -24 v-10 M10 2 v-12 M30 -39 v-8"/></g>
+          <path d="M56 56 l46 46" stroke="#1f6f78" stroke-width="16" stroke-linecap="round"/>
+        </g>
+        <text x="450" y="262" font-size="18" font-weight="900" fill="#b4432c" text-anchor="middle">靠近看：黴菌藏在茶漬裡</text>
+      </svg>
+    </div>
+    <div class="card warn rd" data-say="提醒：這是一個提醒大家的例子。肝癌的原因很多，這位父親的肝癌，不能確定就是保溫杯造成的。但保溫杯發霉，確實是很多人忽略的健康風險。">
+      <h4>⚠️ 提醒</h4>這是一個提醒大家的例子。肝癌的原因很多，這位父親的肝癌，<b>不能確定就是保溫杯造成的</b>。但保溫杯發霉，確實是很多人忽略的健康風險。
+    </div>
+  </section>
+
+  <!-- ===================== 第二章 ===================== -->
+  <section class="chap" id="c2">
+    <div class="chap-head">
+      <div><div class="chap-no">CHAPTER 2・第二章</div>
+        <h2 class="rd" data-say="第二章，黴菌為什麼可怕？認識黃麴毒素。">黴菌為什麼可怕？認識「黃麴毒素」</h2></div>
+      <button class="listen" onclick="playSection('c2')">🔊 聽這一章</button>
+    </div>
+    <div class="card rd" data-say="黃麴毒素：某些黴菌產生的毒素，對肝臟傷害很大，是已知會導致肝癌的物質之一。">
+      <h4>☠️ 黃麴毒素</h4>某些黴菌產生的毒素，對<b>肝臟</b>傷害很大，是已知會導致肝癌的物質之一。
+    </div>
+    <div class="card tip rd" data-say="為什麼保溫杯容易發霉？黴菌最喜歡潮濕、不通風、有茶垢或飲料殘渣的地方。保溫杯洗完如果直接蓋上，裡面又濕又悶，正好成了黴菌的溫床。">
+      <h4>🦠 為什麼保溫杯容易發霉？</h4>黴菌最喜歡<b>潮濕、不通風、有茶垢或飲料殘渣</b>的地方。保溫杯洗完如果直接蓋上，裡面又濕又悶，正好成了黴菌的溫床。
+    </div>
+    <div class="card warn rd" data-say="用熱水燙也沒用：黃麴毒素非常耐高溫，一般用熱水燙、甚至煮沸，都沒辦法把它消除。">
+      <h4>🔥 用熱水燙也沒用</h4>黃麴毒素非常<b>耐高溫</b>，一般用熱水燙、甚至煮沸，都沒辦法把它消除。
+    </div>
+    <div class="stat rd" data-say="所以最好的方法是：從一開始，就不讓黴菌出現。">
+      <div class="n">💡</div><div>所以最好的方法是：<b>從一開始就不讓黴菌長出來。</b></div>
+    </div>
+  </section>
+
+  <!-- ===================== 第三章 ===================== -->
+  <section class="chap" id="c3">
+    <div class="chap-head">
+      <div><div class="chap-no">CHAPTER 3・第三章</div>
+        <h2 class="rd" data-say="第三章，正確清洗保溫杯的四個步驟。">正確清洗保溫杯的四個步驟</h2></div>
+      <button class="listen" onclick="playSection('c3')">🔊 聽這一章</button>
+    </div>
+
+    <div class="mine">
+      <span class="mine-tag">步驟 1</span>
+      <h3 class="rd" data-say="步驟一，把杯子拆開。">🔧 把杯子拆開</h3>
+      <p class="rd" data-say="杯蓋、杯身分開。杯蓋裡的矽膠圈也要拆下來。矽膠圈，就是杯蓋邊緣那一圈軟軟的防漏墊圈，最容易卡髒東西、生黴菌。">杯蓋、杯身分開。杯蓋裡的<b>矽膠圈</b>也要拆下來。矽膠圈就是杯蓋邊緣那一圈軟軟的<b>防漏墊圈</b>，最容易卡髒東西、長黴菌。</p>
+    </div>
+    <div class="mine">
+      <span class="mine-tag">步驟 2</span>
+      <h3 class="rd" data-say="步驟二，每個地方都刷乾淨。">🧽 每個地方都刷乾淨</h3>
+      <p class="rd" data-say="用長柄刷，把杯身內部刷乾淨，特別是杯底和茶漬。杯蓋的縫隙和矽膠圈，也要仔細刷洗。">用<b>長柄刷</b>把杯身內部刷乾淨，特別是<b>杯底和茶漬</b>。杯蓋的縫隙和矽膠圈也要仔細刷洗。</p>
+    </div>
+    <div class="mine" style="border-color:#3c8c5a;background:#f3fbf5">
+      <span class="mine-tag" style="background:#3c8c5a">步驟 3・最重要</span>
+      <h3 class="rd" data-say="步驟三，打開晾乾，這一步最重要！">☀️ 打開晾乾，這一步最重要！</h3>
+      <div class="fig">
+        <svg viewBox="0 0 640 250" aria-hidden="true">
+          <!-- 錯 -->
+          <g transform="translate(160,0)">
+            <rect x="-50" y="60" width="100" height="150" rx="24" fill="#5b9bd0"/>
+            <rect x="-56" y="40" width="112" height="34" rx="12" fill="#2b6fa8"/>
+            <g fill="#9fd8f0"><circle cx="-20" cy="120" r="6"/><circle cx="10" cy="150" r="7"/><circle cx="24" cy="110" r="5"/><circle cx="-14" cy="176" r="6"/></g>
+            <path d="M-80 20 L80 230 M80 20 L-80 230" stroke="#e2674f" stroke-width="10" stroke-linecap="round" opacity=".8"/>
+          </g>
+          <text x="160" y="244" font-size="18" font-weight="900" fill="#b4432c" text-anchor="middle">濕濕就蓋上：水氣悶在裡面</text>
+          <line x1="320" y1="20" x2="320" y2="220" stroke="#dcebec" stroke-width="3" stroke-dasharray="6 8"/>
+          <!-- 對 -->
+          <g transform="translate(480,0)">
+            <rect x="-110" y="200" width="220" height="10" rx="5" fill="#c9d6da"/>
+            <rect x="-96" y="80" width="70" height="120" rx="20" fill="#5b9bd0"/>
+            <ellipse cx="-61" cy="84" rx="28" ry="7" fill="#17323a"/>
+            <rect x="-6" y="150" width="56" height="50" rx="14" fill="#2b6fa8"/>
+            <ellipse cx="86" cy="190" rx="26" ry="9" fill="none" stroke="#f2b84b" stroke-width="7"/>
+            <g stroke="#9fd8f0" stroke-width="4" fill="none" stroke-linecap="round"><path d="M-70 66 q-6 -12 0 -24 q6 -12 0 -24"/><path d="M-50 66 q-6 -12 0 -24 q6 -12 0 -24"/></g>
+            <circle cx="80" cy="60" r="26" fill="#3c8c5a"/><path d="M68 60 l8 9 l16 -18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <text x="480" y="244" font-size="18" font-weight="900" fill="#3c8c5a" text-anchor="middle">分開放、打開晾到完全乾</text>
+        </svg>
+      </div>
+      <p class="rd">洗好後，杯子、杯蓋、矽膠圈都<b>分開放、打開來晾</b>，等到<b>完全乾透</b>。</p>
+      <div class="card warn rd" data-say="千萬不要在還濕濕的時候，就把杯蓋蓋回去，這樣等於把水氣悶在裡面，最容易發霉。">
+        <h4>🚫 千萬不要</h4>在還濕濕的時候就把杯蓋蓋回去，這樣等於<b>把水氣悶在裡面</b>，最容易發霉。
+      </div>
+    </div>
+    <div class="mine">
+      <span class="mine-tag">步驟 4</span>
+      <h3 class="rd" data-say="步驟四，太舊、洗不乾淨的杯子，就換掉。">🔄 太舊、洗不乾淨的杯子，就換掉</h3>
+      <p class="rd">用了很多年、<b>刮痕很多</b>、<b>茶垢刷不掉</b>，或是<b>矽膠圈已經變黑</b>的杯子，直接換新的最安全。</p>
+    </div>
+
+    <div class="summary rd" data-say="結語：保溫杯天天用，清洗方法卻常被忽略。記住三件事：拆開洗、刷乾淨、晾乾再蓋。一個小動作，就能保護我們的肝。">
+      <div class="tt">🌱 結語</div>
+      <p>保溫杯天天用，清洗方法卻常被忽略。</p>
+      <p>記住三件事：<b>拆開洗、刷乾淨、晾乾再蓋</b>。</p>
+      <p>一個小動作，就能保護我們的肝。</p>
+    </div>
+    <div class="end rd" data-say="本文整理自健康節目內容，僅供衛教參考。謝謝收聽。">📌 本文整理自健康節目內容，僅供衛教參考。</div>
+  </section>
+
+  <p style="text-align:center;margin:30px 0"><a href="#top" style="color:var(--teal)">⬆ 回到首頁</a></p>
+</div>
+
+<!-- ===================== 播放控制列 ===================== -->
+<div class="player">
+  <div class="row">
+    <button class="pbtn main" id="btnPlay" onclick="togglePause()">▶ 朗讀</button>
+    <button class="pbtn" id="btnStop" onclick="stopAll()" disabled>⏹ 停止</button>
+    <button class="pbtn help" onclick="showHelp()">🔇 沒聲音？</button>
+    <div class="speed">🐢<input type="range" id="rate" min="0.6" max="1.4" step="0.1" value="0.9">🐇 <span id="rateTxt">0.9</span></div>
+    <button class="pbtn" onclick="fontSize(-1)">字－</button><button class="pbtn" onclick="fontSize(1)">字＋</button>
+  </div>
+  <div class="row" style="margin-top:6px">
+    <label class="speed">🗣️ 聲音 <select id="voiceSel"><option>自動選擇</option></select></label>
+    <div class="speed">🔈<input type="range" id="vol" min="0.3" max="1" step="0.1" value="0.9">🔊</div>
+  </div>
+  <div class="status" id="status">點任何一段文字，就會從那裡開始唸</div>
+</div>
+
+<script>
+/* 備用：萬一共用的 speak.js 沒有載入（例如直接傳檔案給別人），用最簡單的方式朗讀 */
+if (!window.Speak) (function(){
+  const sy = window.speechSynthesis; let list = [], i = 0, on = false, pz = false, o = {}, rate = 0.9, vol = 0.9, gen = 0;
+  const st = [], ch = [];
+  const fire = (a, x) => a.forEach(f => { try { f(x); } catch(e){} });
+  function next(){
+    if (!on) return;
+    if (i >= list.length){ on = false; fire(ch); fire(st, ''); o.onDone && o.onDone(); return; }
+    const it = list[i], my = ++gen;
+    o.onItem && o.onItem(it, i);
+    const u = new SpeechSynthesisUtterance(String(it.text || it).replace(/[「」（）()]/g, '，'));
+    u.lang = 'zh-TW'; u.rate = rate; u.volume = vol;
+    u.onend = u.onerror = () => { if (my === gen && on){ i++; setTimeout(next, 200); } };
+    window._u = u; sy.speak(u);
+  }
+  window.Speak = {
+    play(l, s, opts){ if (!sy) { alert('這個瀏覽器不能朗讀，請用 Chrome 或 Safari 開啟。'); return; } list = l; i = s || 0; o = opts || {}; on = true; pz = false; gen++; sy.cancel(); fire(ch); next(); },
+    stop(){ on = false; pz = false; gen++; sy && sy.cancel(); fire(ch); fire(st, ''); },
+    pause(){ if (!on) return; on = false; pz = true; gen++; sy.cancel(); fire(ch); },
+    resume(){ if (!pz) return; on = true; pz = false; fire(ch); next(); },
+    isPlaying: () => on, isPaused: () => pz,
+    setRate(r){ rate = r; }, setVolume(v){ vol = v; },
+    onStatus(f){ st.push(f); }, onChange(f){ ch.push(f); }, onVoices(){},
+    setVoice(){}, showHelp(){ alert('沒有聲音時：請用 Chrome（Android）或 Safari（iPhone）開啟，並把媒體音量調大。'); }
+  };
+})();
+</script>
+<script>
+/* ===== 本頁的朗讀控制（聲音引擎在共用的 speak.js） ===== */
+const blocks = Array.from(document.querySelectorAll('.rd'));
+// 首頁朗讀順序：先唸標題，再唸祝福經文
+(function(){ const t = document.getElementById('coverTitle'); blocks.splice(blocks.indexOf(t), 1); blocks.unshift(t); })();
+
+function setStatus(t){ document.getElementById('status').textContent = t || '點任何一段文字，就會從那裡開始唸'; }
+function updateButtons(){
+  const inGap = !!gapTimer, gapPaused = !gapTimer && !!gapNext;
+  document.getElementById('btnPlay').textContent = (Speak.isPlaying() || inGap) ? '⏸ 暫停' : ((Speak.isPaused() || gapPaused) ? '▶ 繼續' : '▶ 朗讀');
+  document.getElementById('btnStop').disabled = !Speak.isPlaying() && !Speak.isPaused() && !gapNext;
+}
+function inView(el){ const r = el.getBoundingClientRect(); return r.top > 60 && r.bottom < innerHeight - 220; }
+function items(els){ return els.map(el => ({ text: el.dataset.say || el.innerText, el })); }
+/* 唸完標題後，停 2 秒再唸經文 */
+let gapTimer = null, gapNext = null;
+function clearGap(){ clearTimeout(gapTimer); gapTimer = null; gapNext = null; }
+function playRange(list, start, onDone){
+  Speak.play(list, start, {
+    onItem: it => { if (it.el && !inView(it.el)) it.el.scrollIntoView({ behavior: 'smooth', block: 'center' }); },
+    onDone: onDone || (() => setStatus('朗讀完畢，謝謝收聽'))
+  });
+}
+function startList(els, i){
+  clearGap(); i = i || 0;
+  const list = items(els);
+  const t = list.findIndex(x => x.el && x.el.id === 'coverTitle');
+  if (t >= i && t < list.length - 1){
+    playRange(list.slice(0, t + 1), i, () => {
+      gapNext = () => { clearGap(); playRange(list, t + 1); };
+      gapTimer = setTimeout(gapNext, 2000);
+      setStatus('…'); updateButtons();
+    });
+  } else playRange(list, i);
+}
+function playAll(){ startList(blocks, 0); }
+function playSection(id){ startList(Array.from(document.getElementById(id).querySelectorAll('.rd')), 0); }
+function playFrom(el){ startList(blocks, blocks.indexOf(el)); }
+function togglePause(){
+  if (gapTimer){ clearTimeout(gapTimer); gapTimer = null; updateButtons(); return; }
+  if (gapNext && !Speak.isPlaying()){ gapNext(); return; }
+  if (Speak.isPlaying()) Speak.pause();
+  else if (Speak.isPaused()) Speak.resume();
+  else playAll();
+}
+function stopAll(){ clearGap(); Speak.stop(); updateButtons(); }
+function showHelp(){ Speak.showHelp(); }
+
+Speak.onStatus(setStatus);
+Speak.onChange(updateButtons);
+blocks.forEach(el => el.addEventListener('click', e => { if (!e.target.closest('button,a')) playFrom(el); }));
+
+const rateEl = document.getElementById('rate');
+rateEl.addEventListener('input', () => { document.getElementById('rateTxt').textContent = parseFloat(rateEl.value).toFixed(1); });
+rateEl.addEventListener('change', () => Speak.setRate(parseFloat(rateEl.value)));
+document.getElementById('vol').addEventListener('change', e => Speak.setVolume(parseFloat(e.target.value)));
+const sel = document.getElementById('voiceSel');
+Speak.onVoices(list => {
+  sel.innerHTML = list.length ? '' : '<option>手機預設</option>';
+  list.forEach(v => { const o = document.createElement('option'); o.value = v.index; o.textContent = v.label; o.selected = v.selected; sel.appendChild(o); });
+});
+sel.addEventListener('change', e => Speak.setVoice(parseInt(e.target.value, 10)));
+
+let fs = 21;
+function fontSize(d){ fs = Math.min(30, Math.max(17, fs + d*2)); document.documentElement.style.setProperty('--fs', fs + 'px'); }
+</script>
+</body>
+</html>
