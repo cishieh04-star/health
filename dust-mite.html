@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>window.SPEAK_CONFIG = { helpButton: false, english: true, voice: 'google', audio: 'audio/dust-mite/' };</script>
+<script src="https://cishieh04-star.github.io/math-elementary6-1/speak.js"></script>
+<title>我家的床鋪居然是過敏溫床？</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4fafa; --paper:#ffffff; --ink:#22313a; --muted:#5e6f78;
+  --teal:#1f6f78; --teal-l:#e2f3f4; --sky:#d5ecf6; --coral:#e2674f; --coral-l:#fde9e3;
+  --gold:#f2b84b; --gold-l:#fff4dc; --green:#3c8c5a; --green-l:#e4f4e8; --line:#dcebec;
+  --fs:21px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  font-size:var(--fs);line-height:1.9;padding-bottom:240px}
+h1,h2,h3{font-family:"Noto Serif TC","Noto Serif CJK TC","PMingLiU",serif;line-height:1.4}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+b{color:#0f4f57}
+
+/* 封面 */
+.cover{background:linear-gradient(170deg,#fff4e0 0%,#eaf5ec 55%,#d6ece2 100%);padding:40px 0 80px;text-align:center;overflow:hidden}
+.badge{display:inline-block;background:#fff;border:2px solid var(--teal);color:var(--teal);border-radius:40px;
+  padding:4px 20px;font-size:.82em;font-weight:700;letter-spacing:.12em}
+.cover h1{font-size:2.05em;font-weight:900;color:#17525a;margin:18px 0 6px;letter-spacing:.03em}
+.cover h1 em{font-style:normal;color:var(--coral)}
+.cover .sub{font-size:1.05em;color:#3f5660;margin:6px auto 10px;max-width:640px}
+.cover svg{width:100%;max-width:620px;height:auto;display:block;margin:6px auto 4px}
+.bless{margin:18px auto 4px;max-width:560px}
+.bless-short{display:inline-block;background:linear-gradient(90deg,#f2b84b,#f7cf7a);color:#4a3307;font-weight:700;
+  border-radius:40px;padding:6px 26px;font-size:1.05em;letter-spacing:.12em;box-shadow:0 4px 12px rgba(242,184,75,.35)}
+.bless-verse{margin:14px auto 0;background:rgba(255,255,255,.75);border:1.5px solid #ecd39b;border-radius:20px;
+  padding:14px 18px;font-family:"Noto Serif TC","Noto Serif CJK TC",serif;font-size:1.08em;line-height:1.8;color:#3a2f22}
+.bless-verse .ref{display:block;font-family:"Noto Sans TC",sans-serif;font-size:.78em;color:#a8740f;letter-spacing:.15em;margin-top:4px}
+@media(max-width:520px){.cover h1{font-size:1.5em}.cover .sub{font-size:.95em}.bless-short{font-size:.95em;padding:6px 18px}}
+.bigbtn{display:inline-flex;align-items:center;gap:8px;background:var(--coral);color:#fff;border:none;border-radius:44px;
+  padding:16px 34px;font-size:1.1em;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 8px 20px rgba(226,103,79,.35)}
+.bigbtn:active{transform:scale(.97)}
+
+/* 使用說明 */
+.guide{background:var(--paper);border-radius:24px;margin:-48px auto 0;position:relative;z-index:2;
+  padding:26px 24px;box-shadow:0 12px 32px rgba(20,70,80,.12);border-top:7px solid var(--gold)}
+.guide h2{margin:0 0 10px;font-size:1.35em;color:#9a6a0c}
+.guide ol{margin:0;padding:0;list-style:none;counter-reset:g}
+.guide li{counter-increment:g;position:relative;padding:10px 0 10px 54px;border-bottom:1px dashed var(--line)}
+.guide li:last-child{border-bottom:none}
+.guide li::before{content:counter(g);position:absolute;left:0;top:12px;width:38px;height:38px;border-radius:50%;
+  background:var(--gold);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.key{display:inline-block;background:var(--gold-l);border:1px solid #ecd39b;border-radius:8px;padding:0 8px;font-weight:700;white-space:nowrap}
+
+/* 目錄 */
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:28px 0 6px}
+.toc a{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border-radius:16px;
+  padding:14px 16px;border:1px solid var(--line);font-weight:500;line-height:1.5}
+.toc a b{display:block;color:var(--coral);font-size:.78em;letter-spacing:.12em}
+
+/* 章節 */
+section.chap{background:var(--paper);border-radius:26px;padding:30px 24px;margin:32px 0;box-shadow:0 4px 20px rgba(20,70,80,.06)}
+.chap-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;
+  border-bottom:2px solid var(--line);padding-bottom:14px;margin-bottom:18px}
+.chap-no{color:var(--coral);font-weight:700;letter-spacing:.2em;font-size:.8em}
+.chap h2{margin:2px 0 0;font-size:1.55em;color:var(--teal)}
+.listen{background:var(--teal-l);color:var(--teal);border:2px solid var(--teal);border-radius:30px;padding:8px 18px;
+  font-size:.85em;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
+.listen:active{transform:scale(.96)}
+h3{font-size:1.22em;margin:26px 0 8px;display:flex;align-items:center;gap:10px;color:#1c3b44}
+h3 .dot{width:12px;height:12px;border-radius:50%;background:var(--coral);flex:none}
+.rd{cursor:pointer}
+p.rd{margin:8px 0}
+.fig{background:linear-gradient(180deg,#f7fcfd,#eef7f8);border-radius:20px;padding:12px;margin:14px 0;border:1px solid var(--line)}
+.fig svg{width:100%;height:auto;display:block}
+.cap{text-align:center;font-size:.8em;color:var(--muted);margin-top:4px}
+.card{border-radius:18px;padding:16px 18px;margin:14px 0;border:1px solid var(--line);background:#fbfefe}
+.card.good{background:var(--green-l);border-color:#bfe2c9}
+.card.warn{background:var(--coral-l);border-color:#f4c7ba}
+.card.tip{background:var(--gold-l);border-color:#f0dcaa}
+.card h4{margin:0 0 4px;font-size:1.05em;display:flex;gap:8px;align-items:center}
+.stat{display:flex;align-items:center;gap:18px;border-radius:18px;padding:16px 20px;margin:12px 0;
+  background:linear-gradient(90deg,var(--teal-l),#fff)}
+.stat .n{font-family:"Noto Serif TC","Noto Serif CJK TC",serif;font-size:2.3em;font-weight:900;color:var(--teal);line-height:1;white-space:nowrap}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:640px){.three{grid-template-columns:1fr}}
+.three .card{margin:0}
+.three.two{grid-template-columns:1fr 1fr}
+@media(max-width:640px){.three.two{grid-template-columns:1fr}}
+.three .card.best{border:2.5px solid var(--green);background:var(--green-l)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+.steps li{counter-increment:s;position:relative;padding:10px 12px 10px 56px;margin:8px 0;background:var(--teal-l);border-radius:14px}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:10px;width:34px;height:34px;border-radius:50%;
+  background:var(--teal);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.mine{border:2px solid #f1d3c9;border-radius:22px;padding:18px;margin:22px 0;background:#fffaf8}
+.mine-tag{display:inline-block;background:var(--coral);color:#fff;font-weight:700;border-radius:10px;padding:2px 12px;font-size:.8em;letter-spacing:.1em}
+.mine h3{margin-top:8px}
+.note{font-size:.85em;color:var(--muted)}
+.end{background:#eef6f7;text-align:center;border-radius:18px;padding:18px;margin-top:26px;font-size:.92em}
+
+/* 播放列 */
+.player{position:fixed;left:0;right:0;bottom:0;background:rgba(23,50,58,.97);color:#fff;z-index:50;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 22px rgba(0,0,0,.22)}
+.player .row{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.pbtn{background:#36565f;color:#fff;border:none;border-radius:12px;padding:11px 14px;font-size:17px;font-weight:700;
+  cursor:pointer;font-family:inherit;min-width:76px}
+.pbtn.main{background:var(--gold);color:#2a2a2a}
+.pbtn:disabled{opacity:.4}
+.speed{display:flex;align-items:center;gap:6px;font-size:16px}
+.speed input{width:110px;accent-color:var(--gold)}
+.player select{font-size:16px;padding:6px 8px;border-radius:10px;border:none;max-width:200px;font-family:inherit}
+.status{text-align:center;font-size:14px;opacity:.8;margin:4px auto 0;max-width:860px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 聲音問題解決 */
+.sos{display:flex;align-items:center;gap:14px;background:linear-gradient(90deg,#fff1d6,#ffe3d8);border:2.5px solid var(--coral);
+  border-radius:20px;padding:16px 18px;margin:22px 0 0;cursor:pointer;font-family:inherit;font-size:1em;width:100%;text-align:left;color:var(--ink)}
+.sos .ic{font-size:2em;line-height:1}
+.sos b{color:#b4432c;font-size:1.1em;display:block}
+.sos small{color:#6a4a3a}
+.sbar{display:none;position:sticky;top:0;z-index:60;background:#b4432c;color:#fff;padding:12px 14px;text-align:center;font-size:.95em;line-height:1.6}
+.sbar a,.sbar button{display:inline-block;margin:6px 4px 0;background:#fff;color:#b4432c;border:none;border-radius:30px;padding:8px 18px;
+  font-weight:700;text-decoration:none;font-size:1em;font-family:inherit;cursor:pointer}
+.pbtn.help{background:var(--coral)}
+.modal{display:none;position:fixed;inset:0;background:rgba(20,40,46,.6);z-index:100;overflow-y:auto;padding:20px 12px 40px}
+.modal.show{display:block}
+.mbox{background:#fff;border-radius:24px;max-width:640px;margin:0 auto;padding:22px 20px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.mbox h2{margin:0 0 6px;color:#b4432c;font-size:1.4em}
+.mbox h3{margin:18px 0 6px;font-size:1.1em;color:var(--teal)}
+.mbox ol{margin:6px 0;padding-left:1.4em}
+.mbox li{margin:6px 0}
+.mbox .hl{background:var(--gold-l);border-radius:14px;padding:10px 14px;margin:8px 0}
+.mbox .close{display:block;width:100%;margin-top:18px;background:var(--teal);color:#fff;border:none;border-radius:16px;padding:14px;
+  font-size:1.05em;font-weight:700;font-family:inherit;cursor:pointer}
+.mbox .tag{display:inline-block;background:var(--coral);color:#fff;border-radius:8px;padding:0 8px;font-size:.75em;margin-left:6px;vertical-align:middle}
+.summary{background:linear-gradient(135deg,#fff4dc,#e3f4f6);border:2.5px solid var(--gold);border-radius:24px;padding:20px 22px;margin:26px 0 0;font-size:1.08em}
+.summary .tt{font-family:"Noto Serif TC","Noto Serif CJK TC",serif;font-size:1.25em;font-weight:900;color:#9a6a0c}
+.summary p{margin:8px 0}
+.note{font-size:.92em;color:var(--muted)}
+.cmp2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+@media(max-width:640px){.cmp2{grid-template-columns:1fr}}
+.cmp2 .col{border-radius:18px;padding:14px 16px;border:2px solid}
+.cmp2 .bad{background:var(--coral-l);border-color:#f4c7ba}.cmp2 .good2{background:var(--green-l);border-color:#bfe2c9}
+.cmp2 .hd{font-weight:900;font-size:1.1em;margin-bottom:6px}
+.cmp2 .r{display:flex;gap:10px;padding:6px 0;border-top:1px dashed rgba(0,0,0,.12);line-height:1.6}
+.cmp2 .r span{flex:none;width:3.6em;color:var(--muted);font-size:.88em;padding-top:2px}
+.cmp2 .res{margin-top:8px;font-weight:700}
+</style>
+</head>
+<body>
+
+<header class="cover" id="top">
+  <div class="wrap">
+    <span class="badge">健康小刊物・過敏與塵蟎</span>
+    <div class="bless">
+      <div class="bless-short">✨ 願主賜你安穩好眠 ✨</div>
+      <div class="bless-verse rd" data-say="願賜平安的主，隨時隨事，親自給你們平安。">
+        「願賜平安的主，隨時隨事親自給你們平安。」
+        <span class="ref">帖撒羅尼迦後書 3:16</span>
+      </div>
+    </div>
+    <h1 class="rd" id="coverTitle" data-say="我家的床鋪，居然是過敏溫床？">我家的床鋪<br>居然是<em style="white-space:nowrap">過敏溫床？</em></h1>
+    <p class="sub">一起床就打噴嚏、流鼻水？<br>真正的兇手，不是活的塵蟎！</p>
+    <svg viewBox="0 0 640 320" aria-hidden="true">
+      <!-- 床 -->
+      <rect x="60" y="170" width="380" height="70" rx="16" fill="#9fb8d8"/>
+      <rect x="60" y="230" width="380" height="20" rx="8" fill="#5b7aa0"/>
+      <rect x="60" y="250" width="16" height="40" fill="#5b7aa0"/><rect x="424" y="250" width="16" height="40" fill="#5b7aa0"/>
+      <rect x="40" y="110" width="26" height="180" rx="8" fill="#5b7aa0"/>
+      <rect x="80" y="140" width="110" height="44" rx="20" fill="#fff"/>
+      <path d="M150 166 h290 v-10 q-10 -20 -60 -22 h-230Z" fill="#fde9e3"/>
+      <path d="M150 166 h290" stroke="#f4c7ba" stroke-width="4"/>
+      <!-- 小點 -->
+      <g fill="#c9a77a"><circle cx="230" cy="190" r="3"/><circle cx="300" cy="200" r="3"/><circle cx="370" cy="186" r="3"/><circle cx="120" cy="160" r="2.5"/><circle cx="340" cy="210" r="2.5"/></g>
+      <!-- 放大鏡 -->
+      <g transform="translate(520,140)">
+        <circle r="78" fill="#fff" stroke="#1f6f78" stroke-width="10"/>
+        <!-- 塵蟎 -->
+        <ellipse cx="0" cy="4" rx="30" ry="36" fill="#f3e2c6" stroke="#a9744a" stroke-width="3"/>
+        <g stroke="#a9744a" stroke-width="4" stroke-linecap="round" fill="none">
+          <path d="M-28 -14 l-22 -12 M-30 4 l-24 0 M-28 20 l-22 14 M-20 34 l-14 18"/>
+          <path d="M28 -14 l22 -12 M30 4 l24 0 M28 20 l22 14 M20 34 l14 18"/>
+        </g>
+        <ellipse cx="0" cy="-34" rx="12" ry="9" fill="#e0c79f"/>
+        <path d="M54 54 l40 40" stroke="#1f6f78" stroke-width="16" stroke-linecap="round"/>
+        <path d="M78 78 l-160 -40" stroke="#1f6f78" stroke-width="3" stroke-dasharray="4 8" opacity=".0"/>
+      </g>
+      <text x="520" y="250" font-size="17" font-weight="700" fill="#1f6f78" text-anchor="middle">塵蟎（放大）</text>
+      <!-- 噴嚏 -->
+      <text x="250" y="70" font-size="34" font-weight="900" fill="#e2674f" text-anchor="middle">哈啾！</text>
+      <g fill="#9fd8f0"><circle cx="180" cy="100" r="5"/><circle cx="200" cy="90" r="4"/><circle cx="320" cy="96" r="5"/></g>
+    </svg>
+    <button class="bigbtn" onclick="playAll()">🔊 從頭開始朗讀</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="guide">
+    <h2>📖 使用說明</h2>
+    <ol>
+      <li>按上方紅色的 <span class="key">🔊 從頭開始朗讀</span>，就會從第一章一路唸到最後。</li>
+      <li>每一章右上角都有 <span class="key">🔊 聽這一章</span>，只想聽某一章，按它就好。</li>
+      <li>用手指<b>點任何一段文字</b>，就會從那一段開始唸，畫面會跟著捲動。</li>
+      <li>畫面最下方是控制列：<span class="key">⏸ 暫停</span> <span class="key">▶ 繼續</span> <span class="key">⏹ 停止</span>，拉動 <span class="key">🐢 速度 🐇</span> 可調慢或調快。</li>
+      <li>字太小？按控制列的 <span class="key">字＋</span> <span class="key">字－</span> 調整大小。</li>
+      <li>覺得聲音不好聽或太吵？用控制列的 <span class="key">🗣️ 聲音</span> 換一個你喜歡的聲音，或用 <span class="key">🔈 音量 🔊</span> 調小聲。</li>
+      <li>按了沒聲音？請確認手機<b>不是靜音</b>、音量已打開；用 LINE 打開沒聲音時，請點右上角改用<b>手機瀏覽器</b>開啟。</li>
+    </ol>
+  </div>
+
+  <button class="sos" onclick="showHelp()">
+    <span class="ic">🔇</span>
+    <span><b>按了朗讀沒有聲音？點這裡</b><small>三星、Android、iPhone、LINE 的解決方法</small></span>
+  </button>
+
+  <nav class="toc">
+    <a href="#c1"><b>第一章</b>塵蟎長什麼樣子？</a>
+    <a href="#c2"><b>第二章</b>塵蟎怎麼讓人過敏？</a>
+    <a href="#c3"><b>第三章</b>清潔寢具和環境</a>
+  </nav>
+
+  <!-- ===================== 第一章 ===================== -->
+  <section class="chap" id="c1">
+    <div class="chap-head">
+      <div><div class="chap-no">CHAPTER 1・第一章</div>
+        <h2 class="rd" data-say="第一章，塵蟎長什麼樣子？床上真的有那麼多嗎？">塵蟎長什麼樣子？<br>床上真的有那麼多嗎？</h2></div>
+      <button class="listen" onclick="playSection('c1')">🔊 聽這一章</button>
+    </div>
+    <h3 class="rd"><span class="dot"></span>塵蟎有多大？</h3>
+    <ol class="steps">
+      <li class="rd" data-say="塵蟎的身體，只有零點一到零點三毫米，比芝麻小很多。">塵蟎的身體只有 <b>0.1 到 0.3 毫米</b>，比芝麻小很多。</li>
+      <li class="rd">在光線好的地方仔細看，<b>勉強可以看到一個小白點</b>，但平常幾乎不會注意到。</li>
+    </ol>
+    <h3 class="rd"><span class="dot"></span>床上真的有「幾萬隻」塵蟎在爬嗎？</h3>
+    <ol class="steps">
+      <li class="rd">網路上常說「床上有幾千、幾萬隻塵蟎密密麻麻在爬」，醫師認為<b>這是誇大的說法</b>。</li>
+      <li class="rd">如果真的有那麼多，又擠在一起，我們一眼就會看到一大片在動。</li>
+      <li class="rd">醫師表示，一般家裡的床上確實可能有塵蟎，但<b>數量沒有那麼誇張，而且分散在整張床上</b>，所以平常很難發現。</li>
+    </ol>
+  </section>
+
+  <!-- ===================== 第二章 ===================== -->
+  <section class="chap" id="c2">
+    <div class="chap-head">
+      <div><div class="chap-no">CHAPTER 2・第二章</div>
+        <h2 class="rd" data-say="第二章，塵蟎怎麼讓人過敏？關鍵不是活的塵蟎。">塵蟎怎麼讓人過敏？<br>關鍵不是活的塵蟎</h2></div>
+      <button class="listen" onclick="playSection('c2')">🔊 聽這一章</button>
+    </div>
+    <h3 class="rd"><span class="dot"></span>真正的兇手：塵蟎的「排泄物和屍體碎片」</h3>
+    <div class="card rd" data-say="過敏原，就是會讓人過敏的東西。"><h4>🤧 過敏原</h4>就是<b>會讓人過敏的東西</b>。</div>
+    <p class="rd">讓人過敏的，通常<b>不是活生生的塵蟎</b>，而是：</p>
+    <div class="three">
+      <div class="card warn rd" data-say="第一，塵蟎的排泄物，也就是塵蟎的大便。"><h4>💩 排泄物</h4>也就是塵蟎的便便。</div>
+      <div class="card warn rd" data-say="第二，塵蟎的蟲卵。"><h4>🥚 蟲卵</h4>塵蟎產下的卵。</div>
+      <div class="card warn rd" data-say="第三，塵蟎死掉後，留下的屍體碎片。"><h4>🦴 屍體碎片</h4>塵蟎死掉後留下的碎片。</div>
+    </div>
+    <p class="rd">這些東西裡含有特殊的<b>蛋白質</b>，敏感的人吸進去或碰到，身體就會起過敏反應。</p>
+
+    <h3 class="rd"><span class="dot"></span>台灣人對塵蟎過敏的比例很高</h3>
+    <p class="rd" data-say="台灣在二零零八年，做過一項國小學生的研究，醫院也會用抽血檢查過敏。抽血檢查的，是血液裡的 IgE 抗體。">台灣在 2008 年做過一項國小學生的研究，醫院也會用<b>抽血</b>檢查過敏。抽血檢查的，是血液裡的「<b>IgE 抗體</b>」：</p>
+    <div class="three two">
+      <div class="card rd" data-say="抗體：是身體的防衛部隊，做出來的武器。"><h4>🛡️ 抗體</h4>身體的防衛部隊做出來的<b>武器</b>。</div>
+      <div class="card rd" data-say="IgE：是專門負責過敏反應的一種抗體。如果它對塵蟎的蛋白質特別多，就代表對塵蟎過敏。"><h4>🔬 IgE</h4>專門負責<b>過敏反應</b>的一種抗體。如果它對塵蟎的蛋白質特別多，就代表對塵蟎過敏。</div>
+    </div>
+    <div class="stat rd" data-say="結果發現：在台灣容易過敏的人當中，大約八到九成，對塵蟎過敏。">
+      <div class="n">8～9 成</div><div>在台灣容易過敏的人當中，大約<b>八到九成</b>對塵蟎過敏。</div>
+    </div>
+
+    <h3 class="rd"><span class="dot"></span>塵蟎的過敏原，是怎麼跑進身體的？</h3>
+    <div class="fig">
+      <svg viewBox="0 0 640 230" aria-hidden="true">
+        <g text-anchor="middle" font-weight="700">
+          <!-- 1 睡覺 -->
+          <rect x="20" y="30" width="180" height="150" rx="20" fill="#e6f0fa"/>
+          <path d="M60 60 a20 20 0 1 0 22 30 a16 16 0 1 1 -22 -30Z" fill="#9fb8d8"/>
+          <rect x="44" y="120" width="130" height="28" rx="10" fill="#9fb8d8"/>
+          <circle cx="62" cy="114" r="14" fill="#ffe3cc"/>
+          <text x="110" y="208" font-size="17" fill="#2b6fa8">① 睡覺翻身</text>
+          <!-- 2 掀被 -->
+          <rect x="230" y="30" width="180" height="150" rx="20" fill="#fff4dc"/>
+          <path d="M260 150 q40 -80 120 -70" stroke="#f2a27f" stroke-width="22" fill="none" stroke-linecap="round"/>
+          <g fill="#c9a77a"><circle cx="300" cy="70" r="4"/><circle cx="330" cy="56" r="3"/><circle cx="356" cy="72" r="4"/><circle cx="318" cy="44" r="3"/><circle cx="374" cy="50" r="3"/></g>
+          <text x="320" y="208" font-size="17" fill="#a8740f">② 掀被，過敏原飄起</text>
+          <!-- 3 吸入 -->
+          <rect x="440" y="30" width="180" height="150" rx="20" fill="#fde9e3"/>
+          <circle cx="530" cy="100" r="40" fill="#ffe3cc"/>
+          <circle cx="516" cy="92" r="4" fill="#2f2a24"/><circle cx="544" cy="92" r="4" fill="#2f2a24"/>
+          <path d="M520 118 q10 6 20 0" stroke="#2f2a24" stroke-width="3" fill="none"/>
+          <g fill="#c9a77a"><circle cx="480" cy="70" r="3"/><circle cx="490" cy="90" r="3"/></g>
+          <text x="530" y="58" font-size="20" fill="#e2674f">哈啾！</text>
+          <text x="530" y="208" font-size="17" fill="#b4432c">③ 打噴嚏、發癢</text>
+        </g>
+      </svg>
+    </div>
+    <ol class="steps">
+      <li class="rd"><b>晚上睡覺時</b>：翻身可能把塵蟎壓碎；床上也一直累積著塵蟎的排泄物和蟲卵。</li>
+      <li class="rd"><b>早上起床時</b>：掀棉被、抖床單，這些很小很小的過敏原就會跟著空氣<b>飄起來</b>。</li>
+      <li class="rd"><b>吸進鼻子、碰到皮膚</b>：就算只是少數幾隻塵蟎留下的排泄物，也足以讓容易過敏的人<b>打噴嚏、流鼻水、皮膚發癢</b>。</li>
+    </ol>
+  </section>
+
+  <!-- ===================== 第三章 ===================== -->
+  <section class="chap" id="c3">
+    <div class="chap-head">
+      <div><div class="chap-no">CHAPTER 3・第三章</div>
+        <h2 class="rd" data-say="第三章，清潔寢具和環境的重點。">清潔寢具和環境的重點</h2></div>
+      <button class="listen" onclick="playSection('c3')">🔊 聽這一章</button>
+    </div>
+    <h3 class="rd"><span class="dot"></span>台灣潮濕，寢具要常洗</h3>
+    <p class="rd">台灣天氣潮濕，塵蟎很喜歡這樣的環境。棉被、床單、枕頭套如果<b>不常洗</b>，塵蟎仍然是造成過敏的主要原因之一。</p>
+
+    <h3 class="rd"><span class="dot"></span>打掃一次，清除多種過敏原</h3>
+    <p class="rd">除了塵蟎，家裡還有其他常見的過敏原：</p>
+    <div class="three two">
+      <div class="card rd" data-say="皮屑上的細菌和黴菌：人每天都會掉皮屑，皮屑上會滋生細菌和黴菌。"><h4>🧫 皮屑上的細菌和黴菌</h4>人每天都會掉皮屑，皮屑上會長細菌和黴菌。</div>
+      <div class="card rd" data-say="蟑螂：蟑螂的排泄物和屍體，也是常見的過敏原。"><h4>🪳 蟑螂</h4>蟑螂的排泄物和屍體，也是常見的過敏原。</div>
+    </div>
+    <p class="rd">平常把環境打掃乾淨，<b>清除塵蟎的同時，也能把這些過敏原一起清掉</b>。</p>
+
+    <h3 class="rd"><span class="dot"></span>寢具怎麼洗，才能真正去除塵蟎？</h3>
+    <div class="fig">
+      <svg viewBox="0 0 640 230" aria-hidden="true">
+        <g text-anchor="middle" font-weight="700">
+          <!-- 熱水洗 -->
+          <rect x="40" y="30" width="150" height="150" rx="18" fill="#fff" stroke="#5e6f78" stroke-width="5"/>
+          <circle cx="115" cy="115" r="46" fill="#9fd8f0" stroke="#5e6f78" stroke-width="5"/>
+          <path d="M85 120 q15 -14 30 0 t30 0" stroke="#fff" stroke-width="5" fill="none"/>
+          <text x="115" y="62" font-size="18" fill="#e2674f">60°C</text>
+          <text x="115" y="208" font-size="17" fill="#b4432c">熱水洗</text>
+          <!-- 多沖一次 -->
+          <rect x="245" y="30" width="150" height="150" rx="18" fill="#fff" stroke="#5e6f78" stroke-width="5"/>
+          <circle cx="320" cy="115" r="46" fill="#e2f3f4" stroke="#5e6f78" stroke-width="5"/>
+          <g fill="#7fc7e6"><path d="M300 96 q8 14 0 22 q-8 -8 0 -22Z"/><path d="M322 88 q8 14 0 22 q-8 -8 0 -22Z"/><path d="M342 104 q8 14 0 22 q-8 -8 0 -22Z"/></g>
+          <text x="320" y="62" font-size="18" fill="#2b6fa8">＋1 次</text>
+          <text x="320" y="208" font-size="17" fill="#2b6fa8">沒熱水：多沖一次</text>
+          <!-- 烘衣 -->
+          <rect x="450" y="30" width="150" height="150" rx="18" fill="#fff" stroke="#5e6f78" stroke-width="5"/>
+          <circle cx="525" cy="115" r="46" fill="#fff4dc" stroke="#5e6f78" stroke-width="5"/>
+          <g stroke="#e2674f" stroke-width="5" fill="none" stroke-linecap="round"><path d="M508 132 q-8 -12 0 -24 q8 -12 0 -24"/><path d="M528 132 q-8 -12 0 -24 q8 -12 0 -24"/><path d="M548 132 q-8 -12 0 -24 q8 -12 0 -24"/></g>
+          <text x="525" y="62" font-size="18" fill="#a8740f">＋10 分鐘</text>
+          <text x="525" y="208" font-size="17" fill="#a8740f">烘乾後再多烘</text>
+        </g>
+      </svg>
+    </div>
+    <p class="rd">一般衛教建議：</p>
+    <div class="card good rd" data-say="熱水洗：床單、枕頭套、被套，建議每週清洗一次。如果洗衣機有熱水功能，用攝氏六十度以上的熱水洗，可以殺死塵蟎。">
+      <h4>🔥 熱水洗</h4>床單、枕頭套、被套建議<b>每週清洗一次</b>。洗衣機有熱水功能的話，用 <b>60°C 以上</b>的熱水洗，可以殺死塵蟎。
+    </div>
+    <div class="card rd" data-say="沒有熱水也沒關係：用一般水溫洗完後，再多用清水沖洗一次，也能把大部分過敏原沖掉。">
+      <h4>💧 沒有熱水也沒關係</h4>用一般水溫洗完後，<b>再多用清水沖洗一次</b>，也能把大部分過敏原沖掉。
+    </div>
+    <div class="card tip rd" data-say="用烘衣機加強：衣物烘乾後，再用高溫多烘十分鐘，也能殺死塵蟎。">
+      <h4>🌀 用烘衣機加強</h4>衣物烘乾後，<b>再用高溫多烘 10 分鐘</b>，也能殺死塵蟎。
+    </div>
+    <div class="card warn rd" data-say="為什麼一定要洗？光是殺死塵蟎還不夠，塵蟎的排泄物和屍體碎片才是過敏原，一定要用水洗掉才有效。">
+      <h4>⚠️ 為什麼一定要洗？</h4>光是殺死塵蟎還不夠，牠們的排泄物和屍體碎片才是過敏原，一定要<b>用水洗掉</b>才有效。
+    </div>
+
+    <div class="summary rd" data-say="結語：床上的塵蟎，沒有網路說的那麼可怕，真正讓人過敏的，是塵蟎留下的排泄物和碎片。寢具常清洗、家裡常打掃，就能減少過敏、睡得更安心。">
+      <div class="tt">🌱 結語</div>
+      <p>床上的塵蟎沒有網路說的那麼可怕，<b>真正讓人過敏的，是塵蟎留下的排泄物和碎片</b>。</p>
+      <p>寢具常清洗、家裡常打掃，就能減少過敏、睡得更安心。</p>
+    </div>
+    <div class="end rd" data-say="本文整理自健康節目內容，僅供衛教參考。寢具怎麼洗這一段，是一般衛教建議，不是影片內容。謝謝收聽。">📌 本文整理自健康節目內容，僅供衛教參考。<br>「寢具怎麼洗」一段為一般衛教建議，不是影片內容。</div>
+  </section>
+
+  <p style="text-align:center;margin:30px 0"><a href="#top" style="color:var(--teal)">⬆ 回到首頁</a></p>
+</div>
+
+<!-- ===================== 播放控制列 ===================== -->
+<div class="player">
+  <div class="row">
+    <button class="pbtn main" id="btnPlay" onclick="togglePause()">▶ 朗讀</button>
+    <button class="pbtn" id="btnStop" onclick="stopAll()" disabled>⏹ 停止</button>
+    <button class="pbtn help" onclick="showHelp()">🔇 沒聲音？</button>
+    <div class="speed">🐢<input type="range" id="rate" min="0.6" max="1.4" step="0.1" value="0.9">🐇 <span id="rateTxt">0.9</span></div>
+    <button class="pbtn" onclick="fontSize(-1)">字－</button><button class="pbtn" onclick="fontSize(1)">字＋</button>
+  </div>
+  <div class="row" style="margin-top:6px">
+    <label class="speed">🗣️ 聲音 <select id="voiceSel"><option>自動選擇</option></select></label>
+    <div class="speed">🔈<input type="range" id="vol" min="0.3" max="1" step="0.1" value="0.9">🔊</div>
+  </div>
+  <div class="status" id="status">點任何一段文字，就會從那裡開始唸</div>
+</div>
+
+<script>
+/* 備用：萬一共用的 speak.js 沒有載入（例如直接傳檔案給別人），用最簡單的方式朗讀 */
+if (!window.Speak) (function(){
+  const sy = window.speechSynthesis; let list = [], i = 0, on = false, pz = false, o = {}, rate = 0.9, vol = 0.9, gen = 0;
+  const st = [], ch = [];
+  const fire = (a, x) => a.forEach(f => { try { f(x); } catch(e){} });
+  function next(){
+    if (!on) return;
+    if (i >= list.length){ on = false; fire(ch); fire(st, ''); o.onDone && o.onDone(); return; }
+    const it = list[i], my = ++gen;
+    o.onItem && o.onItem(it, i);
+    const u = new SpeechSynthesisUtterance(String(it.text || it).replace(/[「」（）()]/g, '，'));
+    u.lang = 'zh-TW'; u.rate = rate; u.volume = vol;
+    u.onend = u.onerror = () => { if (my === gen && on){ i++; setTimeout(next, 200); } };
+    window._u = u; sy.speak(u);
+  }
+  window.Speak = {
+    play(l, s, opts){ if (!sy) { alert('這個瀏覽器不能朗讀，請用 Chrome 或 Safari 開啟。'); return; } list = l; i = s || 0; o = opts || {}; on = true; pz = false; gen++; sy.cancel(); fire(ch); next(); },
+    stop(){ on = false; pz = false; gen++; sy && sy.cancel(); fire(ch); fire(st, ''); },
+    pause(){ if (!on) return; on = false; pz = true; gen++; sy.cancel(); fire(ch); },
+    resume(){ if (!pz) return; on = true; pz = false; fire(ch); next(); },
+    isPlaying: () => on, isPaused: () => pz,
+    setRate(r){ rate = r; }, setVolume(v){ vol = v; },
+    onStatus(f){ st.push(f); }, onChange(f){ ch.push(f); }, onVoices(){},
+    setVoice(){}, showHelp(){ alert('沒有聲音時：請用 Chrome（Android）或 Safari（iPhone）開啟，並把媒體音量調大。'); }
+  };
+})();
+</script>
+<script>
+/* ===== 本頁的朗讀控制（聲音引擎在共用的 speak.js） ===== */
+const blocks = Array.from(document.querySelectorAll('.rd'));
+// 首頁朗讀順序：先唸標題，再唸祝福經文
+(function(){ const t = document.getElementById('coverTitle'); blocks.splice(blocks.indexOf(t), 1); blocks.unshift(t); })();
+
+function setStatus(t){ document.getElementById('status').textContent = t || '點任何一段文字，就會從那裡開始唸'; }
+function updateButtons(){
+  const inGap = !!gapTimer, gapPaused = !gapTimer && !!gapNext;
+  document.getElementById('btnPlay').textContent = (Speak.isPlaying() || inGap) ? '⏸ 暫停' : ((Speak.isPaused() || gapPaused) ? '▶ 繼續' : '▶ 朗讀');
+  document.getElementById('btnStop').disabled = !Speak.isPlaying() && !Speak.isPaused() && !gapNext;
+}
+function inView(el){ const r = el.getBoundingClientRect(); return r.top > 60 && r.bottom < innerHeight - 220; }
+function items(els){ return els.map(el => ({ text: el.dataset.say || el.innerText, el })); }
+/* 唸完標題後，停 2 秒再唸經文 */
+let gapTimer = null, gapNext = null;
+function clearGap(){ clearTimeout(gapTimer); gapTimer = null; gapNext = null; }
+function playRange(list, start, onDone){
+  Speak.play(list, start, {
+    onItem: it => { if (it.el && !inView(it.el)) it.el.scrollIntoView({ behavior: 'smooth', block: 'center' }); },
+    onDone: onDone || (() => setStatus('朗讀完畢，謝謝收聽'))
+  });
+}
+function startList(els, i){
+  clearGap(); i = i || 0;
+  const list = items(els);
+  const t = list.findIndex(x => x.el && x.el.id === 'coverTitle');
+  if (t >= i && t < list.length - 1){
+    playRange(list.slice(0, t + 1), i, () => {
+      gapNext = () => { clearGap(); playRange(list, t + 1); };
+      gapTimer = setTimeout(gapNext, 2000);
+      setStatus('…'); updateButtons();
+    });
+  } else playRange(list, i);
+}
+function playAll(){ startList(blocks, 0); }
+function playSection(id){ startList(Array.from(document.getElementById(id).querySelectorAll('.rd')), 0); }
+function playFrom(el){ startList(blocks, blocks.indexOf(el)); }
+function togglePause(){
+  if (gapTimer){ clearTimeout(gapTimer); gapTimer = null; updateButtons(); return; }
+  if (gapNext && !Speak.isPlaying()){ gapNext(); return; }
+  if (Speak.isPlaying()) Speak.pause();
+  else if (Speak.isPaused()) Speak.resume();
+  else playAll();
+}
+function stopAll(){ clearGap(); Speak.stop(); updateButtons(); }
+function showHelp(){ Speak.showHelp(); }
+
+Speak.onStatus(setStatus);
+Speak.onChange(updateButtons);
+blocks.forEach(el => el.addEventListener('click', e => { if (!e.target.closest('button,a')) playFrom(el); }));
+
+const rateEl = document.getElementById('rate');
+rateEl.addEventListener('input', () => { document.getElementById('rateTxt').textContent = parseFloat(rateEl.value).toFixed(1); });
+rateEl.addEventListener('change', () => Speak.setRate(parseFloat(rateEl.value)));
+document.getElementById('vol').addEventListener('change', e => Speak.setVolume(parseFloat(e.target.value)));
+const sel = document.getElementById('voiceSel');
+Speak.onVoices(list => {
+  sel.innerHTML = list.length ? '' : '<option>手機預設</option>';
+  list.forEach(v => { const o = document.createElement('option'); o.value = v.index; o.textContent = v.label; o.selected = v.selected; sel.appendChild(o); });
+});
+sel.addEventListener('change', e => Speak.setVoice(parseInt(e.target.value, 10)));
+
+let fs = 21;
+function fontSize(d){ fs = Math.min(30, Math.max(17, fs + d*2)); document.documentElement.style.setProperty('--fs', fs + 'px'); }
+</script>
+</body>
+</html>
