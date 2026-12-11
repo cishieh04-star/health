@@ -146,6 +146,13 @@ p.rd{margin:8px 0}
 .cmp2 .r{display:flex;gap:10px;padding:6px 0;border-top:1px dashed rgba(0,0,0,.12);line-height:1.6}
 .cmp2 .r span{flex:none;width:3.6em;color:var(--muted);font-size:.88em;padding-top:2px}
 .cmp2 .res{margin-top:8px;font-weight:700}
+.daybar{background:#fff;border:2.5px solid var(--gold);border-radius:20px;padding:14px 18px;margin:22px 0 0;text-align:center}
+.daybar .n{display:inline-block;background:var(--gold);color:#4a3307;font-weight:700;border-radius:30px;padding:2px 16px;font-size:.85em;letter-spacing:.1em}
+.daybar .t{font-family:"Noto Serif TC","Noto Serif CJK TC",serif;font-weight:900;font-size:1.25em;color:var(--teal);margin-top:6px}
+.daynav{display:grid;gap:10px;margin:24px 0}
+.daynav a{display:block;text-decoration:none;text-align:center;border-radius:18px;padding:14px;font-weight:700;border:2px solid var(--teal);color:var(--teal);background:#fff}
+.daynav a.next{background:var(--teal);color:#fff}
+.daynav .soon{text-align:center;color:var(--muted);font-size:.92em}
 </style>
 </head>
 <body>
@@ -221,7 +228,7 @@ p.rd{margin:8px 0}
   </nav>
 
   <!-- ===================== 第一章 ===================== -->
-  <section class="chap" id="c1">
+  <section class="chap" id="c1" data-day="1">
     <div class="chap-head">
       <div><div class="chap-no">CHAPTER 1・第一章</div>
         <h2 class="rd" data-say="第一章，塵蟎長什麼樣子？床上真的有那麼多嗎？">塵蟎長什麼樣子？<br>床上真的有那麼多嗎？</h2></div>
@@ -242,6 +249,7 @@ p.rd{margin:8px 0}
 
   <!-- ===================== 第二章 ===================== -->
   <section class="chap" id="c2">
+    <div data-day="2">
     <div class="chap-head">
       <div><div class="chap-no">CHAPTER 2・第二章</div>
         <h2 class="rd" data-say="第二章，塵蟎怎麼讓人過敏？關鍵不是活的塵蟎。">塵蟎怎麼讓人過敏？<br>關鍵不是活的塵蟎</h2></div>
@@ -267,6 +275,8 @@ p.rd{margin:8px 0}
       <div class="n">8～9 成</div><div>在台灣容易過敏的人當中，大約<b>八到九成</b>對塵蟎過敏。</div>
     </div>
 
+    </div>
+    <div data-day="3">
     <h3 class="rd"><span class="dot"></span>塵蟎的過敏原，是怎麼跑進身體的？</h3>
     <div class="fig">
       <svg viewBox="0 0 640 230" aria-hidden="true">
@@ -298,10 +308,11 @@ p.rd{margin:8px 0}
       <li class="rd"><b>早上起床時</b>：掀棉被、抖床單，這些很小很小的過敏原就會跟著空氣<b>飄起來</b>。</li>
       <li class="rd"><b>吸進鼻子、碰到皮膚</b>：就算只是少數幾隻塵蟎留下的排泄物，也足以讓容易過敏的人<b>打噴嚏、流鼻水、皮膚發癢</b>。</li>
     </ol>
+  </div>
   </section>
 
   <!-- ===================== 第三章 ===================== -->
-  <section class="chap" id="c3">
+  <section class="chap" id="c3" data-day="4">
     <div class="chap-head">
       <div><div class="chap-no">CHAPTER 3・第三章</div>
         <h2 class="rd" data-say="第三章，清潔寢具和環境的重點。">清潔寢具和環境的重點</h2></div>
@@ -385,6 +396,28 @@ p.rd{margin:8px 0}
 </div>
 
 <script>
+/* ===== 分天分享：網址加 ?day=1 只顯示第 1 集 ===== */
+const DAYS = ['塵蟎長什麼樣子？床上真的有那麼多嗎？', '塵蟎怎麼讓人過敏？關鍵不是活的塵蟎', '塵蟎的過敏原，是怎麼跑進身體的？', '清潔寢具和環境的重點'];
+const DAY = parseInt(new URLSearchParams(location.search).get('day'), 10);
+if (DAY >= 1 && DAY <= DAYS.length) {
+  document.querySelectorAll('[data-day]').forEach(el => { if (+el.dataset.day !== DAY) el.style.display = 'none'; });
+  document.querySelectorAll('section.chap').forEach(sec => { if (!sec.querySelector('[data-day="' + DAY + '"]') && +sec.dataset.day !== DAY) sec.style.display = 'none'; });
+  const toc = document.querySelector('.toc'); if (toc) toc.style.display = 'none';
+  const bar = document.createElement('div'); bar.className = 'daybar';
+  bar.innerHTML = '<span class="n">第 ' + DAY + ' 集／共 ' + DAYS.length + ' 集</span><div class="t">' + DAYS[DAY - 1] + '</div>';
+  document.querySelector('.sos').after(bar);
+  const nav = document.createElement('div'); nav.className = 'daynav';
+  let h = '';
+  if (DAY < DAYS.length) h += '<div class="soon">下一集預告：' + DAYS[DAY] + '</div><a class="next" href="?day=' + (DAY + 1) + '">👉 看第 ' + (DAY + 1) + ' 集</a>';
+  else h += '<a class="next" href="' + location.pathname + '">📖 看完整版刊物</a>';
+  if (DAY > 1) h += '<a href="?day=' + (DAY - 1) + '">👈 回看第 ' + (DAY - 1) + ' 集</a>';
+  nav.innerHTML = h;
+  const last = [...document.querySelectorAll('section.chap')].filter(s => s.style.display !== 'none').pop();
+  last.after(nav);
+  document.title = '第' + DAY + '集｜' + DAYS[DAY - 1];
+}
+</script>
+<script>
 /* 備用：萬一共用的 speak.js 沒有載入（例如直接傳檔案給別人），用最簡單的方式朗讀 */
 if (!window.Speak) (function(){
   const sy = window.speechSynthesis; let list = [], i = 0, on = false, pz = false, o = {}, rate = 0.9, vol = 0.9, gen = 0;
@@ -414,7 +447,7 @@ if (!window.Speak) (function(){
 </script>
 <script>
 /* ===== 本頁的朗讀控制（聲音引擎在共用的 speak.js） ===== */
-const blocks = Array.from(document.querySelectorAll('.rd'));
+const blocks = Array.from(document.querySelectorAll('.rd')).filter(el => el.offsetParent !== null || el.id === 'coverTitle');
 // 首頁朗讀順序：先唸標題，再唸祝福經文
 (function(){ const t = document.getElementById('coverTitle'); blocks.splice(blocks.indexOf(t), 1); blocks.unshift(t); })();
 
@@ -448,7 +481,7 @@ function startList(els, i){
   } else playRange(list, i);
 }
 function playAll(){ startList(blocks, 0); }
-function playSection(id){ startList(Array.from(document.getElementById(id).querySelectorAll('.rd')), 0); }
+function playSection(id){ startList(Array.from(document.getElementById(id).querySelectorAll('.rd')).filter(el => el.offsetParent !== null), 0); }
 function playFrom(el){ startList(blocks, blocks.indexOf(el)); }
 function togglePause(){
   if (gapTimer){ clearTimeout(gapTimer); gapTimer = null; updateButtons(); return; }
