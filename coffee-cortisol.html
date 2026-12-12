@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>window.SPEAK_CONFIG = { helpButton: false, english: true, voice: 'google', audio: 'audio/coffee-cortisol/' };</script>
+<script src="https://cishieh04-star.github.io/math-elementary6-1/speak.js"></script>
+<title>咖啡喝錯時間，越喝越累！</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4fafa; --paper:#ffffff; --ink:#22313a; --muted:#5e6f78;
+  --teal:#1f6f78; --teal-l:#e2f3f4; --sky:#d5ecf6; --coral:#e2674f; --coral-l:#fde9e3;
+  --gold:#f2b84b; --gold-l:#fff4dc; --green:#3c8c5a; --green-l:#e4f4e8; --line:#dcebec;
+  --fs:21px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  font-size:var(--fs);line-height:1.9;padding-bottom:240px}
+h1,h2,h3{font-family:"Noto Serif TC","Noto Serif CJK TC","PMingLiU",serif;line-height:1.4}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+b{color:#0f4f57}
+
+/* 封面 */
+.cover{background:linear-gradient(170deg,#fff4e0 0%,#eaf5ec 55%,#d6ece2 100%);padding:40px 0 80px;text-align:center;overflow:hidden}
+.badge{display:inline-block;background:#fff;border:2px solid var(--teal);color:var(--teal);border-radius:40px;
+  padding:4px 20px;font-size:.82em;font-weight:700;letter-spacing:.12em}
+.cover h1{font-size:2.05em;font-weight:900;color:#17525a;margin:18px 0 6px;letter-spacing:.03em}
+.cover h1 em{font-style:normal;color:var(--coral)}
+.cover .sub{font-size:1.05em;color:#3f5660;margin:6px auto 10px;max-width:640px}
+.cover svg{width:100%;max-width:620px;height:auto;display:block;margin:6px auto 4px}
+.bless{margin:18px auto 4px;max-width:560px}
+.bless-short{display:inline-block;background:linear-gradient(90deg,#f2b84b,#f7cf7a);color:#4a3307;font-weight:700;
+  border-radius:40px;padding:6px 26px;font-size:1.05em;letter-spacing:.12em;box-shadow:0 4px 12px rgba(242,184,75,.35)}
+.bless-verse{margin:14px auto 0;background:rgba(255,255,255,.75);border:1.5px solid #ecd39b;border-radius:20px;
+  padding:14px 18px;font-family:"Noto Serif TC","Noto Serif CJK TC",serif;font-size:1.08em;line-height:1.8;color:#3a2f22}
+.bless-verse .ref{display:block;font-family:"Noto Sans TC",sans-serif;font-size:.78em;color:#a8740f;letter-spacing:.15em;margin-top:4px}
+@media(max-width:520px){.cover h1{font-size:1.5em}.cover .sub{font-size:.95em}.bless-short{font-size:.95em;padding:6px 18px}}
+.bigbtn{display:inline-flex;align-items:center;gap:8px;background:var(--coral);color:#fff;border:none;border-radius:44px;
+  padding:16px 34px;font-size:1.1em;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 8px 20px rgba(226,103,79,.35)}
+.bigbtn:active{transform:scale(.97)}
+
+/* 使用說明 */
+.guide{background:var(--paper);border-radius:24px;margin:-48px auto 0;position:relative;z-index:2;
+  padding:26px 24px;box-shadow:0 12px 32px rgba(20,70,80,.12);border-top:7px solid var(--gold)}
+.guide h2{margin:0 0 10px;font-size:1.35em;color:#9a6a0c}
+.guide ol{margin:0;padding:0;list-style:none;counter-reset:g}
+.guide li{counter-increment:g;position:relative;padding:10px 0 10px 54px;border-bottom:1px dashed var(--line)}
+.guide li:last-child{border-bottom:none}
+.guide li::before{content:counter(g);position:absolute;left:0;top:12px;width:38px;height:38px;border-radius:50%;
+  background:var(--gold);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.key{display:inline-block;background:var(--gold-l);border:1px solid #ecd39b;border-radius:8px;padding:0 8px;font-weight:700;white-space:nowrap}
+
+/* 目錄 */
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:28px 0 6px}
+.toc a{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border-radius:16px;
+  padding:14px 16px;border:1px solid var(--line);font-weight:500;line-height:1.5}
+.toc a b{display:block;color:var(--coral);font-size:.78em;letter-spacing:.12em}
+
+/* 章節 */
+section.chap{background:var(--paper);border-radius:26px;padding:30px 24px;margin:32px 0;box-shadow:0 4px 20px rgba(20,70,80,.06)}
+.chap-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;
+  border-bottom:2px solid var(--line);padding-bottom:14px;margin-bottom:18px}
+.chap-no{color:var(--coral);font-weight:700;letter-spacing:.2em;font-size:.8em}
+.chap h2{margin:2px 0 0;font-size:1.55em;color:var(--teal)}
+.listen{background:var(--teal-l);color:var(--teal);border:2px solid var(--teal);border-radius:30px;padding:8px 18px;
+  font-size:.85em;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
+.listen:active{transform:scale(.96)}
+h3{font-size:1.22em;margin:26px 0 8px;display:flex;align-items:center;gap:10px;color:#1c3b44}
+h3 .dot{width:12px;height:12px;border-radius:50%;background:var(--coral);flex:none}
+.rd{cursor:pointer}
+p.rd{margin:8px 0}
+.fig{background:linear-gradient(180deg,#f7fcfd,#eef7f8);border-radius:20px;padding:12px;margin:14px 0;border:1px solid var(--line)}
+.fig svg{width:100%;height:auto;display:block}
+.cap{text-align:center;font-size:.8em;color:var(--muted);margin-top:4px}
+.card{border-radius:18px;padding:16px 18px;margin:14px 0;border:1px solid var(--line);background:#fbfefe}
+.card.good{background:var(--green-l);border-color:#bfe2c9}
+.card.warn{background:var(--coral-l);border-color:#f4c7ba}
+.card.tip{background:var(--gold-l);border-color:#f0dcaa}
+.card h4{margin:0 0 4px;font-size:1.05em;display:flex;gap:8px;align-items:center}
+.stat{display:flex;align-items:center;gap:18px;border-radius:18px;padding:16px 20px;margin:12px 0;
+  background:linear-gradient(90deg,var(--teal-l),#fff)}
+.stat .n{font-family:"Noto Serif TC","Noto Serif CJK TC",serif;font-size:2.3em;font-weight:900;color:var(--teal);line-height:1;white-space:nowrap}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:640px){.three{grid-template-columns:1fr}}
+.three .card{margin:0}
+.three.two{grid-template-columns:1fr 1fr}
+@media(max-width:640px){.three.two{grid-template-columns:1fr}}
+.three .card.best{border:2.5px solid var(--green);background:var(--green-l)}
+.steps{counter-reset:s;list-style:none;padding:0;margin:10px 0}
+.steps li{counter-increment:s;position:relative;padding:10px 12px 10px 56px;margin:8px 0;background:var(--teal-l);border-radius:14px}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:10px;width:34px;height:34px;border-radius:50%;
+  background:var(--teal);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.mine{border:2px solid #f1d3c9;border-radius:22px;padding:18px;margin:22px 0;background:#fffaf8}
+.mine-tag{display:inline-block;background:var(--coral);color:#fff;font-weight:700;border-radius:10px;padding:2px 12px;font-size:.8em;letter-spacing:.1em}
+.mine h3{margin-top:8px}
+.note{font-size:.85em;color:var(--muted)}
+.end{background:#eef6f7;text-align:center;border-radius:18px;padding:18px;margin-top:26px;font-size:.92em}
+
+/* 播放列 */
+.player{position:fixed;left:0;right:0;bottom:0;background:rgba(23,50,58,.97);color:#fff;z-index:50;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 22px rgba(0,0,0,.22)}
+.player .row{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center}
+.pbtn{background:#36565f;color:#fff;border:none;border-radius:12px;padding:11px 14px;font-size:17px;font-weight:700;
+  cursor:pointer;font-family:inherit;min-width:76px}
+.pbtn.main{background:var(--gold);color:#2a2a2a}
+.pbtn:disabled{opacity:.4}
+.speed{display:flex;align-items:center;gap:6px;font-size:16px}
+.speed input{width:110px;accent-color:var(--gold)}
+.player select{font-size:16px;padding:6px 8px;border-radius:10px;border:none;max-width:200px;font-family:inherit}
+.status{text-align:center;font-size:14px;opacity:.8;margin:4px auto 0;max-width:860px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 聲音問題解決 */
+.sos{display:flex;align-items:center;gap:14px;background:linear-gradient(90deg,#fff1d6,#ffe3d8);border:2.5px solid var(--coral);
+  border-radius:20px;padding:16px 18px;margin:22px 0 0;cursor:pointer;font-family:inherit;font-size:1em;width:100%;text-align:left;color:var(--ink)}
+.sos .ic{font-size:2em;line-height:1}
+.sos b{color:#b4432c;font-size:1.1em;display:block}
+.sos small{color:#6a4a3a}
+.sbar{display:none;position:sticky;top:0;z-index:60;background:#b4432c;color:#fff;padding:12px 14px;text-align:center;font-size:.95em;line-height:1.6}
+.sbar a,.sbar button{display:inline-block;margin:6px 4px 0;background:#fff;color:#b4432c;border:none;border-radius:30px;padding:8px 18px;
+  font-weight:700;text-decoration:none;font-size:1em;font-family:inherit;cursor:pointer}
+.pbtn.help{background:var(--coral)}
+.modal{display:none;position:fixed;inset:0;background:rgba(20,40,46,.6);z-index:100;overflow-y:auto;padding:20px 12px 40px}
+.modal.show{display:block}
+.mbox{background:#fff;border-radius:24px;max-width:640px;margin:0 auto;padding:22px 20px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.mbox h2{margin:0 0 6px;color:#b4432c;font-size:1.4em}
+.mbox h3{margin:18px 0 6px;font-size:1.1em;color:var(--teal)}
+.mbox ol{margin:6px 0;padding-left:1.4em}
+.mbox li{margin:6px 0}
+.mbox .hl{background:var(--gold-l);border-radius:14px;padding:10px 14px;margin:8px 0}
+.mbox .close{display:block;width:100%;margin-top:18px;background:var(--teal);color:#fff;border:none;border-radius:16px;padding:14px;
+  font-size:1.05em;font-weight:700;font-family:inherit;cursor:pointer}
+.mbox .tag{display:inline-block;background:var(--coral);color:#fff;border-radius:8px;padding:0 8px;font-size:.75em;margin-left:6px;vertical-align:middle}
+.summary{background:linear-gradient(135deg,#fff4dc,#e3f4f6);border:2.5px solid var(--gold);border-radius:24px;padding:20px 22px;margin:26px 0 0;font-size:1.08em}
+.summary .tt{font-family:"Noto Serif TC","Noto Serif CJK TC",serif;font-size:1.25em;font-weight:900;color:#9a6a0c}
+.summary p{margin:8px 0}
+.note{font-size:.92em;color:var(--muted)}
+.cmp2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+@media(max-width:640px){.cmp2{grid-template-columns:1fr}}
+.cmp2 .col{border-radius:18px;padding:14px 16px;border:2px solid}
+.cmp2 .bad{background:var(--coral-l);border-color:#f4c7ba}.cmp2 .good2{background:var(--green-l);border-color:#bfe2c9}
+.cmp2 .hd{font-weight:900;font-size:1.1em;margin-bottom:6px}
+.cmp2 .r{display:flex;gap:10px;padding:6px 0;border-top:1px dashed rgba(0,0,0,.12);line-height:1.6}
+.cmp2 .r span{flex:none;width:3.6em;color:var(--muted);font-size:.88em;padding-top:2px}
+.cmp2 .res{margin-top:8px;font-weight:700}
+.daybar{background:#fff;border:2.5px solid var(--gold);border-radius:20px;padding:14px 18px;margin:22px 0 0;text-align:center}
+.daybar .n{display:inline-block;background:var(--gold);color:#4a3307;font-weight:700;border-radius:30px;padding:2px 16px;font-size:.85em;letter-spacing:.1em}
+.daybar .t{font-family:"Noto Serif TC","Noto Serif CJK TC",serif;font-weight:900;font-size:1.25em;color:var(--teal);margin-top:6px}
+.daynav{display:grid;gap:10px;margin:24px 0}
+.daynav a{display:block;text-decoration:none;text-align:center;border-radius:18px;padding:14px;font-weight:700;border:2px solid var(--teal);color:var(--teal);background:#fff}
+.daynav a.next{background:var(--teal);color:#fff}
+.daynav .soon{text-align:center;color:var(--muted);font-size:.92em}
+</style>
+</head>
+<body>
+
+<header class="cover" id="top">
+  <div class="wrap">
+    <span class="badge">健康小刊物・壓力荷爾蒙</span>
+    <div class="bless">
+      <div class="bless-short">✨ 願主更新你的力量 ✨</div>
+      <div class="bless-verse rd" data-say="所以，不要為明天憂慮，因為明天自有明天的憂慮；一天的難處，一天當就夠了。">
+        「所以，不要為明天憂慮，因為明天自有明天的憂慮；<br>一天的難處一天當就夠了。」
+        <span class="ref">馬太福音 6:34</span>
+      </div>
+    </div>
+    <h1 class="rd" id="coverTitle" data-say="咖啡喝錯時間，越喝越累！">咖啡喝錯時間，<br><em style="white-space:nowrap">越喝越累！</em></h1>
+    <p class="sub">認識壓力荷爾蒙「皮質醇」，<br>找回好精神、好睡眠。</p>
+    <svg viewBox="0 0 640 300" aria-hidden="true">
+      <!-- 時鐘 -->
+      <g transform="translate(170,150)">
+        <circle r="110" fill="#fff" stroke="#1f6f78" stroke-width="10"/>
+        <g stroke="#1f6f78" stroke-width="6" stroke-linecap="round"><path d="M0 -92 v14 M92 0 h-14 M0 92 v-14 M-92 0 h14"/></g>
+        <path d="M0 0 L0 -62 M0 0 L44 22" stroke="#22313a" stroke-width="9" stroke-linecap="round"/>
+        <circle r="10" fill="#e2674f"/>
+        <text x="0" y="62" font-size="20" font-weight="900" fill="#1f6f78" text-anchor="middle">7:00 起床</text>
+      </g>
+      <!-- 咖啡 -->
+      <g transform="translate(450,96)">
+        <path d="M-70 20 h140 l-12 120 q-4 20 -24 20 h-68 q-20 0 -24 -20Z" fill="#fff" stroke="#8a5a2b" stroke-width="6"/>
+        <path d="M70 46 q48 4 40 46 q-6 30 -46 30" stroke="#8a5a2b" stroke-width="10" fill="none"/>
+        <ellipse cx="0" cy="22" rx="66" ry="12" fill="#8a5a2b"/>
+        <g stroke="#c9a77a" stroke-width="6" fill="none" stroke-linecap="round"><path d="M-30 0 q-12 -20 0 -40 q12 -20 0 -40"/><path d="M0 0 q-12 -20 0 -40 q12 -20 0 -40"/><path d="M30 0 q-12 -20 0 -40 q12 -20 0 -40"/></g>
+        <circle cx="96" cy="-60" r="36" fill="#e2674f"/>
+        <path d="M78 -78 L114 -42 M114 -78 L78 -42" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+      </g>
+      <text x="450" y="290" font-size="19" font-weight="900" fill="#b4432c" text-anchor="middle">一起床就喝？先等一等！</text>
+    </svg>
+    <button class="bigbtn" onclick="playAll()">🔊 從頭開始朗讀</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="guide">
+    <h2>📖 使用說明</h2>
+    <ol>
+      <li>按上方紅色的 <span class="key">🔊 從頭開始朗讀</span>，就會從第一章一路唸到最後。</li>
+      <li>每一章右上角都有 <span class="key">🔊 聽這一章</span>，只想聽某一章，按它就好。</li>
+      <li>用手指<b>點任何一段文字</b>，就會從那一段開始唸，畫面會跟著捲動。</li>
+      <li>畫面最下方是控制列：<span class="key">⏸ 暫停</span> <span class="key">▶ 繼續</span> <span class="key">⏹ 停止</span>，拉動 <span class="key">🐢 速度 🐇</span> 可調慢或調快。</li>
+      <li>字太小？按控制列的 <span class="key">字＋</span> <span class="key">字－</span> 調整大小。</li>
+      <li>覺得聲音太大聲？用控制列的 <span class="key">🔈 音量 🔊</span> 調小聲。</li>
+      <li>按了沒聲音？請確認手機<b>不是靜音</b>；用 LINE 打開沒聲音時，請點右上角改用<b>手機瀏覽器</b>開啟。</li>
+    </ol>
+  </div>
+
+  <button class="sos" onclick="showHelp()">
+    <span class="ic">🔇</span>
+    <span><b>按了朗讀沒有聲音？點這裡</b><small>三星、Android、iPhone、LINE 的解決方法</small></span>
+  </button>
+
+  <nav class="toc">
+    <a href="#c1"><b>第一章</b>認識皮質醇</a>
+    <a href="#c2"><b>第二章</b>起床別急著喝咖啡</a>
+    <a href="#c3"><b>第三章</b>身體的警訊</a>
+    <a href="#c4"><b>第四章</b>生活中的隱形壓力</a>
+    <a href="#c5"><b>第五章</b>找回穩定的五個方法</a>
+    <a href="#c6"><b>第六章</b>魏醫師的親身經驗</a>
+  </nav>
+
+  <!-- ===================== 第一章 ===================== -->
+  <section class="chap" id="c1" data-day="1">
+    <div class="chap-head">
+      <div><div class="chap-no">CHAPTER 1・第一章</div>
+        <h2 class="rd" data-say="第一章，認識皮質醇：身體裡的壓力時鐘。">認識皮質醇：<br>身體裡的「壓力時鐘」</h2></div>
+      <button class="listen" onclick="playSection('c1')">🔊 聽這一章</button>
+    </div>
+    <h3 class="rd"><span class="dot"></span>皮質醇是什麼？</h3>
+    <div class="card rd" data-say="皮質醇，是身體應對壓力時分泌的荷爾蒙，常被稱為壓力荷爾蒙。遇到壓力時，它會調動身體的資源，例如提高血糖，讓我們有力氣面對問題，決定要戰鬥，還是逃跑。">
+      <h4>⚡ 皮質醇</h4>身體應對壓力時分泌的荷爾蒙，常被稱為「<b>壓力荷爾蒙</b>」。遇到壓力時，它會調動身體的資源，例如<b>提高血糖</b>，讓我們有力氣面對問題，決定要「戰鬥」還是「逃跑」。
+    </div>
+    <h3 class="rd"><span class="dot"></span>皮質醇一天的變化</h3>
+    <div class="fig">
+      <svg viewBox="0 0 640 290" aria-hidden="true">
+        <rect x="60" y="30" width="190" height="200" fill="#fff4dc" opacity=".7"/>
+        <rect x="250" y="30" width="190" height="200" fill="#eaf5ec" opacity=".7"/>
+        <rect x="440" y="30" width="170" height="200" fill="#e6f0fa" opacity=".9"/>
+        <line x1="60" y1="230" x2="610" y2="230" stroke="#9bbcc1" stroke-width="3"/>
+        <line x1="60" y1="30" x2="60" y2="230" stroke="#9bbcc1" stroke-width="3"/>
+        <text x="40" y="130" font-size="16" fill="#5e6f78" text-anchor="middle" transform="rotate(-90 40 130)">皮質醇</text>
+        <path d="M60 190 C80 190 95 50 120 50 C170 50 220 90 280 130 C340 170 400 195 460 205 C520 214 560 212 610 200" stroke="#e2674f" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <circle cx="120" cy="50" r="10" fill="#e2674f"/>
+        <g font-size="16" font-weight="700">
+          <text x="134" y="46" fill="#b4432c">起床後 30～40 分鐘：最高</text>
+          <text x="300" y="112" fill="#2c6b44">下午慢慢下降</text>
+          <text x="470" y="186" fill="#2b6fa8">半夜最低</text>
+        </g>
+        <g font-size="16" fill="#5e6f78" text-anchor="middle">
+          <text x="155" y="254">早上</text><text x="345" y="254">下午</text><text x="525" y="254">晚上・半夜</text>
+        </g>
+        <text x="335" y="282" font-size="17" font-weight="900" fill="#1f6f78" text-anchor="middle">健康的節奏：早上高、晚上低</text>
+      </svg>
+    </div>
+    <p class="rd">健康的人，皮質醇就像一座<b>早上高、晚上低</b>的山：</p>
+    <ol class="steps">
+      <li class="rd" data-say="起床後三十到四十分鐘：快速升到一天的最高點，幫助我們清醒、有精神。"><b>起床後 30～40 分鐘</b>：快速升到一天最高點，幫助我們清醒、有精神。</li>
+      <li class="rd"><b>上午到下午</b>：上午維持較高，幫助專注做事；下午慢慢下降，準備放鬆。</li>
+      <li class="rd"><b>晚上到半夜</b>：降得很低，半夜最低，讓我們順利入睡、睡得深。</li>
+    </ol>
+    <h3 class="rd"><span class="dot"></span>時鐘亂了會怎樣？</h3>
+    <p class="rd">如果皮質醇<b>該高的時候不高、該低的時候不低</b>，就會出現：</p>
+    <div class="three">
+      <div class="card warn rd"><h4>😪 早上</h4>起不來、沒精神。</div>
+      <div class="card warn rd"><h4>🌙 晚上</h4>反而很亢奮、睡不著。</div>
+      <div class="card warn rd" data-say="長期下來：身體處在亞健康的狀態，還沒生病，但總是不舒服。"><h4>⏳ 長期下來</h4>處在「<b>亞健康</b>」狀態：還沒生病，但總是不舒服。</div>
+    </div>
+  </section>
+
+  <!-- ===================== 第二章 ===================== -->
+  <section class="chap" id="c2" data-day="2">
+    <div class="chap-head">
+      <div><div class="chap-no">CHAPTER 2・第二章</div>
+        <h2 class="rd" data-say="第二章，為什麼起床不要馬上喝咖啡？">為什麼起床<br>不要馬上喝咖啡？</h2></div>
+      <button class="listen" onclick="playSection('c2')">🔊 聽這一章</button>
+    </div>
+    <h3 class="rd"><span class="dot"></span>咖啡只是「暫時蓋住」疲勞</h3>
+    <div class="fig">
+      <svg viewBox="0 0 640 260" aria-hidden="true">
+        <g text-anchor="middle" font-weight="700">
+          <!-- 1 -->
+          <rect x="20" y="30" width="180" height="170" rx="20" fill="#e6f0fa"/>
+          <g fill="#9fb8d8"><circle cx="80" cy="150" r="14"/><circle cx="110" cy="160" r="14"/><circle cx="140" cy="150" r="14"/><circle cx="95" cy="125" r="14"/><circle cx="125" cy="125" r="14"/></g>
+          <text x="110" y="70" font-size="20" fill="#2b6fa8">😴 睡意訊號</text>
+          <text x="110" y="95" font-size="15" fill="#2b6fa8">（腺苷）越積越多</text>
+          <!-- 2 -->
+          <rect x="230" y="30" width="180" height="170" rx="20" fill="#fff4dc"/>
+          <g fill="#9fb8d8"><circle cx="290" cy="150" r="14"/><circle cx="320" cy="160" r="14"/><circle cx="350" cy="150" r="14"/><circle cx="305" cy="125" r="14"/><circle cx="335" cy="125" r="14"/></g>
+          <rect x="268" y="104" width="104" height="72" rx="14" fill="#8a5a2b" opacity=".85"/>
+          <text x="320" y="146" font-size="18" fill="#fff">☕ 擋住</text>
+          <text x="320" y="70" font-size="20" fill="#a8740f">喝咖啡：不覺得睏</text>
+          <!-- 3 -->
+          <rect x="440" y="30" width="180" height="170" rx="20" fill="#fde9e3"/>
+          <g fill="#9fb8d8"><circle cx="490" cy="160" r="14"/><circle cx="520" cy="166" r="14"/><circle cx="550" cy="160" r="14"/><circle cx="580" cy="150" r="14"/><circle cx="505" cy="134" r="14"/><circle cx="535" cy="134" r="14"/><circle cx="565" cy="126" r="14"/><circle cx="520" cy="108" r="14"/><circle cx="550" cy="104" r="14"/></g>
+          <text x="530" y="70" font-size="20" fill="#b4432c">咖啡退了：</text>
+          <text x="530" y="94" font-size="18" fill="#b4432c">睡意一次湧上</text>
+        </g>
+        <g stroke="#9bbcc1" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M204 115 h22"/><path d="M216 106 l10 9 l-10 9"/><path d="M414 115 h22"/><path d="M426 106 l10 9 l-10 9"/>
+        </g>
+        <text x="320" y="240" font-size="18" font-weight="900" fill="#1f6f78" text-anchor="middle">所以下午常常突然很累</text>
+      </svg>
+    </div>
+    <ol class="steps">
+      <li class="rd">我們清醒的時間越長，腦中就會累積越多「<b>腺苷</b>」。腺苷是一種讓人想睡的物質，就像身體的「<b>睡意訊號</b>」。</li>
+      <li class="rd"><b>咖啡因</b>能擋住腺苷的訊號，所以喝了咖啡會覺得不睏。</li>
+      <li class="rd">但腺苷其實還在一直累積。等咖啡因退了，累積的睡意會<b>一次湧上來</b>，所以下午常常突然很累。</li>
+    </ol>
+    <h3 class="rd"><span class="dot"></span>一起床就喝，等於「火上加油」</h3>
+    <ol class="steps">
+      <li class="rd">咖啡因本身也會讓皮質醇上升。</li>
+      <li class="rd">起床時皮質醇本來就在升高，這時候再喝咖啡，可能讓早上的高峰<b>更高、更久</b>，下午也降得比較慢。</li>
+      <li class="rd">本來作息就亂的人，時鐘會被打得更亂。</li>
+    </ol>
+    <h3 class="rd"><span class="dot"></span>什麼時候喝比較好？</h3>
+    <div class="card good rd" data-say="不是不能喝咖啡，而是建議起床後一點五到兩個小時再喝，讓身體先自然醒過來。下午盡量少喝，以免影響晚上睡覺。">
+      <h4>☕ 建議時機</h4>不是不能喝咖啡，而是建議<b>起床後 1.5～2 小時再喝</b>，讓身體先自然醒過來。<b>下午盡量少喝</b>，以免影響晚上睡覺。
+    </div>
+  </section>
+
+  <!-- ===================== 第三章 ===================== -->
+  <section class="chap" id="c3" data-day="3">
+    <div class="chap-head">
+      <div><div class="chap-no">CHAPTER 3・第三章</div>
+        <h2 class="rd" data-say="第三章，壓力時鐘亂了，身體會發出哪些警訊？">壓力時鐘亂了，<br>身體會發出哪些警訊？</h2></div>
+      <button class="listen" onclick="playSection('c3')">🔊 聽這一章</button>
+    </div>
+    <h3 class="rd"><span class="dot"></span>壓力累積的三個階段</h3>
+    <p class="rd">醫師把長期壓力下皮質醇的變化，分成三個階段：</p>
+    <div class="mine">
+      <span class="mine-tag">階段 1</span>
+      <h3 class="rd" data-say="階段一，反應很強的階段。">🔥 反應很強的階段</h3>
+      <p class="rd">容易心跳快、緊繃焦慮、晚上睡不著，特別想吃高油高糖的食物。</p>
+    </div>
+    <div class="mine">
+      <span class="mine-tag">階段 2</span>
+      <h3 class="rd" data-say="階段二，硬撐的階段。">💪 硬撐的階段</h3>
+      <p class="rd">皮質醇的高低起伏變小，身體靠意志力撐著。女性可能出現經前不適加重、月經不規則。</p>
+    </div>
+    <div class="mine">
+      <span class="mine-tag">階段 3</span>
+      <h3 class="rd" data-say="階段三，疲乏的階段。">🪫 疲乏的階段</h3>
+      <p class="rd">長期壓力下，皮質醇的曲線變得平平的，身體對壓力的反應力下降，整天提不起勁。</p>
+    </div>
+    <h3 class="rd"><span class="dot"></span>日常要注意的警訊</h3>
+    <div class="three">
+      <div class="card warn rd"><h4>😶 臉浮腫</h4>早上起來臉比較浮腫。</div>
+      <div class="card warn rd"><h4>😪 沒精神</h4>早上精神很差。</div>
+      <div class="card warn rd"><h4>😠 情緒起伏</h4>情緒起伏大、容易生氣。</div>
+      <div class="card warn rd"><h4>🤕 緊繃頭痛</h4>肌肉緊繃、常常頭痛。</div>
+      <div class="card warn rd"><h4>🍽️ 食慾異常</h4>食慾暴增，或是完全沒胃口。</div>
+    </div>
+    <div class="card tip rd" data-say="提醒：如果疲勞持續兩週以上，建議去看醫生。疲勞的原因很多，例如甲狀腺問題、貧血、睡眠呼吸中止、憂鬱等，都需要醫師幫忙找出原因。">
+      <h4>⚠️ 提醒</h4>如果疲勞<b>持續兩週以上</b>，建議去看醫生。疲勞的原因很多，例如甲狀腺問題、貧血、睡眠呼吸中止、憂鬱等，都需要醫師幫忙找出原因。
+    </div>
+    <h3 class="rd"><span class="dot"></span>長期失衡，全身都會受影響</h3>
+    <div class="three two">
+      <div class="card rd" data-say="代謝：血糖升高，造成胰島素阻抗，增加第二型糖尿病的風險。胰島素阻抗，是指身體對降血糖的胰島素不敏感。"><h4>🩸 代謝</h4>血糖升高，造成<b>胰島素阻抗</b>（身體對降血糖的胰島素不敏感），增加第二型糖尿病的風險。</div>
+      <div class="card rd"><h4>🛡️ 免疫</h4>免疫力失調，容易慢性發炎、過敏或感冒。</div>
+      <div class="card rd" data-say="性荷爾蒙：可能影響雌激素、黃體素、雄性素、DHEA 等荷爾蒙的平衡。DHEA 是腎上腺分泌的一種荷爾蒙。"><h4>⚖️ 性荷爾蒙</h4>可能影響雌激素、黃體素、雄性素、<b>DHEA</b>（腎上腺分泌的一種荷爾蒙）等荷爾蒙的平衡。</div>
+      <div class="card rd"><h4>🧠 神經系統</h4>影響睡眠、情緒，以及記憶力和思考能力。</div>
+    </div>
+  </section>
+
+  <!-- ===================== 第四章 ===================== -->
+  <section class="chap" id="c4" data-day="4">
+    <div class="chap-head">
+      <div><div class="chap-no">CHAPTER 4・第四章</div>
+        <h2 class="rd" data-say="第四章，小心生活中的隱形壓力。">小心生活中的「隱形壓力」</h2></div>
+      <button class="listen" onclick="playSection('c4')">🔊 聽這一章</button>
+    </div>
+    <p class="rd">除了心理壓力，這五件生活小事，也會悄悄打亂皮質醇：</p>
+    <div class="mine"><span class="mine-tag">1</span>
+      <h3 class="rd" data-say="第一，睡不好、作息亂。">🌙 睡不好、作息亂</h3>
+      <p class="rd">熬夜滑手機，晚上皮質醇降不下來，早上就起不來。</p></div>
+    <div class="mine"><span class="mine-tag">2</span>
+      <h3 class="rd" data-say="第二，太勞累。">📅 太勞累</h3>
+      <p class="rd">行程排得滿滿的，一整天都沒有真正停下來休息。</p></div>
+    <div class="mine"><span class="mine-tag">3</span>
+      <h3 class="rd" data-say="第三，血糖忽高忽低。">🍩 血糖忽高忽低</h3>
+      <p class="rd">早餐隨便吃，缺少蛋白質和纖維；下午靠咖啡或手搖飲撐著；晚上又吃宵夜。這樣血糖起伏大，半夜也會跟著升高。</p></div>
+    <div class="mine"><span class="mine-tag">4</span>
+      <h3 class="rd" data-say="第四，久坐不動。">🪑 久坐不動</h3>
+      <p class="rd">研究發現，久坐的人遇到壓力時，皮質醇反應會更強；常活動的人，比較快恢復平穩。</p></div>
+    <div class="mine"><span class="mine-tag">5</span>
+      <h3 class="rd" data-say="第五，手機電腦用太多。">📱 手機電腦用太多</h3>
+      <p class="rd">除了藍光，大量的資訊也讓大腦沒有放空休息的時間。</p></div>
+  </section>
+
+  <!-- ===================== 第五章 ===================== -->
+  <section class="chap" id="c5" data-day="5">
+    <div class="chap-head">
+      <div><div class="chap-no">CHAPTER 5・第五章</div>
+        <h2 class="rd" data-say="第五章，找回穩定壓力時鐘的五個方法。">找回穩定壓力時鐘的五個方法</h2></div>
+      <button class="listen" onclick="playSection('c5')">🔊 聽這一章</button>
+    </div>
+    <div class="fig">
+      <svg viewBox="0 0 640 200" aria-hidden="true">
+        <g text-anchor="middle" font-weight="700" font-size="16">
+          <circle cx="70" cy="80" r="50" fill="#efe6f8"/><text x="70" y="92" font-size="36">🧘</text><text x="70" y="162" fill="#7a4fb0">停下來</text>
+          <circle cx="195" cy="80" r="50" fill="#fff4dc"/><text x="195" y="92" font-size="36">☀️</text><text x="195" y="162" fill="#a8740f">曬太陽</text>
+          <circle cx="320" cy="80" r="50" fill="#f3e2c6"/><text x="320" y="92" font-size="36">☕</text><text x="320" y="162" fill="#8a5a2b">晚點喝咖啡</text>
+          <circle cx="445" cy="80" r="50" fill="#e4f4e8"/><text x="445" y="92" font-size="36">🚶</text><text x="445" y="162" fill="#3c8c5a">動起來</text>
+          <circle cx="570" cy="80" r="50" fill="#e2f3f4"/><text x="570" y="92" font-size="36">🌿</text><text x="570" y="162" fill="#1f6f78">適應原</text>
+        </g>
+        <text x="320" y="192" font-size="15" fill="#5e6f78" text-anchor="middle">（適應原：植物萃取的保健食品）</text>
+      </svg>
+    </div>
+    <div class="mine"><span class="mine-tag">方法 1</span>
+      <h3 class="rd" data-say="方法一，讓身體真正停下來。">🧘 讓身體真正停下來</h3>
+      <p class="rd">深呼吸、冥想，或是放慢做事的速度。研究發現，長期練習冥想，有助於讓皮質醇恢復正常。</p></div>
+    <div class="mine"><span class="mine-tag">方法 2</span>
+      <h3 class="rd" data-say="方法二，調整日夜節奏。">☀️ 調整日夜節奏</h3>
+      <p class="rd" data-say="早上起床曬太陽，接觸自然光，告訴身體，白天開始了。睡前一小時，不滑手機。"><b>早上起床曬太陽</b>，接觸自然光，告訴身體「白天開始了」。<b>睡前 1 小時不滑手機</b>。</p></div>
+    <div class="mine"><span class="mine-tag">方法 3</span>
+      <h3 class="rd" data-say="方法三，調整喝咖啡的時間。">☕ 調整喝咖啡的時間</h3>
+      <p class="rd" data-say="起床一到兩個小時後再喝，下午盡量少喝。">起床 <b>1～2 小時後</b>再喝，下午盡量少喝。</p></div>
+    <div class="mine"><span class="mine-tag">方法 4</span>
+      <h3 class="rd" data-say="方法四，動起來。">🚶 動起來</h3>
+      <p class="rd">早上快走或慢跑，規律運動能幫助身體更快從壓力中恢復，晚上也比較容易睡得深。</p></div>
+    <div class="mine"><span class="mine-tag">方法 5</span>
+      <h3 class="rd" data-say="方法五，適應原。">🌿 適應原</h3>
+      <p class="rd"><b>適應原</b>是一類植物萃取物，有人用來幫助身體抗壓、恢復平衡，例如<b>南非醉茄</b>、<b>紅景天</b>。</p>
+      <div class="card warn rd" data-say="注意：適應原屬於保健食品，目前研究還不多。孕婦、哺乳中、有肝病或甲狀腺疾病、正在吃藥的人，使用前一定要先問醫師或藥師。">
+        <h4>⚠️ 注意</h4>適應原屬於保健食品，目前研究還不多。<b>孕婦、哺乳中、有肝病或甲狀腺疾病、正在吃藥的人</b>，使用前一定要先問醫師或藥師。
+      </div></div>
+  </section>
+
+  <!-- ===================== 第六章 ===================== -->
+  <section class="chap" id="c6" data-day="5">
+    <div class="chap-head">
+      <div><div class="chap-no">CHAPTER 6・第六章</div>
+        <h2 class="rd" data-say="第六章，魏醫師的親身經驗。">魏醫師的親身經驗</h2></div>
+      <button class="listen" onclick="playSection('c6')">🔊 聽這一章</button>
+    </div>
+    <h3 class="rd"><span class="dot"></span>他曾出現的警訊</h3>
+    <p class="rd">診所擴點、忙著拍影片的那段時間，魏醫師出現了這些狀況：</p>
+    <div class="three two">
+      <div class="card warn rd" data-say="不到早上五點就醒來。"><h4>⏰</h4>不到早上 5 點就醒來。</div>
+      <div class="card warn rd"><h4>💓</h4>通勤塞車時心跳加快。</div>
+      <div class="card warn rd"><h4>😤</h4>看診時變得急躁。</div>
+      <div class="card warn rd"><h4>🤧</h4>半年內重感冒兩次。</div>
+    </div>
+    <h3 class="rd"><span class="dot"></span>他這樣調整</h3>
+    <ol class="steps">
+      <li class="rd" data-say="早上做正念練習：起床後，花十到三十分鐘練習。"><b>早上做正念練習</b>：起床後花 10～30 分鐘練習。</li>
+      <li class="rd"><b>通勤不焦慮</b>：塞車時聽音樂、看風景。</li>
+      <li class="rd"><b>看診專注眼前</b>：一次只專心照顧一位病人。</li>
+      <li class="rd"><b>睡前補充鎂</b>：規律補充。</li>
+      <li class="rd"><b>狀態差時用適應原</b>：適度使用南非醉茄。</li>
+      <li class="rd" data-say="每天運動三十分鐘：例如健身環、超慢跑。"><b>每天運動 30 分鐘</b>：例如健身環、超慢跑。</li>
+      <li class="rd"><b>週末留白</b>：保留完全屬於自己的時間。</li>
+    </ol>
+    <p class="rd">慢慢地，他的身心和睡眠都回到比較穩定的狀態。</p>
+
+    <div class="summary rd" data-say="結語：皮質醇就像身體的壓力時鐘，早上該高、晚上該低。曬太陽、晚點喝咖啡、多動一動、好好休息，就能幫身體把時鐘調回來。">
+      <div class="tt">🌱 結語</div>
+      <p>皮質醇就像身體的壓力時鐘，<b>早上該高、晚上該低</b>。</p>
+      <p>曬太陽、晚點喝咖啡、多動一動、好好休息，就能幫身體把時鐘調回來。</p>
+    </div>
+    <div class="end rd" data-say="本文整理自健康影片內容，僅供衛教參考。謝謝收聽。">📌 本文整理自健康影片內容，僅供衛教參考。</div>
+  </section>
+
+  <p style="text-align:center;margin:30px 0"><a href="#top" style="color:var(--teal)">⬆ 回到首頁</a></p>
+</div>
+
+<!-- ===================== 播放控制列 ===================== -->
+<div class="player">
+  <div class="row">
+    <button class="pbtn main" id="btnPlay" onclick="togglePause()">▶ 朗讀</button>
+    <button class="pbtn" id="btnStop" onclick="stopAll()" disabled>⏹ 停止</button>
+    <button class="pbtn help" onclick="showHelp()">🔇 沒聲音？</button>
+    <div class="speed">🐢<input type="range" id="rate" min="0.6" max="1.4" step="0.1" value="0.9">🐇 <span id="rateTxt">0.9</span></div>
+    <button class="pbtn" onclick="fontSize(-1)">字－</button><button class="pbtn" onclick="fontSize(1)">字＋</button>
+  </div>
+  <div class="row" style="margin-top:6px">
+    <label class="speed">🗣️ 聲音 <select id="voiceSel"><option>自動選擇</option></select></label>
+    <div class="speed">🔈<input type="range" id="vol" min="0.3" max="1" step="0.1" value="0.9">🔊</div>
+  </div>
+  <div class="status" id="status">點任何一段文字，就會從那裡開始唸</div>
+</div>
+
+<script>
+/* ===== 分天分享：網址加 ?day=1 只顯示第 1 集 ===== */
+const DAYS = ['認識皮質醇：身體裡的「壓力時鐘」', '為什麼起床不要馬上喝咖啡？', '壓力時鐘亂了，身體會發出哪些警訊？', '小心生活中的「隱形壓力」', '找回穩定壓力時鐘的五個方法'];
+const DAY = parseInt(new URLSearchParams(location.search).get('day'), 10);
+if (DAY >= 1 && DAY <= DAYS.length) {
+  document.querySelectorAll('[data-day]').forEach(el => { if (+el.dataset.day !== DAY) el.style.display = 'none'; });
+  document.querySelectorAll('section.chap').forEach(sec => { if (!sec.querySelector('[data-day="' + DAY + '"]') && +sec.dataset.day !== DAY) sec.style.display = 'none'; });
+  const toc = document.querySelector('.toc'); if (toc) toc.style.display = 'none';
+  const bar = document.createElement('div'); bar.className = 'daybar';
+  bar.innerHTML = '<span class="n">第 ' + DAY + ' 集／共 ' + DAYS.length + ' 集</span><div class="t">' + DAYS[DAY - 1] + '</div>';
+  document.querySelector('.sos').after(bar);
+  const nav = document.createElement('div'); nav.className = 'daynav';
+  let h = '';
+  if (DAY < DAYS.length) h += '<div class="soon">下一集預告：' + DAYS[DAY] + '</div><a class="next" href="?day=' + (DAY + 1) + '">👉 看第 ' + (DAY + 1) + ' 集</a>';
+  else h += '<a class="next" href="' + location.pathname + '">📖 看完整版刊物</a>';
+  if (DAY > 1) h += '<a href="?day=' + (DAY - 1) + '">👈 回看第 ' + (DAY - 1) + ' 集</a>';
+  nav.innerHTML = h;
+  const last = [...document.querySelectorAll('section.chap')].filter(s => s.style.display !== 'none').pop();
+  last.after(nav);
+  document.title = '第' + DAY + '集｜' + DAYS[DAY - 1];
+}
+</script>
+<script>
+/* 備用：萬一共用的 speak.js 沒有載入（例如直接傳檔案給別人），用最簡單的方式朗讀 */
+if (!window.Speak) (function(){
+  const sy = window.speechSynthesis; let list = [], i = 0, on = false, pz = false, o = {}, rate = 0.9, vol = 0.9, gen = 0;
+  const st = [], ch = [];
+  const fire = (a, x) => a.forEach(f => { try { f(x); } catch(e){} });
+  function next(){
+    if (!on) return;
+    if (i >= list.length){ on = false; fire(ch); fire(st, ''); o.onDone && o.onDone(); return; }
+    const it = list[i], my = ++gen;
+    o.onItem && o.onItem(it, i);
+    const u = new SpeechSynthesisUtterance(String(it.text || it).replace(/[「」（）()]/g, '，'));
+    u.lang = 'zh-TW'; u.rate = rate; u.volume = vol;
+    u.onend = u.onerror = () => { if (my === gen && on){ i++; setTimeout(next, 200); } };
+    window._u = u; sy.speak(u);
+  }
+  window.Speak = {
+    play(l, s, opts){ if (!sy) { alert('這個瀏覽器不能朗讀，請用 Chrome 或 Safari 開啟。'); return; } list = l; i = s || 0; o = opts || {}; on = true; pz = false; gen++; sy.cancel(); fire(ch); next(); },
+    stop(){ on = false; pz = false; gen++; sy && sy.cancel(); fire(ch); fire(st, ''); },
+    pause(){ if (!on) return; on = false; pz = true; gen++; sy.cancel(); fire(ch); },
+    resume(){ if (!pz) return; on = true; pz = false; fire(ch); next(); },
+    isPlaying: () => on, isPaused: () => pz,
+    setRate(r){ rate = r; }, setVolume(v){ vol = v; },
+    onStatus(f){ st.push(f); }, onChange(f){ ch.push(f); }, onVoices(){},
+    setVoice(){}, showHelp(){ alert('沒有聲音時：請用 Chrome（Android）或 Safari（iPhone）開啟，並把媒體音量調大。'); }
+  };
+})();
+</script>
+<script>
+/* ===== 本頁的朗讀控制（聲音引擎在共用的 speak.js） ===== */
+const blocks = Array.from(document.querySelectorAll('.rd')).filter(el => el.offsetParent !== null || el.id === 'coverTitle');
+// 首頁朗讀順序：先唸標題，再唸祝福經文
+(function(){ const t = document.getElementById('coverTitle'); blocks.splice(blocks.indexOf(t), 1); blocks.unshift(t); })();
+
+function setStatus(t){ document.getElementById('status').textContent = t || '點任何一段文字，就會從那裡開始唸'; }
+function updateButtons(){
+  const inGap = !!gapTimer, gapPaused = !gapTimer && !!gapNext;
+  document.getElementById('btnPlay').textContent = (Speak.isPlaying() || inGap) ? '⏸ 暫停' : ((Speak.isPaused() || gapPaused) ? '▶ 繼續' : '▶ 朗讀');
+  document.getElementById('btnStop').disabled = !Speak.isPlaying() && !Speak.isPaused() && !gapNext;
+}
+function inView(el){ const r = el.getBoundingClientRect(); return r.top > 60 && r.bottom < innerHeight - 220; }
+function items(els){ return els.map(el => ({ text: el.dataset.say || el.innerText, el })); }
+/* 唸完標題後，停 2 秒再唸經文 */
+let gapTimer = null, gapNext = null;
+function clearGap(){ clearTimeout(gapTimer); gapTimer = null; gapNext = null; }
+function playRange(list, start, onDone){
+  Speak.play(list, start, {
+    onItem: it => { if (it.el && !inView(it.el)) it.el.scrollIntoView({ behavior: 'smooth', block: 'center' }); },
+    onDone: onDone || (() => setStatus('朗讀完畢，謝謝收聽'))
+  });
+}
+function startList(els, i){
+  clearGap(); i = i || 0;
+  const list = items(els);
+  const t = list.findIndex(x => x.el && x.el.id === 'coverTitle');
+  if (t >= i && t < list.length - 1){
+    playRange(list.slice(0, t + 1), i, () => {
+      gapNext = () => { clearGap(); playRange(list, t + 1); };
+      gapTimer = setTimeout(gapNext, 2000);
+      setStatus('…'); updateButtons();
+    });
+  } else playRange(list, i);
+}
+function playAll(){ startList(blocks, 0); }
+function playSection(id){ startList(Array.from(document.getElementById(id).querySelectorAll('.rd')).filter(el => el.offsetParent !== null), 0); }
+function playFrom(el){ startList(blocks, blocks.indexOf(el)); }
+function togglePause(){
+  if (gapTimer){ clearTimeout(gapTimer); gapTimer = null; updateButtons(); return; }
+  if (gapNext && !Speak.isPlaying()){ gapNext(); return; }
+  if (Speak.isPlaying()) Speak.pause();
+  else if (Speak.isPaused()) Speak.resume();
+  else playAll();
+}
+function stopAll(){ clearGap(); Speak.stop(); updateButtons(); }
+function showHelp(){ Speak.showHelp(); }
+
+Speak.onStatus(setStatus);
+Speak.onChange(updateButtons);
+blocks.forEach(el => el.addEventListener('click', e => { if (!e.target.closest('button,a')) playFrom(el); }));
+
+const rateEl = document.getElementById('rate');
+rateEl.addEventListener('input', () => { document.getElementById('rateTxt').textContent = parseFloat(rateEl.value).toFixed(1); });
+rateEl.addEventListener('change', () => Speak.setRate(parseFloat(rateEl.value)));
+document.getElementById('vol').addEventListener('change', e => Speak.setVolume(parseFloat(e.target.value)));
+const sel = document.getElementById('voiceSel');
+Speak.onVoices(list => {
+  sel.innerHTML = list.length ? '' : '<option>手機預設</option>';
+  list.forEach(v => { const o = document.createElement('option'); o.value = v.index; o.textContent = v.label; o.selected = v.selected; sel.appendChild(o); });
+});
+sel.addEventListener('change', e => Speak.setVoice(parseInt(e.target.value, 10)));
+
+let fs = 21;
+function fontSize(d){ fs = Math.min(30, Math.max(17, fs + d*2)); document.documentElement.style.setProperty('--fs', fs + 'px'); }
+</script>
+</body>
+</html>
