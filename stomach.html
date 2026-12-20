@@ -161,6 +161,7 @@ p.rd{margin:8px 0}
 .flow .bx .big{display:block;font-family:"Noto Serif TC","Noto Serif CJK TC",serif;font-size:1.15em;font-weight:900;margin:4px 0;word-break:keep-all}
 .flow .bx .s{display:block;font-size:.82em;color:var(--muted)}
 .flow .ar{flex:none;align-self:center;font-size:1.4em;color:#e0a43a;font-weight:900}
+.dayb{display:none}
 .partsub{background:var(--gold-l);border-radius:16px;padding:12px 16px;margin:6px 0 14px;font-weight:700;color:#8a5a2b}
 </style>
 </head>
@@ -169,11 +170,32 @@ p.rd{margin:8px 0}
 <header class="cover" id="top">
   <div class="wrap">
     <span class="badge">健康小刊物・腸胃保健</span>
-    <div class="bless">
+    <div class="bless" id="mainBless">
       <div class="bless-short">✨ 願你身心安舒 ✨</div>
       <div class="bless-verse rd" data-say="豈不知你們的身子，就是聖靈的殿嗎？所以要在你們的身子上，榮耀神。">
         「豈不知你們的身子就是聖靈的殿嗎？……所以要在你們的身子上榮耀神。」
         <span class="ref">哥林多前書 6:19～20</span>
+      </div>
+    </div>
+    <div class="bless dayb" data-bday="1">
+      <div class="bless-short">✨ 願你卸下一切憂慮 ✨</div>
+      <div class="bless-verse rd" data-say="你們要將一切的憂慮卸給神，因為他顧念你們。">
+        「你們要將一切的憂慮卸給神，因為他顧念你們。」
+        <span class="ref">彼得前書 5:7</span>
+      </div>
+    </div>
+    <div class="bless dayb" data-bday="2">
+      <div class="bless-short">✨ 願主的平安充滿你 ✨</div>
+      <div class="bless-verse rd" data-say="我留下平安給你們，我將我的平安賜給你們。你們心裡不要憂愁，也不要膽怯。">
+        「我留下平安給你們，我將我的平安賜給你們……你們心裡不要憂愁，也不要膽怯。」
+        <span class="ref">約翰福音 14:27</span>
+      </div>
+    </div>
+    <div class="bless dayb" data-bday="3">
+      <div class="bless-short">✨ 願你被聖靈充滿 ✨</div>
+      <div class="bless-verse rd" data-say="不要醉酒，酒能使人放蕩；乃要被聖靈充滿。">
+        「不要醉酒，酒能使人放蕩；乃要被聖靈充滿。」
+        <span class="ref">以弗所書 5:18</span>
       </div>
     </div>
     <h1 class="rd" id="coverTitle" data-say="破解胃脹氣，與胃食道逆流的迷思。">破解<em>胃脹氣</em><br>與<em>胃食道逆流</em><br>的迷思</h1>
@@ -344,6 +366,8 @@ p.rd{margin:8px 0}
 const DAYS = ['破解胃脹氣的迷思', '胃食道逆流的諸多迷思', '食物與藥物：誰真的傷胃？'];
 const DAY = parseInt(new URLSearchParams(location.search).get('day'), 10);
 if (DAY >= 1 && DAY <= DAYS.length) {
+  document.getElementById('mainBless').style.display = 'none';
+  const db = document.querySelector('.dayb[data-bday="' + DAY + '"]'); if (db) db.style.display = 'block';
   document.querySelectorAll('[data-day]').forEach(el => { if (+el.dataset.day !== DAY) el.style.display = 'none'; });
   document.querySelectorAll('section.chap').forEach(sec => { if (!sec.querySelector('[data-day="' + DAY + '"]') && +sec.dataset.day !== DAY) sec.style.display = 'none'; });
   const toc = document.querySelector('.toc'); if (toc) toc.style.display = 'none';
